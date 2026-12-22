@@ -14,15 +14,15 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="css/fonts.css?v=c3f3c84537">
-<link rel="stylesheet" href="css/app.css?v=050cc2acdf">
+<link rel="stylesheet" href="css/app.css?v=60d7a97e2c">
 </head>
 <body>
 
 <main id="home">
   <header>
     <h1>Clearpage</h1>
-    <button id="picks-home" class="picks-btn" type="button" aria-expanded="false" aria-controls="picks" hidden>Recommended readings</button>
-    <label class="search" for="filter"><span class="sr">Search your texts</span><input id="filter" type="search" placeholder="Search"></label>
+    <button id="picks-home" class="picks-btn" type="button" aria-controls="picks" hidden>Recommended<span class="wide"> readings</span></button>
+    <button id="texts-home" class="picks-btn" type="button" aria-controls="picks">Your texts</button>
   </header>
   <section class="add">
     <label class="sr" for="paste">Paste an article</label>
@@ -39,20 +39,30 @@
           <br><a id="grab" href="#">Copy to Clearpage</a>
           <details><summary>Dragging doesn't work</summary><p>Copy the button's code, right-click the bookmarks bar and choose <b>Add page</b> (or <b>Add bookmark</b>). Name it Copy to Clearpage, paste the code as its address, and save.</p><button id="grab-code" type="button">Copy the code</button></details></li>
         <li>Open an article and sign in as you normally do. Then click <b>Copy to Clearpage</b> in your bookmarks bar.</li>
-        <li>The article opens here, ready to read. If it doesn't, press paste: it is already copied.</li>
+        <li>A small note says it was copied, and the article opens here. If it doesn't, press <b>Open in Clearpage</b> in that note, or come here and paste.</li>
       </ol>
-      <p>On a phone, or if the button does nothing on a site, select all the text, copy it and paste it here. You can also paste a list of links to keep as a reading list.</p>
+      <p>On a phone, or if no note appears on a site, select all the text, copy it and paste it here. You can also paste a list of links to keep as a reading list.</p>
       <p id="address-tip">For an article that needs no sign-in, put <b id="address"></b> in front of its address.</p>
     </div>
   </section>
   <section id="links-box" hidden><h2>To collect</h2><p id="waiting" role="status"></p><ul id="links"></ul></section>
-  <section id="shelf"><h2>Your texts</h2><ul id="cards"></ul><p id="empty" hidden></p></section>
   <footer>Your texts stay in this browser. They are never uploaded.</footer>
 </main>
 
-<aside id="picks" aria-label="Recommended readings" hidden>
-  <div class="sheet-head"><h2>Recommended readings</h2><button id="picks-close" type="button">Hide</button></div>
-  <ol id="pick-list"></ol>
+<aside id="picks" aria-label="Readings and texts" hidden>
+  <div class="tabs" role="tablist">
+    <button id="tab-picks" type="button" role="tab" aria-controls="pane-picks">Recommended</button>
+    <button id="tab-texts" type="button" role="tab" aria-controls="pane-texts">Your texts</button>
+    <button id="picks-close" type="button">Hide</button>
+  </div>
+  <section id="pane-picks" role="tabpanel" aria-labelledby="tab-picks"><ol id="pick-list"></ol></section>
+  <section id="pane-texts" role="tabpanel" aria-labelledby="tab-texts">
+    <p class="about">Everything you have opened or pasted, kept in this browser.</p>
+    <label class="search" for="filter"><span class="sr">Search your texts</span><input id="filter" type="search" placeholder="Search"></label>
+    <ul id="cards"></ul>
+    <p id="empty" hidden></p>
+    <details id="done-box" hidden><summary></summary><ul id="done-cards"></ul></details>
+  </section>
 </aside>
 
 <div id="consent" role="dialog" aria-label="Fetching articles" hidden>
@@ -62,8 +72,8 @@
 
 <div id="reader" hidden>
   <header id="bar">
-    <button id="back" type="button">Your texts</button>
-    <button id="picks-reader" class="picks-btn" type="button" aria-expanded="false" aria-controls="picks" hidden>Readings</button>
+    <button id="back" type="button">Home</button>
+    <button id="picks-reader" class="picks-btn" type="button" aria-expanded="false" aria-controls="picks">Readings</button>
     <span id="bar-title"></span>
     <button id="toc-btn" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
     <button id="listen" type="button">Listen</button>
@@ -78,6 +88,7 @@
       <button id="retuck" type="button" hidden>Tuck article details away</button>
     </div>
     <div id="text"></div>
+    <button id="finish" type="button"></button>
   </article>
   <div id="progress"><i></i><span id="left"></span></div>
 
@@ -119,9 +130,9 @@
 <script src="lib/readability.js?v=34dcab3d08"></script>
 <script src="lib/marked.js?v=93e8c855bf"></script>
 <script src="js/clean.js?v=87d57eadaa"></script>
-<script src="js/meta.js?v=6b6a0fb1da"></script>
+<script src="js/meta.js?v=e71d7892ba"></script>
 <script src="js/store.js?v=faac8a37b4"></script>
 <script src="js/import.js?v=1744720c94"></script>
-<script src="js/app.js?v=c2f38010f8"></script>
+<script src="js/app.js?v=e049ff4810"></script>
 </body>
 </html>

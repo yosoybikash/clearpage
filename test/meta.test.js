@@ -103,3 +103,10 @@ test('the published list of recommended readings is valid', () => {
   assert.deepEqual(recommended({ articles: [null, 'x', { title: 'a', url: 'javascript:alert(1)' }, { title: '', url: 'https://a.b' }] }), []);
   assert.deepEqual(recommended(null), []);
 });
+
+test('reads the labelled lines that the bookmark puts first', () => {
+  const lines = ['Signed In Story', 'Author: Ana Reed', 'Publication date: 20 December 2026', 'Publication title: The New York Times', 'Source: https://www.nytimes.com/x.html', BODY, BODY];
+  const r = extract(lines);
+  assert.deepEqual([r.info.headline, r.info.author, r.info.source, r.info.date, r.info.url], ['Signed In Story', 'Ana Reed', 'The New York Times', '20 December 2026', 'https://www.nytimes.com/x.html']);
+  assert.deepEqual(lines.filter((l, i) => !r.drop.has(i)), [BODY, BODY]);
+});

@@ -26,7 +26,7 @@
     ['weight', 'Boldness', 300, 700, 10, v => String(v)],
   ];
   const DEFAULTS = {
-    font: 'Literata', style: '', auto: true, fetchOk: false, picksOpen: true, theme: 'warm', ownBg: '#fdf6f0', ownInk: '#2a1f26', size: 20, width: 66, leading: 1.6, gap: 0.9, tracking: 0, weight: 400,
+    font: 'Literata', style: '', auto: true, fetchOk: false, picksOpen: true, tab: 'picks', doneUrls: [], theme: 'warm', ownBg: '#fdf6f0', ownInk: '#2a1f26', size: 20, width: 66, leading: 1.6, gap: 0.9, tracking: 0, weight: 400,
     justify: false, indent: false, split: true, rate: 1,
   };
   const SAMPLE = {
@@ -95,24 +95,58 @@ something of your own. You can remove this sample there.`,
     b.setAttribute('aria-label', `Remove ${name}`);
     return b;
   }
+  function markButton(name, done, action) {
+    const b = el('button', { className: 'mark', type: 'button', textContent: done ? 'Mark as not done' : 'Mark as done', onclick: action });
+    b.setAttribute('aria-label', `${b.textContent}: ${name}`);
+    return b;
+  }
+
+  /* An article is done when marked by hand or read to the end. Recommended readings
+     are remembered by address, so one read on its own site can be marked too. */
+  const urlDone = url => settings.doneUrls.some(u => samePage(u, url));
+  function markUrl(url, on) {
+    settings.doneUrls = [...settings.doneUrls.filter(u => !samePage(u, url)), ...(on ? [url] : [])].slice(-1000);
+    Store.settings(settings);
+  }
+  function markDoc(doc, on) {
+    doc.done = on;
+    doc.kept = !on;                          // marked "not done" by hand: don't tick it off again on its own
+    if (doc.info && doc.info.url) markUrl(doc.info.url, on);
+    persist(doc);
+    renderHome();
+    if (current === doc) showFinish();
+  }
+  function markPick(pick) {
+    const on = !urlDone(pick.url), saved = savedFrom(pick.url);
+    if (saved) markDoc(saved, on); else { markUrl(pick.url, on); renderPicks(); }
+  }
+  const showFinish = () => { $('finish').textContent = current.done ? 'Done. Mark as not done' : 'Mark as done'; };
+  $('finish').onclick = () => markDoc(current, !current.done);
+
   function renderHome() {
     document.querySelector('.search').hidden = docs.length < FILTER_FROM;
     const q = docs.length < FILTER_FROM ? '' : $('filter').value.trim().toLowerCase();
     const shown = docs.filter(d => !q || [d.title, d.plain, ...Object.values(d.info || {})].join(' ').toLowerCase().includes(q)).sort((a, b) => b.opened - a.opened);
     /* Each line is as long as the text takes to read, and fills as it is read. */
     const longest = Math.max(1, ...docs.map(d => d.words));
-    $('cards').replaceChildren(...shown.map(d => {
-      const pos = d.pos || 0, info = d.info || {}, length = el('div', { className: 'span' }, el('i'));
+    const row = d => {
+      const pos = d.done ? 1 : d.pos || 0, info = d.info || {}, length = el('div', { className: 'span' }, el('i'));
       length.style.width = Math.max(4, d.words / longest * 100) + '%';
       length.firstChild.style.width = pos * 100 + '%';
-      const status = pos > 0.98 ? 'Finished' : pos > 0.01 ? `${minutes(d.words * (1 - pos))} left` : minutes(d.words);
-      return el('li', {},
+      const status = d.done ? 'done' : pos > 0.01 ? `${minutes(d.words * (1 - pos))} left` : minutes(d.words);
+      return el('li', { className: d.done ? 'done' : '' },
         el('button', { className: 'to-read', type: 'button', onclick: () => openDoc(d.id) }, el('b', { textContent: d.title }),
           el('small', { textContent: [info.source, info.author, status].filter(Boolean).join(', ') })),
-        removeButton(d.title, () => removeDoc(d)), length);
-    }));
+        length, el('div', { className: 'foot' }, markButton(d.title, d.done, () => markDoc(d, !d.done)), removeButton(d.title, () => removeDoc(d))));
+    };
+    const done = shown.filter(d => d.done);
+    $('cards').replaceChildren(...shown.filter(d => !d.done).map(row));
+    $('done-cards').replaceChildren(...done.map(row));
+    $('done-box').hidden = !done.length;
+    $('done-box').firstElementChild.textContent = `Done (${done.length})`;
+    if (q) $('done-box').open = true;
     $('empty').hidden = shown.length > 0;
-    $('empty').textContent = q ? 'No text contains those words.' : 'Nothing here yet. Whatever you paste is kept here for next time.';
+    $('empty').textContent = q ? 'No text contains those words.' : 'Nothing here yet. Whatever you open or paste is kept here for next time.';
 
     renderPicks();
     links.sort((a, b) => a.added - b.added);
@@ -202,23 +236,25 @@ something of your own. You can remove this sample there.`,
     try {
       const r = await fetch('recommended.json', { cache: 'no-cache' });
       if (r.ok) picks = Meta.recommended(await r.json());
-    } catch { /* no list, or opened as a file: the sidebar stays away */ }
+    } catch { /* no list, or opened as a file: only your texts show */ }
     renderPicks();
     restorePicks();
   }
   function renderPicks() {
-    document.querySelectorAll('.picks-btn').forEach(b => { b.hidden = !picks.length; });
+    $('picks-home').hidden = $('tab-picks').hidden = !picks.length;
     $('pick-list').replaceChildren(...picks.map(p => {
       const saved = savedFrom(p.url), site = { href: p.url, target: '_blank', rel: 'noopener' };
       const here = saved || (CAN_FETCH && !p.login);
       const more = [p.author && `By ${p.author}.`, p.minutes && `About ${p.minutes} min.`].filter(Boolean).join(' ');
-      return el('li', {},
+      const done = urlDone(p.url);
+      return el('li', { className: done ? 'done' : '' },
         el('a', { ...site, className: 'title', textContent: p.title, onclick: e => (here ? readHere(e, p) : visitSite(p)) }),
-        el('small', { textContent: [p.source, p.date].filter(Boolean).join(', ') }),
+        el('small', { textContent: [p.source, p.date, done && 'done'].filter(Boolean).join(', ') }),
         ...(saved ? [el('small', { textContent: 'In your texts' })] : p.login ? [el('small', { textContent: 'Requires additional login' })] : []),
         el('div', { className: 'row' },
           ...(here ? [el('a', { ...site, textContent: 'Open in Clearpage', onclick: e => readHere(e, p) })] : []),
-          el('a', { ...site, textContent: 'Visit site', onclick: () => visitSite(p) })),
+          el('a', { ...site, textContent: 'Visit site', onclick: () => visitSite(p) }),
+          markButton(p.title, done, () => markPick(p))),
         ...(p.why || more ? [el('details', {}, el('summary', { textContent: 'About this' }), el('p', { textContent: [p.why, more].filter(Boolean).join(' ') }))] : []));
     }));
   }
@@ -226,21 +262,32 @@ something of your own. You can remove this sample there.`,
   /* The sidebar sits beside the home page on a wide screen, where it stays open or
      closed as the reader left it. Elsewhere it opens over the page. */
   const wide = matchMedia('(min-width: 1000px)');
-  function showPicks(on) {
-    on = on && picks.length > 0;
-    if (on) renderPicks();
+  function showPicks(on, tab = settings.tab) {
+    if (!picks.length) tab = 'texts';
+    if (on) renderHome();
+    for (const t of ['picks', 'texts']) {
+      $('tab-' + t).setAttribute('aria-selected', t === tab);
+      $('pane-' + t).hidden = t !== tab;
+    }
     $('picks').hidden = !on;
     keepPlace(() => document.body.classList.toggle('picks-beside', on));
     document.querySelectorAll('.picks-btn').forEach(b => b.setAttribute('aria-expanded', on));
   }
   const restorePicks = () => showPicks(!current && wide.matches && settings.picksOpen);
-  function togglePicks(on) {
-    if (!current && wide.matches) { settings.picksOpen = on; Store.settings(settings); }
+  function togglePicks(on, tab) {
+    const from = settings.tab;
+    if (!current && wide.matches) settings.picksOpen = on;
+    if (tab) settings.tab = tab;
+    Store.settings(settings);
     if (on && current) panel('look', false);
     showPicks(on);
-    if (on) $('picks-close').focus(); else $(current ? 'picks-reader' : 'picks-home').focus();
+    if (on) $('tab-' + (picks.length ? settings.tab : 'texts')).focus();
+    else $(current ? 'picks-reader' : from === 'picks' && picks.length ? 'picks-home' : 'texts-home').focus();
   }
-  $('picks-home').onclick = () => togglePicks(true);
+  $('picks-home').onclick = () => togglePicks(true, 'picks');
+  $('texts-home').onclick = () => togglePicks(true, 'texts');
+  $('tab-picks').onclick = () => togglePicks(true, 'picks');
+  $('tab-texts').onclick = () => togglePicks(true, 'texts');
   $('picks-reader').onclick = () => togglePicks($('picks').hidden);
   $('picks-close').onclick = () => togglePicks(false);
   wide.addEventListener('change', restorePicks);
@@ -326,7 +373,15 @@ something of your own. You can remove this sample there.`,
       toast(`Added ${added.length} articles.`);
       return;
     }
-    const doc = await addDoc(Import.fromPaste(text, rich)), undo = await matchLink(doc);
+    const part = Import.fromPaste(text, rich), had = part.info && part.info.url && savedFrom(part.info.url);
+    if (had) {
+      /* Collected before: keep the reader's place, unless this copy is clearly fuller. */
+      const size = measure(part.html);
+      if (size.words > had.words * 1.2) Object.assign(had, part, size, { pos: 0, title: had.title });
+      openDoc(had.id);
+      return;
+    }
+    const doc = await addDoc(part), undo = await matchLink(doc);
     openDoc(doc.id);
     if (undo) toast(`Collected “${doc.title}” from your list.`, undo);
   }
@@ -373,10 +428,17 @@ something of your own. You can remove this sample there.`,
       box.append(getSelection().getRangeAt(0).cloneContents());
       html = box.innerHTML; text = sel;
     } else {
-      const found = [...d.querySelectorAll('article,[itemprop=articleBody],section[name=articleBody],.article,main')].sort((a, b) => b.innerText.length - a.innerText.length)[0] || d.body;
-      const copy = found.cloneNode(true);
-      copy.querySelectorAll('script,style,nav,aside,button,svg,form,footer,iframe,noscript,h1,[aria-hidden=true],[hidden]').forEach(e => e.remove());
-      html = copy.innerHTML; text = found.innerText;
+      /* The article's own text where the page marks it, otherwise the fullest part of the page. */
+      const size = list => list.reduce((n, e) => n + e.innerText.length, 0);
+      const body = [...d.querySelectorAll('[itemprop=articleBody],[name=articleBody]')].filter(e => !e.parentElement.closest('[itemprop=articleBody],[name=articleBody]'));
+      const found = size(body) > 1500 ? body : [[...d.querySelectorAll('article,.article,main')].sort((a, b) => b.innerText.length - a.innerText.length)[0] || d.body];
+      html = found.map(e => {
+        const copy = e.cloneNode(true);
+        copy.querySelectorAll('script,style,nav,aside,button,svg,form,footer,iframe,noscript,h1,img,picture,video,[aria-hidden=true],[hidden]').forEach(x => x.remove());
+        copy.querySelectorAll('*').forEach(x => { for (const at of [...x.attributes]) if (at.name !== 'href') x.removeAttribute(at.name); });
+        return copy.innerHTML;
+      }).join('');
+      text = found.map(e => e.innerText).join('\n\n');
     }
     const when = new Date(meta('article:published_time', 'date')), h1 = d.querySelector('h1'), by = meta('byl', 'author').replace(/^by /i, '');
     const title = (h1 && h1.innerText.trim()) || meta('og:title') || d.title;
@@ -391,21 +453,27 @@ something of your own. You can remove this sample there.`,
     addEventListener('copy', put, true);
     const ok = d.execCommand('copy');
     removeEventListener('copy', put, true);
+    /* The article travels in the part of the address after #, which browsers never send
+       to a server. That works even where a site cuts the link between its tabs. */
+    let to = app && app + '#article=' + encodeURIComponent(JSON.stringify(article.html.length > 400 ? { html: article.html } : { text: article.text }));
+    if (to.length > 1500000) to = app + '#receive';
     const note = d.createElement('div');
-    note.textContent = ok ? 'Copied. Go to Clearpage and paste.' : 'This page blocked copying. Select the text and copy it yourself.';
+    note.textContent = ok ? 'Copied. ' : 'Ready. ';
+    if (to) {
+      const link = d.createElement('a');
+      link.href = to; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Open in Clearpage';
+      link.style.cssText = 'color:#ff9a76;text-decoration:underline';
+      note.append(link);
+    } else note.append(ok ? 'Go to Clearpage and paste.' : 'Copying was blocked. Select the text and copy it yourself.');
     note.style.cssText = 'position:fixed;z-index:2147483647;top:20px;left:50%;transform:translateX(-50%);padding:14px 22px;border-radius:12px;background:#34122b;color:#fff;font:600 17px system-ui';
     d.body.append(note);
-    setTimeout(() => note.remove(), 5000);
-    if (!app) return;
-    /* Clearpage says when it is ready; then it is handed the article directly. */
-    const to = new URL(app).origin;
-    addEventListener('message', function hand(e) {
-      if (e.origin !== to || e.data !== 'clearpage-ready') return;
-      removeEventListener('message', hand);
-      e.source.postMessage({ clearpage: article }, to);
-    });
-    open(app + '#receive-' + Date.now(), 'clearpage');
+    setTimeout(() => note.remove(), 15000);
+    if (to) open(to, '_blank');
   }
+  /* Shows what went wrong instead of doing nothing. */
+  const GRAB = app => `(()=>{try{(${grabber})(${JSON.stringify(app)})}catch(e){const n=document.createElement('div');n.textContent='Clearpage could not copy this page ('+e.message+'). Select the text, copy it and paste it in Clearpage.';n.style.cssText='position:fixed;z-index:2147483647;top:20px;left:20px;right:20px;padding:14px 22px;border-radius:12px;background:#34122b;color:#fff;font:600 17px system-ui';document.body.append(n);setTimeout(()=>n.remove(),15000)}})()`;
+
+  /* Bookmarks made before version 1.5 hand the article over between tabs instead. */
   function receive() {
     if (!opener) { toast('Press paste to read the article you copied.', null, 12000); return; }
     const late = setTimeout(() => { removeEventListener('message', got); toast('Press paste to read the article you copied.', null, 12000); }, 3000);
@@ -421,16 +489,28 @@ something of your own. You can remove this sample there.`,
   }
   function route() {
     const hash = location.hash;
-    if (!/^#(?:read=|receive)/.test(hash)) return;
+    if (!hash && location.href.endsWith('#')) {
+      history.replaceState(null, '', location.pathname);
+      $('how').hidden = false;
+      toast('That bookmark was saved without its code. Delete it, then drag Copy to Clearpage to your bookmarks bar again.', null, 20000);
+      return;
+    }
+    if (!/^#(?:read=|receive|article=)/.test(hash)) return;
     history.replaceState(null, '', location.pathname + location.search);
     if (hash.startsWith('#receive')) receive();
+    else if (hash.startsWith('#article=')) {
+      let sent;
+      try { sent = JSON.parse(decodeURIComponent(hash.slice(9))); } catch { toast('The article did not arrive whole. Press paste to read it.', null, 12000); return; }
+      const html = typeof sent.html === 'string' ? sent.html : '', text = typeof sent.text === 'string' ? sent.text : Import.plain(html.replace(/<(?=\/?(?:h\d|p|li|div|br)\b)/g, '\n\n<'));
+      if (text.trim()) { closeDoc(); take(text, html); }
+    }
     else { let url = ''; try { url = decodeURIComponent(hash.slice(6)); } catch { return; } openAddress(url); }
   }
   addEventListener('hashchange', route);
   const APP = /^https?:$/.test(location.protocol) ? location.href.split(/[?#]/)[0] : '';
   $('address-tip').hidden = !APP;
   $('address').textContent = APP;
-  $('grab').href = 'javascript:' + encodeURIComponent(`(${grabber})(${JSON.stringify(APP)})`);
+  $('grab').href = 'javascript:' + encodeURIComponent(GRAB(APP));
   $('bar-keys').textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? '⇧ ⌘ B' : 'Ctrl + Shift + B';
   $('grab-code').onclick = async () => {
     try { await navigator.clipboard.writeText($('grab').href); toast('Code copied. Now add a bookmark and paste it as the address.'); }
@@ -509,6 +589,8 @@ something of your own. You can remove this sample there.`,
     doc.opened = Date.now();
     $('title').textContent = $('bar-title').textContent = doc.title;
     renderInfo();
+    showFinish();
+    if (doc.done) doc.pos = 0;
     $('clean-row').hidden = !doc.raw;
     $('clean').checked = doc.clean;
     $('details').open = false;
@@ -520,7 +602,7 @@ something of your own. You can remove this sample there.`,
     showPicks(false);
     $('page').focus({ preventScroll: true });
     if (!history.state || !history.state.reading) { try { history.pushState({ reading: true }, ''); } catch { /* sandboxed */ } }
-    const go = () => { scrollTo(0, doc.pos * scrollRange()); onScroll(); };
+    const go = () => { scrollTo(0, doc.pos * scrollRange()); lastY = scrollY; onScroll(); };
     go();
     if (document.fonts) document.fonts.ready.then(() => { if (current === doc && Math.abs(position() - doc.pos) < 0.2) go(); });
     persist(doc);
@@ -540,7 +622,7 @@ something of your own. You can remove this sample there.`,
     scrollTo(0, 0);
   }
   $('back').onclick = () => { closeDoc(); if (history.state && history.state.reading) history.back(); };
-  addEventListener('popstate', () => { if (!/^#(?:read=|receive)/.test(location.hash)) closeDoc(); });
+  addEventListener('popstate', () => { if (!/^#(?:read=|receive|article=)/.test(location.hash)) closeDoc(); });
 
   function savePosition() {
     clearTimeout(saveTimer); saveTimer = 0;
@@ -554,8 +636,13 @@ something of your own. You can remove this sample there.`,
     const p = position();
     $('progress').firstElementChild.style.width = p * 100 + '%';
     $('left').textContent = p > 0.98 ? 'Finished' : `${Math.round(p * 100)}%, ${minutes(current.words * (1 - p))} left`;
+    if (p > 0.98 && scrollY > 200 && !current.done && !current.kept) {
+      const doc = current;
+      markDoc(doc, true);
+      toast('Marked as done.', () => markDoc(doc, false));
+    }
     if (Math.abs(scrollY - lastY) > 12) {
-      $('bar').classList.toggle('away', scrollY > lastY && scrollY > 120 && $('look').hidden && $('toc').hidden);
+      $('bar').classList.toggle('away', scrollY > lastY && scrollY > 120 && p < 0.98 && $('look').hidden && $('toc').hidden);
       lastY = scrollY;
     }
     if (!saveTimer) saveTimer = setTimeout(savePosition, 1200);
@@ -719,7 +806,7 @@ something of your own. You can remove this sample there.`,
   $('reset').onclick = () => {
     const before = { ...settings };
     $('font-name').value = '';
-    set({ ...DEFAULTS, fetchOk: settings.fetchOk, picksOpen: settings.picksOpen }); rerender();
+    set({ ...DEFAULTS, ...Object.fromEntries(['fetchOk', 'picksOpen', 'tab', 'doneUrls'].map(k => [k, settings[k]])) }); rerender();
     toast('Appearance reset.', () => { set(before); rerender(); });
   };
 

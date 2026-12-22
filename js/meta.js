@@ -61,7 +61,7 @@
     for (let k = 1; k < strongAt.length; k++) {
       if (entries.slice(strongAt[k - 1] + 1, strongAt[k]).filter(e => !e.c && !NAME.test(e.t) && !/^[A-Z\d; ]{1,12}$/.test(e.t)).length > 2) { strongAt.length = k; break; }
     }
-    const kinds = new Set(strongAt.map(k => entries[k].c.kind));
+    const kinds = new Set(strongAt.map(k => entries[k].c.name || entries[k].c.kind));
     if (strongAt.length && (kinds.size > 1 || kinds.has('byline') || kinds.has('words'))) {
       const first = strongAt[0], last = strongAt[strongAt.length - 1], names = [];
       /* Names directly above the first sign are the author, unless one is the opening line. */
