@@ -100,8 +100,12 @@
     let article = null;
     try { article = new Readability(doc).parse(); } catch { /* fall back to the whole page */ }
     if (article && article.textContent.trim().length > 200) {
-      const part = tuck({ title: (article.title || title).trim(), html: sanitise(article.content) });
-      const known = { author: (article.byline || '').replace(/^by\s+/i, ''), source: article.siteName || '', date: '' };
+      const site = (article.siteName || '').trim();
+      let name = (article.title || title).trim();
+      /* "Headline | Site name" becomes "Headline". */
+      if (site && name.toLowerCase().endsWith(site.toLowerCase())) name = name.slice(0, -site.length).replace(/\s*[|–—-]\s*$/, '').trim() || name;
+      const part = tuck({ title: name, html: sanitise(article.content) });
+      const known = { author: (article.byline || '').trim().split(/\s*\n\s*/)[0].replace(/^by\s+/i, ''), source: article.siteName || '', date: '' };
       const when = new Date(article.publishedTime || NaN);
       if (!isNaN(when)) known.date = when.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
       if (known.author || known.source || known.date) {
