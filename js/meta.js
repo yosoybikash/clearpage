@@ -10,6 +10,9 @@
     'foreignaffairs.com': 'Foreign Affairs', 'foreignpolicy.com': 'Foreign Policy', 'hbr.org': 'Harvard Business Review', 'technologyreview.com': 'MIT Technology Review',
     'project-syndicate.org': 'Project Syndicate', 'politico.com': 'Politico', 'statnews.com': 'STAT', 'wired.com': 'Wired', 'theguardian.com': 'The Guardian',
   };
+  /* Papers that usually ask readers to sign in or subscribe. */
+  const SIGN_IN = ['theatlantic.com', 'nytimes.com', 'washingtonpost.com', 'wsj.com', 'newyorker.com', 'ft.com', 'economist.com', 'bloomberg.com', 'bostonglobe.com',
+    'foreignaffairs.com', 'foreignpolicy.com', 'hbr.org', 'project-syndicate.org', 'wired.com', 'harvard.edu', 'proquest.com', 'factiva.com', 'ebsco.com', 'oclc.org', 'openathens.net'];
   const NAMES = new Map(Object.values(SOURCES).flatMap(n => [[n.toLowerCase(), n], [n.replace(/^The /, '').toLowerCase(), n]]));
   const MONTH = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.?';
   const DATE = `(?:\\d{1,2} ${MONTH},? \\d{4}|${MONTH} \\d{1,2},? \\d{4}|\\d{4}-\\d{2}-\\d{2})`;
@@ -64,7 +67,7 @@
       /* Names directly above the first sign are the author, unless one is the opening line. */
       let top = first;
       while (top > 0 && NAME.test(entries[top - 1].t) && !entries[top - 1].c) {
-        const repeated = entries.some((e, j) => j < last && j !== top - 1 && e.t.replace(/^by /i, '') === entries[top - 1].t);
+        const above = entries[top - 1].t, repeated = entries[top].t === above || entries.some((e, j) => j < last && e.c && e.c.value === above);
         if (top - 1 === 0 && !repeated) break;
         names.push(entries[top - 1].t);
         top--;
@@ -145,6 +148,11 @@
     return key ? SOURCES[key] : host;
   }
 
+  function needsSignIn(url) {
+    const host = new URL(url).hostname;
+    return SIGN_IN.some(d => host === d || host.endsWith('.' + d));
+  }
+
   /* Do two headlines name the same article? */
   function sameTitle(a, b) {
     const set = s => new Set(s.toLowerCase().match(/[\p{L}\d]{3,}/gu) || []);
@@ -152,6 +160,6 @@
     return small > 0 && [...x].filter(w => y.has(w)).length >= small * 0.6;
   }
 
-  const api = { extract, splitArticles, links, sourceOf, sameTitle };
+  const api = { classify, extract, splitArticles, links, sourceOf, needsSignIn, titleFromUrl, sameTitle };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Meta = api;
 })(typeof window === 'undefined' ? globalThis : window);

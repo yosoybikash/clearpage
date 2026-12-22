@@ -26,7 +26,7 @@
     ['weight', 'Boldness', 300, 700, 10, v => String(v)],
   ];
   const DEFAULTS = {
-    font: 'Literata', style: '', auto: true, theme: 'warm', ownBg: '#fdf6f0', ownInk: '#2a1f26', size: 20, width: 66, leading: 1.6, gap: 0.9, tracking: 0, weight: 400,
+    font: 'Literata', style: '', auto: true, fetchOk: false, theme: 'warm', ownBg: '#fdf6f0', ownInk: '#2a1f26', size: 20, width: 66, leading: 1.6, gap: 0.9, tracking: 0, weight: 400,
     justify: false, indent: false, split: true, rate: 1,
   };
   const SAMPLE = {
@@ -89,6 +89,7 @@ something of your own. You can remove this sample there.`,
 
   /* --- Home --- */
   const FILTER_FROM = 6;
+  const CAN_FETCH = true;
   function removeButton(name, action) {
     const b = el('button', { className: 'remove', type: 'button', textContent: 'Remove', onclick: action });
     b.setAttribute('aria-label', `Remove ${name}`);
@@ -115,11 +116,13 @@ something of your own. You can remove this sample there.`,
 
     links.sort((a, b) => a.added - b.added);
     $('links-box').hidden = !links.length;
-    const next = waitingFor();
-    $('waiting').textContent = next ? `Opened “${next.title}”. Copy the article there, then come back and paste.` : 'Open one, sign in if it asks, copy the article, then paste it here.';
-    $('links').replaceChildren(...links.map(l => el('li', {},
+    const next = waitingFor(), first = links.find(l => l.id === asked);
+    if (first) links = [first, ...links.filter(l => l !== first)];
+    $('waiting').textContent = first ? (Meta.needsSignIn(first.url) ? 'This one usually needs a sign-in. Open it, sign in, then click Copy to Clearpage in your bookmarks bar.' : 'Open it, or let Clearpage fetch it with Read here.') : next ? `Opened “${next.title}”. Copy the article there, then come back and paste.` : 'Open one, sign in if it asks, copy the article, then paste it here.';
+    $('links').replaceChildren(...links.map(l => el('li', { className: l === first ? 'next' : '' },
       el('a', { href: l.url, target: '_blank', rel: 'noopener', onclick: () => { l.openedAt = Date.now(); Store.put('docs', l).catch(() => {}); setTimeout(renderHome); } },
-        l.title, el('small', { textContent: Meta.sourceOf(l.url) })),
+        l.title, el('small', { textContent: Meta.sourceOf(l.url) + (Meta.needsSignIn(l.url) ? ', may need a sign-in' : '') })),
+      ...(CAN_FETCH && !Meta.needsSignIn(l.url) ? [el('button', { className: 'here', type: 'button', textContent: 'Read here', onclick: () => fetchLink(l) })] : []),
       removeButton(l.title, () => removeLink(l)))));
   }
 
@@ -144,6 +147,51 @@ something of your own. You can remove this sample there.`,
     renderHome();
     toast(fresh.length ? `Saved ${fresh.length} ${fresh.length === 1 ? 'link' : 'links'} to collect.` : 'Those links are already saved.');
   }
+
+  /* Opens one article by its address: .../clearpage/https://example.com/story, or a pasted link. */
+  let asked = '';
+  async function openAddress(url, title) {
+    try { url = new URL(url).href; } catch { return; }
+    if (!/^https?:/.test(url)) return;
+    const have = docs.find(d => d.info && d.info.url === url);
+    if (have) { openDoc(have.id); return; }
+    let link = links.find(l => l.url === url);
+    if (!link) {
+      link = { id: newId(), kind: 'link', added: Date.now(), url, title: title || Meta.titleFromUrl(url) };
+      links.push(link);
+      await persist(link);
+    }
+    asked = link.id;
+    closeDoc();
+    renderHome();
+    $('links-box').scrollIntoView({ block: 'center' });
+    if (CAN_FETCH && !Meta.needsSignIn(url)) fetchLink(link);
+  }
+
+  /* Browsers don't let one site read another, so open articles are fetched through
+     Jina Reader. It is asked only after the reader has agreed, and gets only the address. */
+  let pending = null;
+  async function fetchLink(link) {
+    if (!settings.fetchOk) { pending = link; $('consent').hidden = false; $('consent').scrollIntoView({ block: 'center' }); return; }
+    toast('Fetching the article', null, 0);
+    try {
+      const r = await fetch('https://r.jina.ai/' + link.url, { headers: { 'X-Respond-With': 'html' }, credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(45000) });
+      if (r.status === 429) throw new Error('Too many articles were fetched in the last minute. Wait a little and try again.');
+      if (!r.ok) throw new Error('');
+      const part = Import.fromHtml(await r.text(), link.title), size = measure(part.html);
+      if (size.words < 150 || (size.words < 500 && /captcha|enable javascript|verify you are|access denied|subscribe to (?:continue|read|keep)|(?:sign|log) in to (?:continue|read)|already a subscriber/i.test(size.plain))) throw new Error('');
+      part.info = { headline: '', author: '', date: '', source: '', items: [], ...part.info, url: link.url };
+      const doc = await addDoc(part);
+      links = links.filter(l => l !== link);
+      await Store.remove('docs', link.id);
+      openDoc(doc.id);
+    } catch (e) {
+      const known = e.message.startsWith('Too many') ? e.message : 'The article could not be fetched in full. Open it, then click Copy to Clearpage in your bookmarks bar.';
+      toast(known, null, 12000);
+    }
+  }
+  $('agree').onclick = () => { $('consent').hidden = true; set({ fetchOk: true }); if (pending) fetchLink(pending); };
+  $('decline').onclick = () => { $('consent').hidden = true; pending = null; };
 
   const measure = html => { const plain = Import.plain(html).replace(/\s+/g, ' ').trim(); return { plain, words: words(plain) }; };
   async function addDoc(part) {
@@ -197,6 +245,7 @@ something of your own. You can remove this sample there.`,
     $('paste').value = '';
     typing();
     const found = Meta.links(text) || richLinks(rich);
+    if (found && found.length === 1) { openAddress(found[0].url, found[0].title); return; }
     if (found) { addLinks(found); return; }
     const parts = Meta.splitArticles(text), added = [];
     if (parts.length > 1) {
@@ -263,10 +312,11 @@ something of your own. You can remove this sample there.`,
     const title = (h1 && h1.innerText.trim()) || meta('og:title') || d.title;
     const head = [by && !/^http/.test(by) && 'Author: ' + by, !isNaN(when) && 'Publication date: ' + when.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
       'Publication title: ' + (meta('og:site_name') || location.hostname.replace(/^www\./, '')), 'Source: ' + location.href.split(/[?#]/)[0]].filter(Boolean);
+    const article = { html: `<h1>${esc(title)}</h1>` + head.map(h => `<p>${esc(h)}</p>`).join('') + html, text: [title, ...head, text].join('\n\n') };
     const put = e => {
       e.preventDefault(); e.stopImmediatePropagation();
-      e.clipboardData.setData('text/html', `<h1>${esc(title)}</h1>` + head.map(h => `<p>${esc(h)}</p>`).join('') + html);
-      e.clipboardData.setData('text/plain', [title, ...head, text].join('\n\n'));
+      e.clipboardData.setData('text/html', article.html);
+      e.clipboardData.setData('text/plain', article.text);
     };
     addEventListener('copy', put, true);
     const ok = d.execCommand('copy');
@@ -276,9 +326,40 @@ something of your own. You can remove this sample there.`,
     note.style.cssText = 'position:fixed;z-index:2147483647;top:20px;left:50%;transform:translateX(-50%);padding:14px 22px;border-radius:12px;background:#34122b;color:#fff;font:600 17px system-ui';
     d.body.append(note);
     setTimeout(() => note.remove(), 5000);
-    if (ok && app) open(app, 'clearpage');
+    if (!app) return;
+    /* Clearpage says when it is ready; then it is handed the article directly. */
+    const to = new URL(app).origin;
+    addEventListener('message', function hand(e) {
+      if (e.origin !== to || e.data !== 'clearpage-ready') return;
+      removeEventListener('message', hand);
+      e.source.postMessage({ clearpage: article }, to);
+    });
+    open(app + '#receive-' + Date.now(), 'clearpage');
   }
+  function receive() {
+    if (!opener) { toast('Press paste to read the article you copied.', null, 12000); return; }
+    const late = setTimeout(() => { removeEventListener('message', got); toast('Press paste to read the article you copied.', null, 12000); }, 3000);
+    function got(e) {
+      if (e.source !== opener || !e.data || !e.data.clearpage) return;
+      const { html, text } = e.data.clearpage;
+      clearTimeout(late);
+      removeEventListener('message', got);
+      if (typeof html === 'string' && typeof text === 'string') { closeDoc(); take(text, html); }
+    }
+    addEventListener('message', got);
+    opener.postMessage('clearpage-ready', '*');
+  }
+  function route() {
+    const hash = location.hash;
+    if (!/^#(?:read=|receive)/.test(hash)) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    if (hash.startsWith('#receive')) receive();
+    else { let url = ''; try { url = decodeURIComponent(hash.slice(6)); } catch { return; } openAddress(url); }
+  }
+  addEventListener('hashchange', route);
   const APP = /^https?:$/.test(location.protocol) ? location.href.split(/[?#]/)[0] : '';
+  $('address-tip').hidden = !APP;
+  $('address').textContent = APP;
   $('grab').href = 'javascript:' + encodeURIComponent(`(${grabber})(${JSON.stringify(APP)})`);
   $('grab').onclick = e => { e.preventDefault(); toast('Drag this button to your bookmarks bar. Then click it there while an article is open.'); };
   $('open').onclick = () => $('files').click();
@@ -382,7 +463,7 @@ something of your own. You can remove this sample there.`,
     scrollTo(0, 0);
   }
   $('back').onclick = () => { closeDoc(); if (history.state && history.state.reading) history.back(); };
-  addEventListener('popstate', closeDoc);
+  addEventListener('popstate', () => { if (!/^#(?:read=|receive)/.test(location.hash)) closeDoc(); });
 
   function savePosition() {
     clearTimeout(saveTimer); saveTimer = 0;
@@ -560,7 +641,7 @@ something of your own. You can remove this sample there.`,
   $('reset').onclick = () => {
     const before = { ...settings };
     $('font-name').value = '';
-    set(DEFAULTS); rerender();
+    set({ ...DEFAULTS, fetchOk: settings.fetchOk }); rerender();
     toast('Appearance reset.', () => { set(before); rerender(); });
   };
 
@@ -661,6 +742,7 @@ something of your own. You can remove this sample there.`,
     if (userFonts.size) { renderFonts(); applyLook(); }
     renderHome();
     if (matchMedia('(hover: hover)').matches) $('paste').focus({ preventScroll: true });
+    route();
     /* Ask the browser not to clear saved texts when it is short of space. */
     if (docs.length > 1 && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});

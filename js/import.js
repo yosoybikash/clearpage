@@ -78,7 +78,7 @@
   function fromPaste(text, rich) {
     if (rich) {
       const d = new DOMParser().parseFromString(rich, 'text/html');
-      const paras = [...d.querySelectorAll('p,li')].filter(p => p.textContent.trim());
+      const paras = [...d.querySelectorAll('p,li')].filter(p => p.textContent.trim() && !Meta.classify(p.textContent.trim()));
       const broken = paras.filter(p => !/[.!?…:;"”’)\]]\s*$/.test(p.textContent)).length;
       if (paras.length > 1 && broken < paras.length * 0.5) {
         const html = sanitise(rich);
@@ -101,8 +101,10 @@
     try { article = new Readability(doc).parse(); } catch { /* fall back to the whole page */ }
     if (article && article.textContent.trim().length > 200) {
       const part = tuck({ title: (article.title || title).trim(), html: sanitise(article.content) });
-      const known = { author: (article.byline || '').replace(/^by\s+/i, ''), source: article.siteName || '' };
-      if (known.author || known.source) {
+      const known = { author: (article.byline || '').replace(/^by\s+/i, ''), source: article.siteName || '', date: '' };
+      const when = new Date(article.publishedTime || NaN);
+      if (!isNaN(when)) known.date = when.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      if (known.author || known.source || known.date) {
         part.info = part.info || { headline: '', author: '', date: '', source: '', url: '', items: [] };
         for (const k in known) part.info[k] = part.info[k] || known[k];
       }
@@ -331,5 +333,5 @@
     return doc;
   }
 
-  window.Import = { fromFile, fromPaste, fromText, tuck, titleFrom, sanitise, plain };
+  window.Import = { fromFile, fromHtml, fromPaste, fromText, tuck, titleFrom, sanitise, plain };
 })();

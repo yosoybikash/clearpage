@@ -12,11 +12,12 @@ Clearpage turns hard-to-read text into a clean page, in the font you like. Paste
 - **Tucks away the clutter.** Author, date, source, word count, copyright and database codes fold into *Article details*. Nothing is deleted, and one click puts them back in the text.
 - **Looks how you want:** nine built-in fonts, including Atkinson Hyperlegible and OpenDyslexic, or your own font file. You can change the size, line length, spacing, boldness and colours.
 - **Newspaper styles** set headlines and text in free fonts close to those of The Atlantic and The New York Times. The papers' own fonts are licensed and are not included; if you have a licence, add the font file.
-- **Collects from websites.** Paste a list of links to keep as a reading list. A *Copy to Clearpage* bookmark copies the article you have open, with its headline, author and date.
+- **Collects from websites.** A *Copy to Clearpage* bookmark opens the article you are viewing as a clean read, with its headline, author and date. Paste a list of links to keep as a reading list.
+- **Opens by address.** On GitHub Pages, put your Clearpage address in front of an open article's address: `https://yosoybikash.github.io/clearpage/https://example.com/story`.
 - **Keeps your place** in every text and shows the time left.
 - **Reads aloud** with your device's own voice.
 - **Saves a copy** as a web page or a PDF.
-- **Stays private.** There is no account, server or tracking. Texts are stored only in your browser.
+- **Stays private.** There is no account, server or tracking. Texts are stored only in your browser. If you choose to fetch open articles by address, that address (and nothing else) goes to [Jina Reader](https://jina.ai/reader), an outside service. Clearpage asks first.
 
 ## Use it
 
@@ -28,7 +29,7 @@ To put it online with GitHub Pages, open the repository's **Settings → Pages**
 
 - The *Copy to Clearpage* bookmark copies only what you can already see on the page. It does not sign in or get past a paywall.
 - It can't read scanned PDFs, which are pictures of pages. Run them through text recognition (OCR) first.
-- It can't open copy-protected (DRM) books, or fetch a page from a link. For a page behind a library sign-in, copy the text or save the page, then open that.
+- It can't open copy-protected (DRM) books. Pages behind a sign-in can't be opened by address: use the bookmark, or copy the text and paste it.
 - Built-in fonts cover Latin alphabets. Other scripts use your device's fonts, or a font you add.
 - Clearing your browser's site data deletes your saved texts, so keep the original files.
 

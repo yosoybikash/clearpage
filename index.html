@@ -6,8 +6,9 @@
 <meta name="claude:search" content="A reading app for hard-to-read text. Paste an article or open a PDF, EPUB, Word file, web page or plain text file; it repairs broken lines, folds away author and copyright details, and shows a clean page with a choice of fonts, sizes, spacing and colours. The home screen is one large line to paste into, above a list of titles with lines as long as each read. Also called a reader mode, e-reader or text viewer.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Paste messy text or open a file, and read it on a clean page in the font you like.">
-<!-- Nothing may be sent to or loaded from another site: texts stay in this browser. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<!-- Nothing may be loaded from or sent to another site, except an article's address to
+     Jina Reader, and only after the reader agrees to it (see fetchLink in js/app.js). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' https://r.jina.ai; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -35,14 +36,19 @@
       <ol>
         <li id="how-drag">Once only: drag this button to your bookmarks bar. <a id="grab" href="#">Copy to Clearpage</a></li>
         <li>Open an article and sign in as you normally do. Then click <b>Copy to Clearpage</b> in your bookmarks bar.</li>
-        <li>Come back here and paste.</li>
+        <li>The article opens here, ready to read. If it doesn't, press paste: it is already copied.</li>
       </ol>
       <p>On a phone, or if the button does nothing on a site, select all the text, copy it and paste it here. You can also paste a list of links to keep as a reading list.</p>
+      <p id="address-tip">For an article that needs no sign-in, put <b id="address"></b> in front of its address.</p>
     </div>
   </section>
-  <section id="links-box" hidden><h2>To collect</h2><p id="waiting" role="status"></p><ul id="links"></ul></section>
+  <section id="links-box" hidden><h2>To collect</h2><p id="waiting" role="status"></p>
+    <div id="consent" hidden>
+      <p>Clearpage can't open other sites by itself. It can ask Jina Reader, a free outside service, to fetch open articles. Jina gets the article's address, never your sign-ins or saved texts.</p>
+      <div class="row"><button id="agree" class="primary" type="button">Fetch articles this way</button><button id="decline" type="button">Not now</button></div>
+    </div><ul id="links"></ul></section>
   <section id="shelf"><h2 class="sr">Your texts</h2><ul id="cards"></ul><p id="empty" hidden></p></section>
-  <footer>Your texts stay in this browser. Nothing is uploaded.</footer>
+  <footer>Your texts stay in this browser. They are never uploaded.</footer>
 </main>
 
 <div id="reader" hidden>

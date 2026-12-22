@@ -81,3 +81,15 @@ test('matches a headline to a saved link', () => {
   assert.ok(sameTitle('What the Machines Want From Us', 'What the Machines Want from Us - The Atlantic'));
   assert.ok(!sameTitle('What the Machines Want', 'A History of Bread'));
 });
+
+test('knows which papers usually need a sign-in', () => {
+  const { needsSignIn } = require('../js/meta.js');
+  assert.ok(needsSignIn('https://www.nytimes.com/2026/x.html') && needsSignIn('http://nrs.harvard.edu/x'));
+  assert.ok(!needsSignIn('https://www.technologyreview.com/x') && !needsSignIn('https://notnytimes.com/x'));
+});
+
+test('keeps a short headline that looks like a name', () => {
+  const r = extract(['Signed In Story', 'Author: Ana Reed', 'Publication date: 20 December 2026', 'Signed In Story', 'By Ana Reed', BODY]);
+  assert.equal(r.info.headline, 'Signed In Story');
+  assert.equal(r.info.author, 'Ana Reed');
+});

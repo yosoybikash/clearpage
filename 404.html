@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clearpage</title>
+<style>body{margin:20vh auto;max-width:34em;padding:0 24px;font:18px/1.5 system-ui,sans-serif;color-scheme:light dark}</style>
+</head>
+<body>
+<p id="note">There is no page at this address. <a id="home" href="./">Go to Clearpage</a></p>
+<script>
+/* GitHub Pages shows this page for any unknown address. That lets an article's
+   address be typed after Clearpage's own: .../clearpage/https://example.com/story */
+(function () {
+  var path = location.pathname, at = path.search(/https?:\/{1,2}[^/]/i);
+  var base = at > 0 ? path.slice(0, at) : '/' + (location.hostname.endsWith('.github.io') ? path.split('/')[1] + '/' : '');
+  document.getElementById('home').href = base;
+  if (at < 1) return;
+  var url = path.slice(at).replace(/^(https?:)\/{1,2}/i, '$1//') + location.search;
+  location.replace(base + '#read=' + encodeURIComponent(url));
+})();
+</script>
+</body>
+</html>

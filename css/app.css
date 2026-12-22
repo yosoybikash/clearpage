@@ -48,6 +48,13 @@ button { min-height: 44px; padding: 8px 16px; border: 1.5px solid currentColor; 
 #links a:hover { text-decoration: underline; text-underline-offset: 4px }
 #links small, #cards small { color: var(--soft); font-size: 15px }
 #links small { display: block }
+#links .here { border: 0; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; flex: none }
+#links .next { border-bottom: 3px solid var(--accent) }
+#consent { max-width: 62ch; padding: 16px 0 8px }
+#consent p { margin: 0 0 12px }
+#consent .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700 }
+#address { overflow-wrap: anywhere }
+#how p + p { margin-top: 10px }
 .remove { border: 0; padding: 8px 0; color: var(--soft); font-size: 14px; flex: none }
 .remove:hover { color: var(--ink); text-decoration: underline }
 #cards li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: end; padding-bottom: 30px }
