@@ -12,7 +12,7 @@
   };
   /* Papers that usually ask readers to sign in or subscribe. */
   const SIGN_IN = ['theatlantic.com', 'nytimes.com', 'washingtonpost.com', 'wsj.com', 'newyorker.com', 'ft.com', 'economist.com', 'bloomberg.com', 'bostonglobe.com',
-    'foreignaffairs.com', 'foreignpolicy.com', 'hbr.org', 'project-syndicate.org', 'wired.com', 'harvard.edu', 'proquest.com', 'factiva.com', 'ebsco.com', 'oclc.org', 'openathens.net'];
+    'foreignaffairs.com', 'foreignpolicy.com', 'hbr.org', 'project-syndicate.org', 'wired.com'];
   const NAMES = new Map(Object.values(SOURCES).flatMap(n => [[n.toLowerCase(), n], [n.replace(/^The /, '').toLowerCase(), n]]));
   const MONTH = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.?';
   const DATE = `(?:\\d{1,2} ${MONTH},? \\d{4}|${MONTH} \\d{1,2},? \\d{4}|\\d{4}-\\d{2}-\\d{2})`;
@@ -160,6 +160,16 @@
     return small > 0 && [...x].filter(w => y.has(w)).length >= small * 0.6;
   }
 
-  const api = { classify, extract, splitArticles, links, sourceOf, needsSignIn, titleFromUrl, sameTitle };
+  /* Checks a list of recommended articles before any of it is shown. */
+  function recommended(data) {
+    const text = v => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, 300) : '');
+    const list = data && Array.isArray(data.articles) ? data.articles : [];
+    return list.slice(0, 30).map(a => a && typeof a === 'object' && ({
+      title: text(a.title), url: text(a.url), source: text(a.source), author: text(a.author), date: text(a.date), why: text(a.why),
+      minutes: Number.isFinite(a.minutes) && a.minutes > 0 ? Math.round(a.minutes) : 0, login: a.login === true,
+    })).filter(a => a && a.title && /^https:\/\/[^\s"<>]+$/.test(a.url));
+  }
+
+  const api = { classify, recommended, extract, splitArticles, links, sourceOf, needsSignIn, titleFromUrl, sameTitle };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Meta = api;
 })(typeof window === 'undefined' ? globalThis : window);

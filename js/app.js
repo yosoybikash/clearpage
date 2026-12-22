@@ -114,6 +114,8 @@ something of your own. You can remove this sample there.`,
     $('empty').hidden = shown.length > 0;
     $('empty').textContent = q ? 'No text contains those words.' : 'Nothing here yet. Whatever you paste is kept here for next time.';
 
+    renderPicks();
+
     links.sort((a, b) => a.added - b.added);
     $('links-box').hidden = !links.length;
     const next = waitingFor(), first = links.find(l => l.id === asked);
@@ -121,7 +123,7 @@ something of your own. You can remove this sample there.`,
     $('waiting').textContent = first ? (Meta.needsSignIn(first.url) ? 'This one usually needs a sign-in. Open it, sign in, then click Copy to Clearpage in your bookmarks bar.' : 'Open it, or let Clearpage fetch it with Read here.') : next ? `Opened “${next.title}”. Copy the article there, then come back and paste.` : 'Open one, sign in if it asks, copy the article, then paste it here.';
     $('links').replaceChildren(...links.map(l => el('li', { className: l === first ? 'next' : '' },
       el('a', { href: l.url, target: '_blank', rel: 'noopener', onclick: () => { l.openedAt = Date.now(); Store.put('docs', l).catch(() => {}); setTimeout(renderHome); } },
-        l.title, el('small', { textContent: Meta.sourceOf(l.url) + (Meta.needsSignIn(l.url) ? ', may need a sign-in' : '') })),
+        l.title, el('small', { textContent: Meta.sourceOf(l.url) + (Meta.needsSignIn(l.url) ? ', requires additional login' : '') })),
       ...(CAN_FETCH && !Meta.needsSignIn(l.url) ? [el('button', { className: 'here', type: 'button', textContent: 'Read here', onclick: () => fetchLink(l) })] : []),
       removeButton(l.title, () => removeLink(l)))));
   }
@@ -150,10 +152,11 @@ something of your own. You can remove this sample there.`,
 
   /* Opens one article by its address: .../clearpage/https://example.com/story, or a pasted link. */
   let asked = '';
+  const savedFrom = url => docs.find(d => d.info && d.info.url && samePage(d.info.url, url));
   async function openAddress(url, title) {
     try { url = new URL(url).href; } catch { return; }
     if (!/^https?:/.test(url)) return;
-    const have = docs.find(d => d.info && d.info.url === url);
+    const have = savedFrom(url);
     if (have) { openDoc(have.id); return; }
     let link = links.find(l => l.url === url);
     if (!link) {
@@ -172,7 +175,7 @@ something of your own. You can remove this sample there.`,
      Jina Reader. It is asked only after the reader has agreed, and gets only the address. */
   let pending = null;
   async function fetchLink(link) {
-    if (!settings.fetchOk) { pending = link; $('consent').hidden = false; $('consent').scrollIntoView({ block: 'center' }); return; }
+    if (!settings.fetchOk) { pending = link; $('consent').hidden = false; $('agree').focus(); return; }
     toast('Fetching the article', null, 0);
     try {
       const r = await fetch('https://r.jina.ai/' + link.url, { headers: { 'X-Respond-With': 'html' }, credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(45000) });
@@ -187,11 +190,47 @@ something of your own. You can remove this sample there.`,
       openDoc(doc.id);
     } catch (e) {
       const known = e.message.startsWith('Too many') ? e.message : 'The article could not be fetched in full. Open it, then click Copy to Clearpage in your bookmarks bar.';
+      if (!links.includes(link)) { links.push(link); await persist(link); renderHome(); }
       toast(known, null, 12000);
     }
   }
   $('agree').onclick = () => { $('consent').hidden = true; set({ fetchOk: true }); if (pending) fetchLink(pending); };
   $('decline').onclick = () => { $('consent').hidden = true; pending = null; };
+
+  /* Recommended readings come from recommended.json, kept beside the app. */
+  const PICKS_FIRST = 6;
+  let picks = [], allPicks = false;
+  async function loadPicks() {
+    try {
+      const r = await fetch('recommended.json', { cache: 'no-cache' });
+      if (r.ok) picks = Meta.recommended(await r.json());
+    } catch { /* no list, or opened as a file: the section stays hidden */ }
+    renderPicks();
+  }
+  function renderPicks() {
+    $('picks').hidden = !picks.length;
+    $('all-picks').hidden = allPicks || picks.length <= PICKS_FIRST;
+    $('all-picks').textContent = `Show all ${picks.length}`;
+    $('pick-list').replaceChildren(...picks.slice(0, allPicks ? picks.length : PICKS_FIRST).map(p => {
+      const facts = [p.source, p.author, p.date, p.minutes && `${p.minutes} min`, savedFrom(p.url) ? 'In your texts' : p.login && 'Requires additional login'];
+      return el('li', {}, el('a', { href: p.url, target: '_blank', rel: 'noopener', onclick: e => openPick(e, p) },
+        el('b', { textContent: p.title }), el('span', { textContent: p.why }), el('small', { textContent: facts.filter(Boolean).join(', ') })));
+    }));
+  }
+  $('all-picks').onclick = () => { allPicks = true; renderPicks(); $('pick-list').children[PICKS_FIRST].firstChild.focus(); };
+
+  function openPick(e, pick) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const saved = savedFrom(pick.url);
+    if (saved) { e.preventDefault(); openDoc(saved.id); return; }
+    const link = links.find(l => l.url === pick.url) || { id: newId(), kind: 'link', added: Date.now(), url: pick.url, title: pick.title };
+    if (!pick.login && CAN_FETCH) { e.preventDefault(); fetchLink(link); return; }
+    /* The article opens in a new tab. Remember it, so the copied text is matched to it. */
+    link.openedAt = Date.now();
+    if (!links.includes(link)) links.push(link);
+    persist(link);
+    setTimeout(renderHome);
+  }
 
   const measure = html => { const plain = Import.plain(html).replace(/\s+/g, ' ').trim(); return { plain, words: words(plain) }; };
   async function addDoc(part) {
@@ -201,11 +240,11 @@ something of your own. You can remove this sample there.`,
     return doc;
   }
 
+  const samePage = (a, b) => { const path = u => { const x = new URL(u); return x.hostname + x.pathname.replace(/\/$/, ''); }; try { return path(a) === path(b); } catch { return false; } };
   /* If the pasted article is one from the reading list, tick it off there. */
   async function matchLink(doc) {
-    const path = u => { try { const x = new URL(u); return x.hostname + x.pathname.replace(/\/$/, ''); } catch { return ''; } };
     const info = doc.info || {}, waiting = waitingFor();
-    const link = links.find(l => info.url && path(l.url) === path(info.url)) || links.find(l => info.headline && Meta.sameTitle(l.title, info.headline))
+    const link = links.find(l => info.url && samePage(l.url, info.url)) || links.find(l => info.headline && Meta.sameTitle(l.title, info.headline))
       || (waiting && doc.words > 150 && !info.headline && (!info.source || info.source === Meta.sourceOf(waiting.url) || !Object.values(STYLES).some(s => s.source === info.source)) ? waiting : null);
     if (!link) return null;
     const before = { title: doc.title, info: doc.info };
@@ -361,6 +400,11 @@ something of your own. You can remove this sample there.`,
   $('address-tip').hidden = !APP;
   $('address').textContent = APP;
   $('grab').href = 'javascript:' + encodeURIComponent(`(${grabber})(${JSON.stringify(APP)})`);
+  $('bar-keys').textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? '⇧ ⌘ B' : 'Ctrl + Shift + B';
+  $('grab-code').onclick = async () => {
+    try { await navigator.clipboard.writeText($('grab').href); toast('Code copied. Now add a bookmark and paste it as the address.'); }
+    catch { toast('Your browser blocked copying. Drag the button instead.'); }
+  };
   $('grab').onclick = e => { e.preventDefault(); toast('Drag this button to your bookmarks bar. Then click it there while an article is open.'); };
   $('open').onclick = () => $('files').click();
   $('files').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) addFiles(f); };
@@ -742,6 +786,7 @@ something of your own. You can remove this sample there.`,
     if (userFonts.size) { renderFonts(); applyLook(); }
     renderHome();
     if (matchMedia('(hover: hover)').matches) $('paste').focus({ preventScroll: true });
+    loadPicks();
     route();
     /* Ask the browser not to clear saved texts when it is short of space. */
     if (docs.length > 1 && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});

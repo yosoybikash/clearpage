@@ -84,7 +84,7 @@ test('matches a headline to a saved link', () => {
 
 test('knows which papers usually need a sign-in', () => {
   const { needsSignIn } = require('../js/meta.js');
-  assert.ok(needsSignIn('https://www.nytimes.com/2026/x.html') && needsSignIn('http://nrs.harvard.edu/x'));
+  assert.ok(needsSignIn('https://www.nytimes.com/2026/x.html'));
   assert.ok(!needsSignIn('https://www.technologyreview.com/x') && !needsSignIn('https://notnytimes.com/x'));
 });
 
@@ -92,4 +92,14 @@ test('keeps a short headline that looks like a name', () => {
   const r = extract(['Signed In Story', 'Author: Ana Reed', 'Publication date: 20 December 2026', 'Signed In Story', 'By Ana Reed', BODY]);
   assert.equal(r.info.headline, 'Signed In Story');
   assert.equal(r.info.author, 'Ana Reed');
+});
+
+test('the published list of recommended readings is valid', () => {
+  const { recommended } = require('../js/meta.js');
+  const data = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '../recommended.json'), 'utf8'));
+  assert.match(data.updated, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(data.articles.length > 0);
+  assert.equal(recommended(data).length, data.articles.length);
+  assert.deepEqual(recommended({ articles: [null, 'x', { title: 'a', url: 'javascript:alert(1)' }, { title: '', url: 'https://a.b' }] }), []);
+  assert.deepEqual(recommended(null), []);
 });

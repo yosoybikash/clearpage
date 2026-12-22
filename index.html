@@ -34,7 +34,9 @@
     </div>
     <div id="how" hidden>
       <ol>
-        <li id="how-drag">Once only: drag this button to your bookmarks bar. <a id="grab" href="#">Copy to Clearpage</a></li>
+        <li id="how-drag">Once only, on a computer: show your bookmarks bar with <b id="bar-keys"></b>. It is the strip under the address bar. Then press and hold this button, drag it up onto that strip, and let go.
+          <br><a id="grab" href="#">Copy to Clearpage</a>
+          <details><summary>Dragging doesn't work</summary><p>Copy the button's code, right-click the bookmarks bar and choose <b>Add page</b> (or <b>Add bookmark</b>). Name it Copy to Clearpage, paste the code as its address, and save.</p><button id="grab-code" type="button">Copy the code</button></details></li>
         <li>Open an article and sign in as you normally do. Then click <b>Copy to Clearpage</b> in your bookmarks bar.</li>
         <li>The article opens here, ready to read. If it doesn't, press paste: it is already copied.</li>
       </ol>
@@ -42,14 +44,20 @@
       <p id="address-tip">For an article that needs no sign-in, put <b id="address"></b> in front of its address.</p>
     </div>
   </section>
-  <section id="links-box" hidden><h2>To collect</h2><p id="waiting" role="status"></p>
-    <div id="consent" hidden>
-      <p>Clearpage can't open other sites by itself. It can ask Jina Reader, a free outside service, to fetch open articles. Jina gets the article's address, never your sign-ins or saved texts.</p>
-      <div class="row"><button id="agree" class="primary" type="button">Fetch articles this way</button><button id="decline" type="button">Not now</button></div>
-    </div><ul id="links"></ul></section>
-  <section id="shelf"><h2 class="sr">Your texts</h2><ul id="cards"></ul><p id="empty" hidden></p></section>
+  <section id="links-box" hidden><h2>To collect</h2><p id="waiting" role="status"></p><ul id="links"></ul></section>
+  <section id="picks" hidden>
+    <h2>Recommended readings</h2>
+    <ol id="pick-list"></ol>
+    <button id="all-picks" type="button" hidden></button>
+  </section>
+  <section id="shelf"><h2>Your texts</h2><ul id="cards"></ul><p id="empty" hidden></p></section>
   <footer>Your texts stay in this browser. They are never uploaded.</footer>
 </main>
+
+<div id="consent" role="dialog" aria-label="Fetching articles" hidden>
+      <p>Clearpage can't open other sites by itself. It can ask Jina Reader, a free outside service, to fetch open articles. Jina gets the article's address, never your sign-ins or saved texts.</p>
+      <div class="row"><button id="agree" class="primary" type="button">Fetch articles this way</button><button id="decline" type="button">Not now</button></div>
+    </div>
 
 <div id="reader" hidden>
   <header id="bar">
