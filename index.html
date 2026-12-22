@@ -21,6 +21,7 @@
 <main id="home">
   <header>
     <h1>Clearpage</h1>
+    <button id="picks-home" class="picks-btn" type="button" aria-expanded="false" aria-controls="picks" hidden>Recommended readings</button>
     <label class="search" for="filter"><span class="sr">Search your texts</span><input id="filter" type="search" placeholder="Search"></label>
   </header>
   <section class="add">
@@ -45,14 +46,14 @@
     </div>
   </section>
   <section id="links-box" hidden><h2>To collect</h2><p id="waiting" role="status"></p><ul id="links"></ul></section>
-  <section id="picks" hidden>
-    <h2>Recommended readings</h2>
-    <ol id="pick-list"></ol>
-    <button id="all-picks" type="button" hidden></button>
-  </section>
   <section id="shelf"><h2>Your texts</h2><ul id="cards"></ul><p id="empty" hidden></p></section>
   <footer>Your texts stay in this browser. They are never uploaded.</footer>
 </main>
+
+<aside id="picks" aria-label="Recommended readings" hidden>
+  <div class="sheet-head"><h2>Recommended readings</h2><button id="picks-close" type="button">Hide</button></div>
+  <ol id="pick-list"></ol>
+</aside>
 
 <div id="consent" role="dialog" aria-label="Fetching articles" hidden>
       <p>Clearpage can't open other sites by itself. It can ask Jina Reader, a free outside service, to fetch open articles. Jina gets the article's address, never your sign-ins or saved texts.</p>
@@ -62,6 +63,7 @@
 <div id="reader" hidden>
   <header id="bar">
     <button id="back" type="button">Your texts</button>
+    <button id="picks-reader" class="picks-btn" type="button" aria-expanded="false" aria-controls="picks" hidden>Readings</button>
     <span id="bar-title"></span>
     <button id="toc-btn" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
     <button id="listen" type="button">Listen</button>

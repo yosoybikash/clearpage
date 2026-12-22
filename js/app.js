@@ -26,7 +26,7 @@
     ['weight', 'Boldness', 300, 700, 10, v => String(v)],
   ];
   const DEFAULTS = {
-    font: 'Literata', style: '', auto: true, fetchOk: false, theme: 'warm', ownBg: '#fdf6f0', ownInk: '#2a1f26', size: 20, width: 66, leading: 1.6, gap: 0.9, tracking: 0, weight: 400,
+    font: 'Literata', style: '', auto: true, fetchOk: false, picksOpen: true, theme: 'warm', ownBg: '#fdf6f0', ownInk: '#2a1f26', size: 20, width: 66, leading: 1.6, gap: 0.9, tracking: 0, weight: 400,
     justify: false, indent: false, split: true, rate: 1,
   };
   const SAMPLE = {
@@ -115,7 +115,6 @@ something of your own. You can remove this sample there.`,
     $('empty').textContent = q ? 'No text contains those words.' : 'Nothing here yet. Whatever you paste is kept here for next time.';
 
     renderPicks();
-
     links.sort((a, b) => a.added - b.added);
     $('links-box').hidden = !links.length;
     const next = waitingFor(), first = links.find(l => l.id === asked);
@@ -198,34 +197,66 @@ something of your own. You can remove this sample there.`,
   $('decline').onclick = () => { $('consent').hidden = true; pending = null; };
 
   /* Recommended readings come from recommended.json, kept beside the app. */
-  const PICKS_FIRST = 6;
-  let picks = [], allPicks = false;
+  let picks = [];
   async function loadPicks() {
     try {
       const r = await fetch('recommended.json', { cache: 'no-cache' });
       if (r.ok) picks = Meta.recommended(await r.json());
-    } catch { /* no list, or opened as a file: the section stays hidden */ }
+    } catch { /* no list, or opened as a file: the sidebar stays away */ }
     renderPicks();
+    restorePicks();
   }
   function renderPicks() {
-    $('picks').hidden = !picks.length;
-    $('all-picks').hidden = allPicks || picks.length <= PICKS_FIRST;
-    $('all-picks').textContent = `Show all ${picks.length}`;
-    $('pick-list').replaceChildren(...picks.slice(0, allPicks ? picks.length : PICKS_FIRST).map(p => {
-      const facts = [p.source, p.author, p.date, p.minutes && `${p.minutes} min`, savedFrom(p.url) ? 'In your texts' : p.login && 'Requires additional login'];
-      return el('li', {}, el('a', { href: p.url, target: '_blank', rel: 'noopener', onclick: e => openPick(e, p) },
-        el('b', { textContent: p.title }), el('span', { textContent: p.why }), el('small', { textContent: facts.filter(Boolean).join(', ') })));
+    document.querySelectorAll('.picks-btn').forEach(b => { b.hidden = !picks.length; });
+    $('pick-list').replaceChildren(...picks.map(p => {
+      const saved = savedFrom(p.url), site = { href: p.url, target: '_blank', rel: 'noopener' };
+      const here = saved || (CAN_FETCH && !p.login);
+      const more = [p.author && `By ${p.author}.`, p.minutes && `About ${p.minutes} min.`].filter(Boolean).join(' ');
+      return el('li', {},
+        el('a', { ...site, className: 'title', textContent: p.title, onclick: e => (here ? readHere(e, p) : visitSite(p)) }),
+        el('small', { textContent: [p.source, p.date].filter(Boolean).join(', ') }),
+        ...(saved ? [el('small', { textContent: 'In your texts' })] : p.login ? [el('small', { textContent: 'Requires additional login' })] : []),
+        el('div', { className: 'row' },
+          ...(here ? [el('a', { ...site, textContent: 'Open in Clearpage', onclick: e => readHere(e, p) })] : []),
+          el('a', { ...site, textContent: 'Visit site', onclick: () => visitSite(p) })),
+        ...(p.why || more ? [el('details', {}, el('summary', { textContent: 'About this' }), el('p', { textContent: [p.why, more].filter(Boolean).join(' ') }))] : []));
     }));
   }
-  $('all-picks').onclick = () => { allPicks = true; renderPicks(); $('pick-list').children[PICKS_FIRST].firstChild.focus(); };
 
-  function openPick(e, pick) {
+  /* The sidebar sits beside the home page on a wide screen, where it stays open or
+     closed as the reader left it. Elsewhere it opens over the page. */
+  const wide = matchMedia('(min-width: 1000px)');
+  function showPicks(on) {
+    on = on && picks.length > 0;
+    if (on) renderPicks();
+    $('picks').hidden = !on;
+    keepPlace(() => document.body.classList.toggle('picks-beside', on));
+    document.querySelectorAll('.picks-btn').forEach(b => b.setAttribute('aria-expanded', on));
+  }
+  const restorePicks = () => showPicks(!current && wide.matches && settings.picksOpen);
+  function togglePicks(on) {
+    if (!current && wide.matches) { settings.picksOpen = on; Store.settings(settings); }
+    if (on && current) panel('look', false);
+    showPicks(on);
+    if (on) $('picks-close').focus(); else $(current ? 'picks-reader' : 'picks-home').focus();
+  }
+  $('picks-home').onclick = () => togglePicks(true);
+  $('picks-reader').onclick = () => togglePicks($('picks').hidden);
+  $('picks-close').onclick = () => togglePicks(false);
+  wide.addEventListener('change', restorePicks);
+
+  const linkFor = pick => links.find(l => l.url === pick.url) || { id: newId(), kind: 'link', added: Date.now(), url: pick.url, title: pick.title };
+  function readHere(e, pick) {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
     const saved = savedFrom(pick.url);
-    if (saved) { e.preventDefault(); openDoc(saved.id); return; }
-    const link = links.find(l => l.url === pick.url) || { id: newId(), kind: 'link', added: Date.now(), url: pick.url, title: pick.title };
-    if (!pick.login && CAN_FETCH) { e.preventDefault(); fetchLink(link); return; }
-    /* The article opens in a new tab. Remember it, so the copied text is matched to it. */
+    if (saved) openDoc(saved.id); else fetchLink(linkFor(pick));
+  }
+  /* The article opens in a new tab. If it needs a login, remember it, so that the
+     text copied there is matched to it. */
+  function visitSite(pick) {
+    if (!pick.login || savedFrom(pick.url)) return;
+    const link = linkFor(pick);
     link.openedAt = Date.now();
     if (!links.includes(link)) links.push(link);
     persist(link);
@@ -486,6 +517,7 @@ something of your own. You can remove this sample there.`,
     $('reader').hidden = false;
     $('toast').hidden = true;
     applyLook();
+    showPicks(false);
     $('page').focus({ preventScroll: true });
     if (!history.state || !history.state.reading) { try { history.pushState({ reading: true }, ''); } catch { /* sandboxed */ } }
     const go = () => { scrollTo(0, doc.pos * scrollRange()); onScroll(); };
@@ -504,6 +536,7 @@ something of your own. You can remove this sample there.`,
     $('home').hidden = false;
     applyLook();
     renderHome();
+    restorePicks();
     scrollTo(0, 0);
   }
   $('back').onclick = () => { closeDoc(); if (history.state && history.state.reading) history.back(); };
@@ -540,6 +573,7 @@ something of your own. You can remove this sample there.`,
   });
 
   function panel(id, show) {
+    if (show) showPicks(false);
     for (const p of ['look', 'toc']) {
       const on = p === id && show;
       $(p).hidden = !on;
@@ -685,7 +719,7 @@ something of your own. You can remove this sample there.`,
   $('reset').onclick = () => {
     const before = { ...settings };
     $('font-name').value = '';
-    set({ ...DEFAULTS, fetchOk: settings.fetchOk }); rerender();
+    set({ ...DEFAULTS, fetchOk: settings.fetchOk, picksOpen: settings.picksOpen }); rerender();
     toast('Appearance reset.', () => { set(before); rerender(); });
   };
 
@@ -748,7 +782,8 @@ something of your own. You can remove this sample there.`,
       if (e.key === 'Escape' && current && !$('look').hidden) panel('look', false);
       return;
     }
-    if (e.key === 'Escape') { if (!$('look').hidden || !$('toc').hidden) panel('look', false); else $('back').click(); }
+    if (e.key === 'Escape' && !$('picks').hidden) togglePicks(false);
+    else if (e.key === 'Escape') { if (!$('look').hidden || !$('toc').hidden) panel('look', false); else $('back').click(); }
     else if (e.key === '+' || e.key === '=') set({ size: Math.min(40, settings.size + 1) });
     else if (e.key === '-') set({ size: Math.max(14, settings.size - 1) });
     else if (e.key === 'a') $('look-btn').click();
