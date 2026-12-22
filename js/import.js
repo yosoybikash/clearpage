@@ -56,9 +56,21 @@
     return t.length > 70 ? t.slice(0, 70).replace(/\s+\S*$/, '') + '…' : t;
   }
 
+  /* Separates author, date, source and similar lines from the article.
+     `full` keeps the untouched version, so they can be put back. */
   function fromText(raw, title) {
-    const html = sanitise(textToHtml(raw));
-    return { title: title || titleFrom(html, 'Untitled'), html, raw };
+    const lines = raw.replace(/\r\n?/g, '\n').split('\n'), { drop, info } = Meta.extract(lines);
+    const full = sanitise(textToHtml(raw));
+    const html = drop.size ? sanitise(textToHtml(lines.map((l, i) => (drop.has(i) ? '' : l)).join('\n'))) : full;
+    return { title: title || info.headline || titleFrom(html, 'Untitled'), html, raw, ...(drop.size && { full, info }) };
+  }
+  function tuck(part) {
+    const box = document.createElement('div');
+    box.innerHTML = part.html;
+    const blocks = [...box.children], { drop, info } = Meta.extract(blocks.map(b => b.textContent));
+    if (!drop.size) return part;
+    blocks.forEach((b, i) => { if (drop.has(i)) b.remove(); });
+    return { ...part, title: part.title || info.headline, html: box.innerHTML, full: part.html, info };
   }
 
   /* Pasted rich text is used only when it has real structure. PDF viewers and old
@@ -70,7 +82,8 @@
       const broken = paras.filter(p => !/[.!?…:;"”’)\]]\s*$/.test(p.textContent)).length;
       if (paras.length > 1 && broken < paras.length * 0.5) {
         const html = sanitise(rich);
-        return { title: titleFrom(html, 'Untitled'), html };
+        const part = tuck({ title: '', html });
+        return { ...part, title: part.title || titleFrom(part.html, 'Untitled') };
       }
     }
     return fromText(text);
@@ -87,7 +100,13 @@
     let article = null;
     try { article = new Readability(doc).parse(); } catch { /* fall back to the whole page */ }
     if (article && article.textContent.trim().length > 200) {
-      return { title: (article.title || title).trim(), html: sanitise(article.content) };
+      const part = tuck({ title: (article.title || title).trim(), html: sanitise(article.content) });
+      const known = { author: (article.byline || '').replace(/^by\s+/i, ''), source: article.siteName || '' };
+      if (known.author || known.source) {
+        part.info = part.info || { headline: '', author: '', date: '', source: '', url: '', items: [] };
+        for (const k in known) part.info[k] = part.info[k] || known[k];
+      }
+      return part;
     }
     return { title, html: sanitise(body) };
   }
@@ -286,7 +305,7 @@
     endHead(); flush();
     const meta = info && info.info && (info.info.Title || '').trim();
     const good = meta && meta.length > 4 && !/\.(docx?|pdf|indd|tex|qxd|html?)$|^(untitled|microsoft word)/i.test(meta);
-    return { title: good ? meta : html.startsWith('<h2>') ? titleFrom(html, fallback) : fallback, html: sanitise(html) };
+    return tuck({ title: good ? meta : html.startsWith('<h2>') ? titleFrom(html, fallback) : fallback, html: sanitise(html) });
   }
 
   function decode(buffer) {
@@ -312,5 +331,5 @@
     return doc;
   }
 
-  window.Import = { fromFile, fromPaste, fromText, sanitise, plain };
+  window.Import = { fromFile, fromPaste, fromText, tuck, titleFrom, sanitise, plain };
 })();

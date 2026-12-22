@@ -8,7 +8,7 @@ Everything below is stored in this repository, so the app loads nothing from oth
 | `lib/purify.js` | [DOMPurify](https://github.com/cure53/DOMPurify) | 3.5.2 | Apache-2.0 or MPL-2.0 |
 | `lib/readability.js` | [Readability](https://github.com/mozilla/readability) | 0.6.0 | Apache-2.0 |
 | `lib/marked.js` | [marked](https://github.com/markedjs/marked) | 18.4.4 | MIT |
-| `fonts/*` | Literata, Source Serif 4, EB Garamond, Inter, Lexend, Atkinson Hyperlegible Next, OpenDyslexic (from [Fontsource](https://fontsource.org)) | 5.3 | SIL OFL 1.1 |
+| `fonts/*` | Literata, Newsreader, Gelasio, Libre Caslon Condensed, Source Serif 4, EB Garamond, Inter, Lexend, Atkinson Hyperlegible Next, OpenDyslexic (from [Fontsource](https://fontsource.org)) | 5.3 | SIL OFL 1.1 |
 
 `lib/pdf.js` joins the PDF.js library and its worker into one plain script, so PDFs open even when `index.html` is double-clicked. To rebuild it, install `pdfjs-dist` and `esbuild`, then bundle this file with `npx esbuild entry.mjs --bundle --minify --format=iife --outfile=lib/pdf.js`:
 

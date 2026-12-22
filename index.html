@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Clearpage reader</title>
-<meta name="claude:search" content="A reading app for hard-to-read text. Paste text or open a PDF, EPUB, Word file, web page or plain text file; it repairs broken lines and shows a clean page with a choice of fonts, sizes, spacing and colours. White home screen with a plum panel and page thumbnails. Also called a reader mode, e-reader or text viewer.">
+<meta name="claude:search" content="A reading app for hard-to-read text. Paste an article or open a PDF, EPUB, Word file, web page or plain text file; it repairs broken lines, folds away author and copyright details, and shows a clean page with a choice of fonts, sizes, spacing and colours. The home screen is one large line to paste into, above a list of titles with lines as long as each read. Also called a reader mode, e-reader or text viewer.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Paste messy text or open a file, and read it on a clean page in the font you like.">
 <!-- Nothing may be sent to or loaded from another site: texts stay in this browser. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#43203b">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -18,26 +18,31 @@
 <body>
 
 <main id="home">
-  <section class="add" aria-labelledby="add-title">
-    <h1 id="add-title">Clearpage</h1>
-    <p>Paste text that is hard to read, or open a file. You get it back as a clean page.</p>
-    <label for="paste">Your text</label>
-    <textarea id="paste" placeholder="Paste here" spellcheck="false"></textarea>
+  <header>
+    <h1>Clearpage</h1>
+    <label class="search" for="filter"><span class="sr">Search your texts</span><input id="filter" type="search" placeholder="Search"></label>
+  </header>
+  <section class="add">
+    <label class="sr" for="paste">Paste an article</label>
+    <textarea id="paste" rows="1" placeholder="Paste an article" spellcheck="false"></textarea>
     <div class="row">
-      <button id="read" class="primary" type="button">Make it readable</button>
-      <button id="open" type="button">Open files</button>
+      <button id="read" class="primary" type="button" hidden>Make it readable</button>
+      <button id="open" type="button">Open a file</button>
+      <button id="collect" type="button" aria-expanded="false" aria-controls="how">Copy from a website</button>
       <input id="files" type="file" multiple hidden accept=".pdf,.epub,.docx,.html,.htm,.xhtml,.md,.markdown,.txt,.text,text/*,application/pdf,application/epub+zip">
     </div>
-    <p class="note">PDF, EPUB, Word, web page, Markdown or plain text. Nothing is uploaded: your texts stay in this browser.</p>
-  </section>
-  <section class="shelf" aria-labelledby="shelf-title">
-    <div class="shelf-head">
-      <h2 id="shelf-title">Your texts</h2>
-      <label class="search" for="filter"><span class="sr">Search your texts</span><input id="filter" type="search" placeholder="Search your texts"></label>
+    <div id="how" hidden>
+      <ol>
+        <li id="how-drag">Once only: drag this button to your bookmarks bar. <a id="grab" href="#">Copy to Clearpage</a></li>
+        <li>Open an article and sign in as you normally do. Then click <b>Copy to Clearpage</b> in your bookmarks bar.</li>
+        <li>Come back here and paste.</li>
+      </ol>
+      <p>On a phone, or if the button does nothing on a site, select all the text, copy it and paste it here. You can also paste a list of links to keep as a reading list.</p>
     </div>
-    <ul id="cards"></ul>
-    <p id="empty" hidden></p>
   </section>
+  <section id="links-box" hidden><h2>To collect</h2><p id="waiting" role="status"></p><ul id="links"></ul></section>
+  <section id="shelf"><h2 class="sr">Your texts</h2><ul id="cards"></ul><p id="empty" hidden></p></section>
+  <footer>Your texts stay in this browser. Nothing is uploaded.</footer>
 </main>
 
 <div id="reader" hidden>
@@ -51,13 +56,20 @@
   <nav id="toc" class="sheet" aria-label="Contents" hidden></nav>
   <article id="page" tabindex="-1">
     <h1 id="title" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Title, select to rename"></h1>
-    <p id="meta"></p>
+    <p id="byline"></p>
+    <div id="meta"><span id="length"></span>
+      <details id="details"><summary>Article details</summary><ul></ul><a id="origin" target="_blank" rel="noopener noreferrer">Open the original</a><button id="untuck" type="button">Put these back in the text</button></details>
+      <button id="retuck" type="button" hidden>Tuck article details away</button>
+    </div>
     <div id="text"></div>
   </article>
   <div id="progress"><i></i><span id="left"></span></div>
 
   <aside id="look" class="sheet" aria-label="Appearance" hidden>
     <div class="sheet-head"><h2>Appearance</h2><button id="look-close" type="button">Done</button></div>
+    <fieldset id="styles"><legend>Newspaper style</legend><div class="font-list"></div>
+      <label class="check"><input id="auto" type="checkbox">Use each paper's style for its own articles</label>
+    </fieldset>
     <fieldset id="fonts"><legend>Font</legend><div class="font-list"></div>
       <div class="row"><button id="font-upload" type="button">Add a font file</button><input id="font-file" type="file" accept=".ttf,.otf,.woff,.woff2" hidden></div>
       <label for="font-name">Or type the name of a font on this device</label>
@@ -91,6 +103,7 @@
 <script src="lib/readability.js"></script>
 <script src="lib/marked.js"></script>
 <script src="js/clean.js"></script>
+<script src="js/meta.js"></script>
 <script src="js/store.js"></script>
 <script src="js/import.js"></script>
 <script src="js/app.js"></script>

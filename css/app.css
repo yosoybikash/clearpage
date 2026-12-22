@@ -3,7 +3,7 @@
   --ui: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
   --bg: light-dark(#ffffff, #1b1119); --ink: light-dark(#241620, #f3e9ef);
   --soft: light-dark(#6b5866, #bfaab8); --line: light-dark(#d9ccd5, #4b3645);
-  --panel: #43203b; --on-panel: #fff4f8; --accent: #ff9a76; --on-accent: #34122b;
+  --accent: #ff9a76; --on-accent: #34122b;
   --sheet: light-dark(#ffffff, #261822);
 }
 :root[data-theme=light] { color-scheme: light }
@@ -19,29 +19,46 @@ button { min-height: 44px; padding: 8px 16px; border: 1.5px solid currentColor; 
 .row { display: flex; flex-wrap: wrap; gap: 10px }
 
 /* Home */
-#home { display: grid; grid-template-columns: minmax(320px, 38%) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh }
-.add { background: var(--panel); color: var(--on-panel); padding: clamp(24px, 4vw, 56px) max(20px, 3vw); display: flex; flex-direction: column; gap: 14px;
-  padding-top: max(clamp(24px, 4vw, 56px), env(safe-area-inset-top)); position: sticky; top: 0; height: 100vh; height: 100dvh }
-.add h1 { font-size: clamp(34px, 4vw, 50px); line-height: 1.05; margin: 0; letter-spacing: -.02em }
-.add p { margin: 0; max-width: 46ch }
-.add label { font-weight: 700; margin-top: 8px }
-.add textarea { flex: 1 1 200px; min-height: 160px; resize: none; padding: 16px; border: 0; border-radius: 12px; background: #fff; color: #241620; line-height: 1.5 }
-.add textarea::placeholder { color: #6b5866 }
-.add .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700 }
-.add .note { font-size: 14px }
-.shelf { padding: clamp(24px, 4vw, 56px) max(20px, 4vw) 60px }
-.shelf-head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin-bottom: 24px }
-.shelf h2 { font-size: 28px; line-height: 1.1; margin: 0 }
-.search input { min-height: 44px; width: 240px; max-width: 100%; padding: 8px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: none; font-size: 16px }
-#cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 32px 24px }
-#cards li { display: flex; flex-direction: column; gap: 10px }
-.thumb { display: flex; flex-direction: column; justify-content: flex-start; width: 100%; aspect-ratio: 3 / 4; padding: 18px 16px 0; overflow: hidden; text-align: left; border: 1px solid var(--line); border-radius: 4px;
-  background: var(--page-bg); color: var(--page-ink); font: 13px/1.55 var(--page-font); position: relative; box-shadow: 0 1px 0 var(--line), 0 6px 14px -8px rgb(52 18 43 / .4) }
-.thumb b { display: block; font-size: 17px; line-height: 1.2; margin-bottom: 8px; overflow-wrap: anywhere }
-.thumb i { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--accent) }
-.under { display: flex; align-items: center; justify-content: space-between; color: var(--soft); font-size: 14px }
-.under button { border: 0; padding: 8px; text-decoration: underline; text-underline-offset: 3px }
-#empty { color: var(--soft); max-width: 44ch }
+#home { max-width: 1080px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column;
+  padding: calc(20px + env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)) }
+#home > header { display: flex; justify-content: space-between; align-items: center; min-height: 44px; gap: 20px }
+#home h1 { font-size: 18px; margin: 0 }
+.search input { width: 180px; max-width: 100%; min-height: 44px; border: 0; border-bottom: 1.5px solid var(--line); border-radius: 0; background: none; font-size: 16px }
+.add { padding: clamp(48px, 13vh, 140px) 0 clamp(48px, 10vh, 104px) }
+.add textarea { display: block; width: 100%; height: 1.25em; padding: 0; border: 0; outline: 0; resize: none; overflow: hidden; background: none; caret-color: var(--accent);
+  font: 400 clamp(52px, 11.5vw, 136px)/1.15 'Libre Caslon Condensed', Georgia, serif; letter-spacing: -.02em }
+.add textarea::placeholder { color: var(--ink); opacity: 1 }
+.add textarea:focus::placeholder { color: var(--soft) }
+.add.typing textarea { height: 40vh; overflow: auto; font: 18px/1.6 var(--ui); letter-spacing: 0 }
+.add .row { margin-top: 22px; gap: 10px 26px }
+.add .row button { border: 0; border-radius: 0; padding: 8px 0; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px }
+.add .row button:hover { text-decoration-color: var(--accent); text-decoration-thickness: 3px }
+.add .row .primary { background: var(--accent); color: var(--on-accent); font-weight: 700; padding: 8px 18px; border-radius: 10px; text-decoration: none }
+#how { max-width: 62ch; margin-top: 18px }
+#how ol { padding-left: 1.3em; margin: 0 0 12px }
+#how li { padding: 6px 0 }
+#how p { margin: 0; color: var(--soft) }
+#grab { display: inline-block; padding: 8px 14px; margin-left: 4px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; cursor: grab }
+#home section h2:not(.sr) { font-size: 18px; margin: 0 0 4px }
+#links-box { margin-bottom: 56px }
+#waiting { margin: 0; color: var(--soft) }
+#home ul { list-style: none; margin: 0; padding: 0 }
+#links li { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--line) }
+#links a { flex: 1; padding: 12px 0; color: inherit; text-decoration: none }
+#links a:hover { text-decoration: underline; text-underline-offset: 4px }
+#links small, #cards small { color: var(--soft); font-size: 15px }
+#links small { display: block }
+.remove { border: 0; padding: 8px 0; color: var(--soft); font-size: 14px; flex: none }
+.remove:hover { color: var(--ink); text-decoration: underline }
+#cards li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: end; padding-bottom: 30px }
+#cards .to-read { border: 0; border-radius: 4px; padding: 0 0 10px; text-align: left }
+#cards b { display: block; font: 400 clamp(26px, 3.4vw, 38px)/1.15 'Libre Caslon Condensed', Georgia, serif; text-wrap: balance; overflow-wrap: anywhere; margin-bottom: 4px }
+.span { grid-column: 1 / -1; height: 3px; background: var(--line); transition: background .15s }
+.span i { display: block; height: 100%; background: var(--accent) }
+#cards li:hover .span { background: var(--soft) }
+#empty { color: var(--soft); max-width: 48ch; margin: 0 }
+#home footer { margin-top: auto; padding-top: 48px; color: var(--soft); font-size: 14px }
+@media (hover: hover) { #cards .remove, #links .remove { opacity: 0 } #home li:hover .remove, .remove:focus-visible { opacity: 1 !important } }
 
 /* Reader */
 #reader { min-height: 100vh; background: var(--page-bg); color: var(--page-ink); padding-top: calc(60px + env(safe-area-inset-top)) }
@@ -54,9 +71,15 @@ button { min-height: 44px; padding: 8px 16px; border: 1.5px solid currentColor; 
 #bar-title { flex: 1; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px }
 #page { max-width: calc(var(--width) * 1ch + 40px); margin: 0 auto; padding: clamp(24px, 6vh, 72px) 20px 40vh; outline: 0; container-type: inline-size;
   font: var(--weight) var(--size)/var(--leading) var(--page-font); letter-spacing: calc(var(--tracking) * 1em); overflow-wrap: break-word }
-#page h1, #page h2, #page h3, #page h4, #page h5, #page h6 { line-height: 1.2; font-weight: 700; text-wrap: balance; letter-spacing: normal; text-align: left; hyphens: none }
+#page h1, #page h2, #page h3, #page h4, #page h5, #page h6 { font-family: var(--head-font); line-height: 1.2; font-weight: var(--head-weight); text-wrap: balance; letter-spacing: normal; text-align: left; hyphens: none }
 #title { font-size: 1.9em; margin: 0 0 .4em; border-radius: 4px }
-#meta { font: 15px/1.4 var(--ui); letter-spacing: 0; margin: 0 0 2.4em; opacity: .8 }
+#byline { font: 17px/1.4 var(--ui); letter-spacing: 0; margin: 0 0 4px }
+#meta { font: 15px/1.5 var(--ui); letter-spacing: 0; margin: 0 0 40px }
+#meta summary { display: inline-block; padding: 10px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px }
+#meta ul { margin: 0 0 10px; padding: 0; list-style: none }
+#meta li { padding: 3px 0; overflow-wrap: anywhere }
+#meta a { color: inherit; margin-right: 18px }
+#meta button { border: 0; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px }
 #text h1, #text h2 { font-size: 1.4em; margin: 1.8em 0 .6em }
 #text h3, #text h4, #text h5, #text h6 { font-size: 1.12em; margin: 1.5em 0 .4em }
 #text p, #text li, #text blockquote { text-align: var(--align); hyphens: var(--hyphens) }
@@ -115,9 +138,6 @@ input[type=text] { width: 100%; min-height: 44px; padding: 8px 12px; font-size: 
 
 @media (min-width: 1000px) { .looking #page { translate: -180px 0; max-width: min(calc(var(--width) * 1ch + 40px), calc(100vw - 380px)) } }
 @media (max-width: 820px) {
-  #home { grid-template-columns: minmax(0, 1fr); min-height: 0 }
-  .add { position: static; height: auto }
-  #cards { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 26px 16px }
   #bar-title { visibility: hidden }
   #bar { gap: 0 }
   #look { top: auto; height: 52vh; height: 52dvh; width: 100%; border: 0; border-top: 1px solid var(--line); border-radius: 18px 18px 0 0; padding-top: 0 }
@@ -125,7 +145,7 @@ input[type=text] { width: 100%; min-height: 44px; padding: 8px 12px; font-size: 
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important } }
 @media print {
-  #bar, #progress, .sheet, #toast, #meta { display: none !important }
+  #bar, #progress, .sheet, #toast, #meta details, #retuck { display: none !important }
   html, body, #reader { background: #fff !important; color: #000 !important; padding: 0 }
   #page { max-width: none; padding: 0; translate: none !important; font-size: 12pt; container-type: normal }
   @page { margin: 22mm }

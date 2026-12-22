@@ -6,8 +6,13 @@
   const FONTS = [
     ['Literata', 'Georgia, serif'], ['Source Serif 4', 'Georgia, serif'], ['EB Garamond', 'Georgia, serif'],
     ['Atkinson Hyperlegible Next', 'system-ui, sans-serif'], ['Inter', 'system-ui, sans-serif'], ['Lexend', 'system-ui, sans-serif'],
-    ['OpenDyslexic', 'system-ui, sans-serif'],
+    ['Newsreader', 'Georgia, serif'], ['Gelasio', 'Georgia, serif'], ['OpenDyslexic', 'system-ui, sans-serif'],
   ];
+  /* Free fonts close to each paper's own, which are licensed and can't be bundled. */
+  const STYLES = {
+    atlantic: { name: 'Like The Atlantic', source: 'The Atlantic', head: 'Libre Caslon Condensed', weight: 600, font: 'EB Garamond' },
+    nyt: { name: 'Like The New York Times', source: 'The New York Times', head: 'Newsreader', weight: 600, font: 'Gelasio' },
+  };
   const THEMES = {
     white: ['White', '#ffffff', '#1c1c1c'], warm: ['Warm', '#fbf3e4', '#33291c'], sepia: ['Sepia', '#ecdcbc', '#40301a'], green: ['Green', '#dbe8d6', '#1d2c1c'],
     grey: ['Grey', '#3a3d40', '#e9eaeb'], night: ['Night', '#17181a', '#cfd0d2'], black: ['Black', '#000000', '#c4c4c4'], own: ['Your own'],
@@ -21,7 +26,7 @@
     ['weight', 'Boldness', 300, 700, 10, v => String(v)],
   ];
   const DEFAULTS = {
-    font: 'Literata', theme: 'warm', ownBg: '#fdf6f0', ownInk: '#2a1f26', size: 20, width: 66, leading: 1.6, gap: 0.9, tracking: 0, weight: 400,
+    font: 'Literata', style: '', auto: true, theme: 'warm', ownBg: '#fdf6f0', ownInk: '#2a1f26', size: 20, width: 66, leading: 1.6, gap: 0.9, tracking: 0, weight: 400,
     justify: false, indent: false, split: true, rate: 1,
   };
   const SAMPLE = {
@@ -57,7 +62,7 @@ something of your own. You can remove this sample there.`,
   };
 
   let settings = { ...DEFAULTS, ...Store.settings() };
-  let docs = [], current = null, richPaste = null, toastTimer = 0, saveTimer = 0;
+  let docs = [], links = [], current = null, toastTimer = 0, saveTimer = 0;
 
   /* --- Small helpers --- */
   function el(tag, props = {}, ...children) {
@@ -83,29 +88,85 @@ something of your own. You can remove this sample there.`,
   }
 
   /* --- Home --- */
+  const FILTER_FROM = 6;
+  function removeButton(name, action) {
+    const b = el('button', { className: 'remove', type: 'button', textContent: 'Remove', onclick: action });
+    b.setAttribute('aria-label', `Remove ${name}`);
+    return b;
+  }
   function renderHome() {
-    const q = $('filter').value.trim().toLowerCase();
-    const shown = docs.filter(d => !q || (d.title + ' ' + d.plain).toLowerCase().includes(q)).sort((a, b) => b.opened - a.opened);
+    document.querySelector('.search').hidden = docs.length < FILTER_FROM;
+    const q = docs.length < FILTER_FROM ? '' : $('filter').value.trim().toLowerCase();
+    const shown = docs.filter(d => !q || [d.title, d.plain, ...Object.values(d.info || {})].join(' ').toLowerCase().includes(q)).sort((a, b) => b.opened - a.opened);
+    /* Each line is as long as the text takes to read, and fills as it is read. */
+    const longest = Math.max(1, ...docs.map(d => d.words));
     $('cards').replaceChildren(...shown.map(d => {
-      const bar = el('i');
-      bar.style.width = Math.round((d.pos || 0) * 100) + '%';
-      const open = el('button', { className: 'thumb', type: 'button', onclick: () => openDoc(d.id) }, el('b', { textContent: d.title }), d.plain.slice(0, 420), bar);
-      open.setAttribute('aria-label', `Read ${d.title}`);
-      const remove = el('button', { type: 'button', textContent: 'Remove', onclick: () => removeDoc(d) });
-      remove.setAttribute('aria-label', `Remove ${d.title}`);
-      const status = d.pos > 0.98 ? 'Finished' : d.pos > 0.01 ? `${minutes(d.words * (1 - d.pos))} left` : minutes(d.words);
-      return el('li', {}, open, el('div', { className: 'under' }, el('span', { textContent: status }), remove));
+      const pos = d.pos || 0, info = d.info || {}, length = el('div', { className: 'span' }, el('i'));
+      length.style.width = Math.max(4, d.words / longest * 100) + '%';
+      length.firstChild.style.width = pos * 100 + '%';
+      const status = pos > 0.98 ? 'Finished' : pos > 0.01 ? `${minutes(d.words * (1 - pos))} left` : minutes(d.words);
+      return el('li', {},
+        el('button', { className: 'to-read', type: 'button', onclick: () => openDoc(d.id) }, el('b', { textContent: d.title }),
+          el('small', { textContent: [info.source, info.author, status].filter(Boolean).join(', ') })),
+        removeButton(d.title, () => removeDoc(d)), length);
     }));
     $('empty').hidden = shown.length > 0;
-    $('empty').textContent = q ? 'No text contains those words.' : 'Nothing here yet. Paste some text or open a file, and it will be kept here for next time.';
+    $('empty').textContent = q ? 'No text contains those words.' : 'Nothing here yet. Whatever you paste is kept here for next time.';
+
+    links.sort((a, b) => a.added - b.added);
+    $('links-box').hidden = !links.length;
+    const next = waitingFor();
+    $('waiting').textContent = next ? `Opened “${next.title}”. Copy the article there, then come back and paste.` : 'Open one, sign in if it asks, copy the article, then paste it here.';
+    $('links').replaceChildren(...links.map(l => el('li', {},
+      el('a', { href: l.url, target: '_blank', rel: 'noopener', onclick: () => { l.openedAt = Date.now(); Store.put('docs', l).catch(() => {}); setTimeout(renderHome); } },
+        l.title, el('small', { textContent: Meta.sourceOf(l.url) })),
+      removeButton(l.title, () => removeLink(l)))));
   }
 
+  /* The saved link opened most recently, within the last two hours. */
+  const waitingFor = () => links.filter(l => l.openedAt > Date.now() - 72e5).sort((a, b) => b.openedAt - a.openedAt)[0];
+
+  async function removeLink(link) {
+    links = links.filter(l => l !== link);
+    renderHome();
+    await Store.remove('docs', link.id);
+    toast(`Removed “${link.title}”.`, async () => { links.push(link); await persist(link); renderHome(); });
+  }
+
+  async function addLinks(found) {
+    const fresh = found.filter(f => !links.some(l => l.url === f.url));
+    for (const [k, f] of fresh.entries()) {
+      const link = { id: newId(), kind: 'link', added: Date.now() + k, ...f };
+      links.push(link);
+      await persist(link);
+    }
+    closeDoc();
+    renderHome();
+    toast(fresh.length ? `Saved ${fresh.length} ${fresh.length === 1 ? 'link' : 'links'} to collect.` : 'Those links are already saved.');
+  }
+
+  const measure = html => { const plain = Import.plain(html).replace(/\s+/g, ' ').trim(); return { plain, words: words(plain) }; };
   async function addDoc(part) {
-    const plain = Import.plain(part.html).replace(/\s+/g, ' ').trim();
-    const doc = { id: newId(), added: Date.now(), opened: Date.now(), pos: 0, clean: true, words: words(plain), ...part, plain };
+    const doc = { id: newId(), v: 2, added: Date.now(), opened: Date.now(), pos: 0, clean: true, tucked: true, ...part, ...measure(part.html) };
     docs.push(doc);
     await persist(doc);
     return doc;
+  }
+
+  /* If the pasted article is one from the reading list, tick it off there. */
+  async function matchLink(doc) {
+    const path = u => { try { const x = new URL(u); return x.hostname + x.pathname.replace(/\/$/, ''); } catch { return ''; } };
+    const info = doc.info || {}, waiting = waitingFor();
+    const link = links.find(l => info.url && path(l.url) === path(info.url)) || links.find(l => info.headline && Meta.sameTitle(l.title, info.headline))
+      || (waiting && doc.words > 150 && !info.headline && (!info.source || info.source === Meta.sourceOf(waiting.url) || !Object.values(STYLES).some(s => s.source === info.source)) ? waiting : null);
+    if (!link) return null;
+    const before = { title: doc.title, info: doc.info };
+    doc.info = { headline: '', author: '', date: '', items: [], ...info, url: link.url, source: info.source || Meta.sourceOf(link.url) };
+    if (!info.headline) doc.title = link.title;
+    links = links.filter(l => l !== link);
+    await Store.remove('docs', link.id);
+    await persist(doc);
+    return () => { Object.assign(doc, before); links.push(link); persist(doc); persist(link); if (current === doc) openDoc(doc.id); };
   }
 
   async function removeDoc(doc) {
@@ -131,22 +192,95 @@ something of your own. You can remove this sample there.`,
     else if (done) { closeDoc(); if (!failed.length) toast(`Added ${done} texts.`); }
   }
 
-  $('paste').addEventListener('paste', e => {
-    const d = e.clipboardData;
-    richPaste = null;
-    if (!d) return;
-    if (d.files.length && !d.getData('text/plain')) { e.preventDefault(); addFiles([...d.files]); return; }
-    const html = d.getData('text/html');
-    if (html && !$('paste').value.trim()) setTimeout(() => { richPaste = { html, text: $('paste').value }; });
-  });
-  $('read').onclick = async () => {
-    const text = $('paste').value;
-    if (!text.trim()) { $('paste').focus(); toast('Paste some text first.'); return; }
-    const doc = await addDoc(Import.fromPaste(text, richPaste && richPaste.text === text ? richPaste.html : null));
+  /* Takes in pasted text: a list of links, one article, or several at once. */
+  async function take(text, rich) {
     $('paste').value = '';
-    richPaste = null;
+    typing();
+    const found = Meta.links(text) || richLinks(rich);
+    if (found) { addLinks(found); return; }
+    const parts = Meta.splitArticles(text), added = [];
+    if (parts.length > 1) {
+      for (const p of parts) if (p.trim().length > 40) added.push(await addDoc(Import.fromText(p)));
+      for (const d of added) await matchLink(d);
+      closeDoc();
+      renderHome();
+      toast(`Added ${added.length} articles.`);
+      return;
+    }
+    const doc = await addDoc(Import.fromPaste(text, rich)), undo = await matchLink(doc);
     openDoc(doc.id);
+    if (undo) toast(`Collected “${doc.title}” from your list.`, undo);
+  }
+  function richLinks(rich) {
+    if (!rich) return null;
+    const blocks = [...new DOMParser().parseFromString(rich, 'text/html').querySelectorAll('li,p')].filter(b => b.textContent.trim() && !b.querySelector('li,p'));
+    const withLink = blocks.filter(b => b.querySelector('a[href^="http"]') && b.textContent.length < 400);
+    if (withLink.length < 2 || withLink.length < blocks.length * 0.8) return null;
+    return withLink.map(b => b.querySelector('a[href^="http"]')).map(a => ({ url: a.href, title: a.textContent.trim().replace(/\s+/g, ' ') || a.href }));
+  }
+
+  /* Paste works anywhere in the app, not only in the box. */
+  document.addEventListener('paste', e => {
+    const d = e.clipboardData, t = e.target;
+    if (!d || (t !== $('paste') && (/^(INPUT|TEXTAREA)$/.test(t.tagName) || t.isContentEditable))) return;
+    const text = d.getData('text/plain'), rich = d.getData('text/html');
+    if (d.files.length && !text) { e.preventDefault(); addFiles([...d.files]); return; }
+    if (t === $('paste') && t.value.trim()) return;            // adding to something being typed
+    const all = text || Import.plain(rich);
+    if (!all.trim()) return;
+    e.preventDefault();
+    take(all, rich);
+  });
+  function typing() {
+    const on = !!$('paste').value;
+    document.querySelector('.add').classList.toggle('typing', on);
+    $('read').hidden = !on;
+  }
+  $('paste').oninput = typing;
+  $('read').onclick = () => { if ($('paste').value.trim()) take($('paste').value); };
+  $('collect').onclick = () => {
+    $('how').hidden = !$('how').hidden;
+    $('collect').setAttribute('aria-expanded', !$('how').hidden);
   };
+
+  /* The bookmark button. It runs on the page the reader is looking at, when they
+     click it, and only copies: the article, its headline, author, date and address. */
+  function grabber(app) {
+    const d = document, meta = (...names) => { for (const n of names) { const m = d.querySelector(`meta[property="${n}"],meta[name="${n}"]`); if (m && m.content) return m.content; } return ''; };
+    const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), sel = String(getSelection());
+    let html, text;
+    if (sel.length > 400) {
+      const box = d.createElement('div');
+      box.append(getSelection().getRangeAt(0).cloneContents());
+      html = box.innerHTML; text = sel;
+    } else {
+      const found = [...d.querySelectorAll('article,[itemprop=articleBody],section[name=articleBody],.article,main')].sort((a, b) => b.innerText.length - a.innerText.length)[0] || d.body;
+      const copy = found.cloneNode(true);
+      copy.querySelectorAll('script,style,nav,aside,button,svg,form,footer,iframe,noscript,h1,[aria-hidden=true],[hidden]').forEach(e => e.remove());
+      html = copy.innerHTML; text = found.innerText;
+    }
+    const when = new Date(meta('article:published_time', 'date')), h1 = d.querySelector('h1'), by = meta('byl', 'author').replace(/^by /i, '');
+    const title = (h1 && h1.innerText.trim()) || meta('og:title') || d.title;
+    const head = [by && !/^http/.test(by) && 'Author: ' + by, !isNaN(when) && 'Publication date: ' + when.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
+      'Publication title: ' + (meta('og:site_name') || location.hostname.replace(/^www\./, '')), 'Source: ' + location.href.split(/[?#]/)[0]].filter(Boolean);
+    const put = e => {
+      e.preventDefault(); e.stopImmediatePropagation();
+      e.clipboardData.setData('text/html', `<h1>${esc(title)}</h1>` + head.map(h => `<p>${esc(h)}</p>`).join('') + html);
+      e.clipboardData.setData('text/plain', [title, ...head, text].join('\n\n'));
+    };
+    addEventListener('copy', put, true);
+    const ok = d.execCommand('copy');
+    removeEventListener('copy', put, true);
+    const note = d.createElement('div');
+    note.textContent = ok ? 'Copied. Go to Clearpage and paste.' : 'This page blocked copying. Select the text and copy it yourself.';
+    note.style.cssText = 'position:fixed;z-index:2147483647;top:20px;left:50%;transform:translateX(-50%);padding:14px 22px;border-radius:12px;background:#34122b;color:#fff;font:600 17px system-ui';
+    d.body.append(note);
+    setTimeout(() => note.remove(), 5000);
+    if (ok && app) open(app, 'clearpage');
+  }
+  const APP = /^https?:$/.test(location.protocol) ? location.href.split(/[?#]/)[0] : '';
+  $('grab').href = 'javascript:' + encodeURIComponent(`(${grabber})(${JSON.stringify(APP)})`);
+  $('grab').onclick = e => { e.preventDefault(); toast('Drag this button to your bookmarks bar. Then click it there while an article is open.'); };
   $('open').onclick = () => $('files').click();
   $('files').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) addFiles(f); };
   $('filter').oninput = renderHome;
@@ -167,7 +301,7 @@ something of your own. You can remove this sample there.`,
   const position = () => Math.min(1, Math.max(0, scrollY / scrollRange()));
 
   function renderText() {
-    const html = current.raw && !current.clean ? Clean.rawToHtml(current.raw) : current.html;
+    const html = current.raw && !current.clean ? Clean.rawToHtml(current.raw) : (!current.tucked && current.full) || current.html;
     /* Sanitised when it was added, and again here in case stored data changed. */
     $('text').innerHTML = Import.sanitise(html);
     const blocks = [...$('text').children];
@@ -188,15 +322,40 @@ something of your own. You can remove this sample there.`,
     }));
   }
 
+  function renderInfo() {
+    const doc = current, info = doc.info || { items: [] };
+    $('byline').textContent = [info.author, info.source, info.date].filter(Boolean).join(', ');
+    $('byline').hidden = !$('byline').textContent;
+    $('length').textContent = `${doc.words.toLocaleString()} words, about ${minutes(doc.words)}`;
+    const items = info.items || [], safe = /^https?:/.test(info.url || '');
+    $('details').hidden = !doc.tucked || (!items.length && !safe);
+    $('details').querySelector('ul').replaceChildren(...items.map(t => el('li', { textContent: t })));
+    $('origin').hidden = !safe;
+    if (safe) $('origin').href = info.url;
+    $('untuck').hidden = !doc.full;
+    $('retuck').hidden = doc.tucked || !doc.full;
+  }
+  function setTucked(on) {
+    current.tucked = on;
+    persist(current);
+    stopSpeaking();
+    renderInfo();
+    renderText();
+    onScroll();
+  }
+  $('untuck').onclick = () => setTucked(false);
+  $('retuck').onclick = () => { setTucked(true); $('details').open = false; };
+
   function openDoc(id) {
     const doc = docs.find(d => d.id === id);
     if (!doc) return;
     current = doc;
     doc.opened = Date.now();
     $('title').textContent = $('bar-title').textContent = doc.title;
-    $('meta').textContent = `${doc.words.toLocaleString()} words, about ${minutes(doc.words)}`;
+    renderInfo();
     $('clean-row').hidden = !doc.raw;
     $('clean').checked = doc.clean;
+    $('details').open = false;
     renderText();
     $('home').hidden = true;
     $('reader').hidden = false;
@@ -293,21 +452,33 @@ something of your own. You can remove this sample there.`,
     return (x + 0.05) / (y + 0.05);
   }
 
+  /* The newspaper style in force: the one matching this article, or the chosen one. */
+  function autoStyle() {
+    const source = current && current.info && current.info.source;
+    return settings.auto && source ? Object.keys(STYLES).find(k => STYLES[k].source === source) : undefined;
+  }
+  const activeStyle = () => autoStyle() || settings.style;
+
   function applyLook() {
+    const chosen = activeStyle(), style = STYLES[chosen], font = style ? style.font : settings.font;
     if (!THEMES[settings.theme]) settings.theme = DEFAULTS.theme;
     const [bg, ink] = colours(), s = root.style;
     s.setProperty('--page-bg', bg);
     s.setProperty('--page-ink', ink);
-    s.setProperty('--page-font', fontStack(settings.font));
+    s.setProperty('--page-font', fontStack(font));
+    s.setProperty('--head-font', fontStack(style ? style.head : font));
+    s.setProperty('--head-weight', style ? style.weight : 700);
     s.setProperty('--size', settings.size + 'px');
     for (const k of ['width', 'leading', 'gap', 'tracking', 'weight']) s.setProperty('--' + k, settings[k]);
     s.setProperty('--align', settings.justify ? 'justify' : 'left');
     s.setProperty('--hyphens', settings.justify ? 'auto' : 'manual');
     $('page').classList.toggle('indented', settings.indent);
     document.body.style.background = current ? bg : '';
-    document.querySelector('meta[name=theme-color]').content = current ? bg : '#43203b';
+    document.querySelector('meta[name=theme-color]').content = current ? bg : getComputedStyle(document.body).backgroundColor;
 
-    document.querySelectorAll('.font-list button').forEach(b => b.setAttribute('aria-pressed', b.dataset.font === settings.font));
+    document.querySelectorAll('#fonts .font-list button').forEach(b => b.setAttribute('aria-pressed', !style && b.dataset.font === font));
+    document.querySelectorAll('#styles button').forEach(b => b.setAttribute('aria-pressed', b.dataset.style === chosen));
+    $('auto').checked = settings.auto;
     document.querySelectorAll('.theme-list button').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === settings.theme));
     document.querySelector('.own-colours').hidden = settings.theme !== 'own';
     $('own-bg').value = settings.ownBg;
@@ -325,10 +496,21 @@ something of your own. You can remove this sample there.`,
     keepPlace(applyLook);
   }
 
+  /* A font or style picked by hand wins over the automatic newspaper style. */
+  const pickFont = font => set({ font, style: '', auto: settings.auto && !autoStyle() });
+  document.querySelector('#styles .font-list').append(...Object.entries(STYLES).map(([key, style]) => {
+    const b = el('button', { type: 'button', textContent: style.name, onclick: () => set({ style: activeStyle() === key ? '' : key, auto: settings.auto && !autoStyle() }) });
+    b.dataset.style = key;
+    b.style.fontFamily = `"${style.head}", Georgia, serif`;
+    b.style.fontWeight = style.weight;
+    return b;
+  }));
+  $('auto').onchange = e => set({ auto: e.target.checked });
+
   function renderFonts() {
     const own = [...userFonts.keys()];
-    document.querySelector('.font-list').replaceChildren(...[...FONTS.map(f => f[0]), ...own].map(name => {
-      const b = el('button', { type: 'button', textContent: name.replace(' Hyperlegible Next', ' Hyperlegible'), onclick: () => { $('font-name').value = ''; set({ font: name }); } });
+    document.querySelector('#fonts .font-list').replaceChildren(...[...FONTS.map(f => f[0]), ...own].map(name => {
+      const b = el('button', { type: 'button', textContent: name.replace(' Hyperlegible Next', ' Hyperlegible'), onclick: () => { $('font-name').value = ''; pickFont(name); } });
       b.dataset.font = name;
       b.style.fontFamily = fontStack(name);
       if (name === 'OpenDyslexic') b.style.fontSize = '13px';
@@ -351,9 +533,9 @@ something of your own. You can remove this sample there.`,
     try { await loadFont(record); } catch { toast('That file is not a font this browser can use. Try a .ttf, .otf or .woff2 file.'); return; }
     try { await Store.put('fonts', record); } catch { toast('The font works now but could not be saved for next time.'); }
     renderFonts();
-    set({ font: record.id });
+    pickFont(record.id);
   };
-  $('font-name').onchange = e => { const v = e.target.value.trim(); if (v) set({ font: v }); };
+  $('font-name').onchange = e => { const v = e.target.value.trim(); if (v) pickFont(v); };
 
   document.querySelector('.theme-list').append(...Object.entries(THEMES).map(([key, [name, bg, ink]]) => {
     const b = el('button', { type: 'button', textContent: name, onclick: () => set({ theme: key }) });
@@ -386,7 +568,7 @@ something of your own. You can remove this sample there.`,
   $('print').onclick = () => { panel('look', false); setTimeout(() => print(), 50); };
   $('save').onclick = () => {
     const [bg, ink] = colours(), esc = Clean.escapeHtml, lead = settings.leading;
-    const page = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(current.title)}</title><style>body{margin:0;background:${bg};color:${ink};font:${settings.weight} ${settings.size}px/${lead} ${fontStack(settings.font).replace(/</g, '')}}main{max-width:${settings.width}ch;margin:auto;padding:8vh 20px}h1,h2,h3{line-height:1.2}p{margin:0 0 ${settings.gap}em}.as-typed,pre{white-space:pre-wrap}.own-number{list-style:none}img{max-width:100%}a{color:inherit}.table-scroll{overflow-x:auto}</style></head><body><main><h1>${esc(current.title)}</h1>${$('text').innerHTML}</main></body></html>`;
+    const page = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(current.title)}</title><style>body{margin:0;background:${bg};color:${ink};font:${settings.weight} ${settings.size}px/${lead} ${getComputedStyle($('page')).fontFamily.replace(/</g, '')}}main{max-width:${settings.width}ch;margin:auto;padding:8vh 20px}h1,h2,h3{line-height:1.2}p{margin:0 0 ${settings.gap}em}h1,h2,h3{font-family:${getComputedStyle($('title')).fontFamily}}.as-typed,pre{white-space:pre-wrap}.own-number{list-style:none}img{max-width:100%}a{color:inherit}.table-scroll{overflow-x:auto}</style></head><body><main><h1>${esc(current.title)}</h1><p>${esc($('byline').textContent)}</p>${$('text').innerHTML}</main></body></html>`;
     const url = URL.createObjectURL(new Blob([page], { type: 'text/html' }));
     const a = el('a', { href: url, download: (current.title.replace(/[^\p{L}\p{N} _-]+/gu, '').trim().slice(0, 60) || 'text') + '.html' });
     document.body.append(a); a.click(); a.remove();
@@ -447,12 +629,27 @@ something of your own. You can remove this sample there.`,
     else if (e.key === 'a') $('look-btn').click();
   });
 
+  /* Texts saved by the first version get their article details tucked away too. */
+  async function upgrade(doc) {
+    const part = doc.raw ? Import.fromText(doc.raw, '') : Import.tuck({ title: doc.title, html: doc.html });
+    if (part.info) {
+      const said = [...part.info.items, part.info.headline].map(t => t.toLowerCase());
+      const title = said.includes(doc.title.toLowerCase()) ? part.info.headline || Import.titleFrom(part.html, doc.title) : doc.title;
+      Object.assign(doc, part, { title }, measure(part.html));
+    }
+    Object.assign(doc, { v: 2, tucked: true });
+    await persist(doc);
+  }
+
   /* --- Start --- */
   (async function start() {
     renderFonts();
     applyLook();
     try {
-      docs = await Store.all('docs');
+      const all = await Store.all('docs');
+      links = all.filter(d => d.kind === 'link');
+      docs = all.filter(d => d.kind !== 'link');
+      for (const d of docs) if (d.v !== 2) await upgrade(d);
       for (const f of await Store.all('fonts')) await loadFont(f).catch(() => {});
     } catch (e) { console.error(e); }
     let first = false;
@@ -463,6 +660,7 @@ something of your own. You can remove this sample there.`,
     }
     if (userFonts.size) { renderFonts(); applyLook(); }
     renderHome();
+    if (matchMedia('(hover: hover)').matches) $('paste').focus({ preventScroll: true });
     /* Ask the browser not to clear saved texts when it is short of space. */
     if (docs.length > 1 && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});

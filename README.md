@@ -6,9 +6,13 @@ Clearpage turns hard-to-read text into a clean page, in the font you like. Paste
 
 ## What it does
 
+- **Takes a paste anywhere.** Copy an article, press paste, and you are reading it. An export with several articles is split into separate ones.
 - **Opens** pasted text, PDF, EPUB, Word (`.docx`), saved web pages, Markdown and plain text. You can drop in several files at once.
 - **Repairs** text copied from PDFs and library databases: joins broken lines, mends words split by hyphens, and removes page numbers and running headers. One switch shows a pasted or plain text file as it was.
-- **Looks how you want:** seven built-in fonts, including Atkinson Hyperlegible and OpenDyslexic, or your own font file. You can change the size, line length, spacing, boldness and colours.
+- **Tucks away the clutter.** Author, date, source, word count, copyright and database codes fold into *Article details*. Nothing is deleted, and one click puts them back in the text.
+- **Looks how you want:** nine built-in fonts, including Atkinson Hyperlegible and OpenDyslexic, or your own font file. You can change the size, line length, spacing, boldness and colours.
+- **Newspaper styles** set headlines and text in free fonts close to those of The Atlantic and The New York Times. The papers' own fonts are licensed and are not included; if you have a licence, add the font file.
+- **Collects from websites.** Paste a list of links to keep as a reading list. A *Copy to Clearpage* bookmark copies the article you have open, with its headline, author and date.
 - **Keeps your place** in every text and shows the time left.
 - **Reads aloud** with your device's own voice.
 - **Saves a copy** as a web page or a PDF.
@@ -22,6 +26,7 @@ To put it online with GitHub Pages, open the repository's **Settings → Pages**
 
 ## Limits
 
+- The *Copy to Clearpage* bookmark copies only what you can already see on the page. It does not sign in or get past a paywall.
 - It can't read scanned PDFs, which are pictures of pages. Run them through text recognition (OCR) first.
 - It can't open copy-protected (DRM) books, or fetch a page from a link. For a page behind a library sign-in, copy the text or save the page, then open that.
 - Built-in fonts cover Latin alphabets. Other scripts use your device's fonts, or a font you add.
@@ -40,6 +45,7 @@ The app is plain HTML, CSS and JavaScript with no build step.
 | File | Purpose |
 | --- | --- |
 | `js/clean.js` | Repairs plain text |
+| `js/meta.js` | Finds article details, link lists and multi-article exports |
 | `js/import.js` | Reads each file type and removes unsafe HTML |
 | `js/store.js` | Saves texts, fonts and settings in the browser |
 | `js/app.js` | Home screen, reading view and appearance panel |
