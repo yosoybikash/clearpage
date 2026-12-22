@@ -1,0 +1,14 @@
+{
+  "name": "Clearpage",
+  "short_name": "Clearpage",
+  "description": "Read messy text on a clean page, in the font you like.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#43203b",
+  "theme_color": "#43203b",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "clearpage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read messy text on a clean page, in the font you like.",
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clearpage reader</title>
+<meta name="claude:search" content="A reading app for hard-to-read text. Paste text or open a PDF, EPUB, Word file, web page or plain text file; it repairs broken lines and shows a clean page with a choice of fonts, sizes, spacing and colours. White home screen with a plum panel and page thumbnails. Also called a reader mode, e-reader or text viewer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Paste messy text or open a file, and read it on a clean page in the font you like.">
+<!-- Nothing may be sent to or loaded from another site: texts stay in this browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#43203b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<main id="home">
+  <section class="add" aria-labelledby="add-title">
+    <h1 id="add-title">Clearpage</h1>
+    <p>Paste text that is hard to read, or open a file. You get it back as a clean page.</p>
+    <label for="paste">Your text</label>
+    <textarea id="paste" placeholder="Paste here" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="read" class="primary" type="button">Make it readable</button>
+      <button id="open" type="button">Open files</button>
+      <input id="files" type="file" multiple hidden accept=".pdf,.epub,.docx,.html,.htm,.xhtml,.md,.markdown,.txt,.text,text/*,application/pdf,application/epub+zip">
+    </div>
+    <p class="note">PDF, EPUB, Word, web page, Markdown or plain text. Nothing is uploaded: your texts stay in this browser.</p>
+  </section>
+  <section class="shelf" aria-labelledby="shelf-title">
+    <div class="shelf-head">
+      <h2 id="shelf-title">Your texts</h2>
+      <label class="search" for="filter"><span class="sr">Search your texts</span><input id="filter" type="search" placeholder="Search your texts"></label>
+    </div>
+    <ul id="cards"></ul>
+    <p id="empty" hidden></p>
+  </section>
+</main>
+
+<div id="reader" hidden>
+  <header id="bar">
+    <button id="back" type="button">Your texts</button>
+    <span id="bar-title"></span>
+    <button id="toc-btn" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    <button id="listen" type="button">Listen</button>
+    <button id="look-btn" type="button" aria-expanded="false" aria-controls="look" aria-label="Appearance"><span aria-hidden="true">Aa</span></button>
+  </header>
+  <nav id="toc" class="sheet" aria-label="Contents" hidden></nav>
+  <article id="page" tabindex="-1">
+    <h1 id="title" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Title, select to rename"></h1>
+    <p id="meta"></p>
+    <div id="text"></div>
+  </article>
+  <div id="progress"><i></i><span id="left"></span></div>
+
+  <aside id="look" class="sheet" aria-label="Appearance" hidden>
+    <div class="sheet-head"><h2>Appearance</h2><button id="look-close" type="button">Done</button></div>
+    <fieldset id="fonts"><legend>Font</legend><div class="font-list"></div>
+      <div class="row"><button id="font-upload" type="button">Add a font file</button><input id="font-file" type="file" accept=".ttf,.otf,.woff,.woff2" hidden></div>
+      <label for="font-name">Or type the name of a font on this device</label>
+      <input id="font-name" type="text" placeholder="For example, Palatino" autocomplete="off">
+    </fieldset>
+    <fieldset id="themes"><legend>Page colour</legend><div class="theme-list"></div>
+      <div class="own-colours" hidden>
+        <label for="own-bg">Page</label><input id="own-bg" type="color">
+        <label for="own-ink">Text</label><input id="own-ink" type="color">
+        <p id="contrast" role="status"></p>
+      </div>
+    </fieldset>
+    <fieldset id="sliders"><legend>Size and spacing</legend></fieldset>
+    <fieldset><legend>Text</legend>
+      <label class="check"><input id="justify" type="checkbox">Straight right edge</label>
+      <label class="check"><input id="indent" type="checkbox">Book-style paragraphs</label>
+      <label class="check"><input id="split" type="checkbox">Break up very long paragraphs</label>
+      <label class="check" id="clean-row"><input id="clean" type="checkbox">Repair broken lines in this text</label>
+    </fieldset>
+    <fieldset><legend>Keep a copy</legend>
+      <div class="row"><button id="save" type="button">Save as web page</button><button id="print" type="button">Print or save as PDF</button></div>
+    </fieldset>
+    <button id="reset" type="button">Reset appearance</button>
+  </aside>
+</div>
+
+<div id="drop" hidden><p>Drop files to read them</p></div>
+<div id="toast" role="status" hidden><span></span><button type="button" hidden>Undo</button></div>
+
+<script src="lib/purify.js"></script>
+<script src="lib/readability.js"></script>
+<script src="lib/marked.js"></script>
+<script src="js/clean.js"></script>
+<script src="js/store.js"></script>
+<script src="js/import.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
