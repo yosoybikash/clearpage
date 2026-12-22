@@ -52,7 +52,7 @@ The app is plain HTML, CSS and JavaScript with no build step.
 | `js/store.js` | Saves texts, fonts and settings in the browser |
 | `js/app.js` | Home screen, reading view and appearance panel |
 
-Run the clean-up tests with `npm test` (needs Node.js 20 or later).
+After changing anything in `js/` or `css/`, run `npm run stamp`, so that browsers fetch the new files. Run the tests with `npm test` (needs Node.js 20 or later).
 
 ## Licence
 
