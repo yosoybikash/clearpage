@@ -105,7 +105,7 @@
       /* "Headline | Site name" becomes "Headline". */
       if (site && name.toLowerCase().endsWith(site.toLowerCase())) name = name.slice(0, -site.length).replace(/\s*[|–—-]\s*$/, '').trim() || name;
       const part = tuck({ title: name, html: sanitise(article.content) });
-      const known = { author: (article.byline || '').trim().split(/\s*\n\s*/)[0].replace(/^by\s+/i, ''), source: article.siteName || '', date: '' };
+      const known = { author: (article.byline || '').trim().replace(/^by\s+/i, '').split(/\s*\n\s*/)[0], source: article.siteName || '', date: '' };
       const when = new Date(article.publishedTime || NaN);
       if (!isNaN(when)) known.date = when.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
       if (known.author || known.source || known.date) {
