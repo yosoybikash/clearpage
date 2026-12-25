@@ -1,103 +1,102 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "articles": [
     {
-      "title": "How 'Embeddings' Encode What Words Mean — Sort Of",
-      "url": "https://www.quantamagazine.org/how-embeddings-encode-what-words-mean-sort-of-20240918/",
+      "title": "Is 'Attention' the Essence of Intelligence?",
+      "url": "https://www.quantamagazine.org/is-attention-the-essence-of-intelligence-20261012/",
       "source": "Quanta",
-      "author": "John Pavlus",
-      "date": "18 September 2024",
-      "minutes": 4,
-      "why": "How a model turns words into lists of numbers, so that \"dog\" lands near \"cat\".",
-      "login": false
-    },
-    {
-      "title": "LLMs contain a LOT of parameters. But what's a parameter?",
-      "url": "https://www.technologyreview.com/2026/01/07/1130795/what-even-is-a-parameter/",
-      "source": "MIT Technology Review",
-      "author": "Will Douglas Heaven",
-      "date": "7 January 2026",
-      "minutes": 10,
-      "why": "A plain-language tour of the numbers inside a language model and how training sets them.",
-      "login": false
-    },
-    {
-      "title": "Is AI Reasoning Right for the Wrong Reasons?",
-      "url": "https://www.quantamagazine.org/is-ai-reasoning-right-for-the-wrong-reasons-20260731/",
-      "source": "Quanta",
-      "author": "John Pavlus",
-      "date": "31 July 2026",
-      "minutes": 13,
-      "why": "Asks whether the steps a chatbot shows are really how it reached its answer.",
-      "login": false
-    },
-    {
-      "title": "What was coding?",
-      "url": "https://aeon.co/essays/programming-existed-before-code-it-will-survive-ai-too",
-      "source": "Aeon",
-      "author": "Samuel Arbesman",
-      "date": "1 December 2026",
-      "minutes": 18,
-      "why": "A history of programming, from rewired machines to AI agents, and what stays the same.",
-      "login": false
-    },
-    {
-      "title": "Rage against the machine",
-      "url": "https://aeon.co/essays/can-computers-think-no-they-cant-actually-do-anything",
-      "source": "Aeon",
-      "author": "Alva Noë",
-      "date": "25 October 2024",
-      "minutes": 15,
-      "why": "A philosopher argues that computers can't think, because thinking means struggling and caring.",
-      "login": false
-    },
-    {
-      "title": "AI's first philosopher",
-      "url": "https://aeon.co/essays/why-we-should-remember-alan-turing-as-a-philosopher",
-      "source": "Aeon",
-      "author": "Sebastian Sunday Grève",
-      "date": "21 April 2022",
-      "minutes": 22,
-      "why": "What Alan Turing was really asking when he proposed his famous test.",
-      "login": false
-    },
-    {
-      "title": "AI is giving people an extreme case of future shock",
-      "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
-      "source": "MIT Technology Review",
-      "author": "Lee Vinsel",
-      "date": "24 December 2026",
+      "author": "Natalie Wolchover",
+      "date": "12 October 2026",
       "minutes": 9,
-      "why": "A technology scholar on why AI's pace feels frightening, and what past waves of change suggest.",
+      "why": "The story of attention, the idea at the heart of every modern language model, and whether it amounts to thinking.",
       "login": false
     },
     {
-      "title": "Why AI Is A Philosophical Rupture",
-      "url": "https://www.noemamag.com/why-ai-is-a-philosophical-rupture/",
+      "title": "AI Is Nothing Like a Brain, and That's OK",
+      "url": "https://www.quantamagazine.org/ai-is-nothing-like-a-brain-and-thats-ok-20250430/",
+      "source": "Quanta",
+      "author": "Yasemin Saplakoglu",
+      "date": "30 April 2025",
+      "minutes": 13,
+      "why": "What artificial neurons borrowed from real ones, and how much they left out.",
+      "login": false
+    },
+    {
+      "title": "AI And The Limits Of Language",
+      "url": "https://www.noemamag.com/ai-and-the-limits-of-language/",
       "source": "Noema",
-      "author": "Tobias Rees, interviewed by Nathan Gardels",
-      "date": "4 February 2025",
-      "minutes": 28,
-      "why": "Argues that AI breaks the old line between thinking humans and lifeless machines.",
+      "author": "Jacob Browning and Yann LeCun",
+      "date": "23 August 2022",
+      "minutes": 11,
+      "why": "A philosopher and an AI pioneer argue that a system trained only on words can never fully understand.",
       "login": false
     },
     {
-      "title": "2027 Is Our Last Chance To Control AI",
-      "url": "https://www.noemamag.com/2027-is-our-last-chance-to-control-ai/",
+      "title": "The Unpredictable Abilities Emerging From Large AI Models",
+      "url": "https://www.quantamagazine.org/the-unpredictable-abilities-emerging-from-large-ai-models-20230316/",
+      "source": "Quanta",
+      "author": "Stephen Ornes",
+      "date": "16 March 2023",
+      "minutes": 9,
+      "why": "Why models seem to gain new skills suddenly as they grow.",
+      "login": false
+    },
+    {
+      "title": "The AIs Are Not Going Rogue",
+      "url": "https://www.noemamag.com/the-ais-are-not-going-rogue/",
       "source": "Noema",
-      "author": "Nicolas Berggruen and Nathan Gardels",
-      "date": "14 December 2026",
-      "minutes": 4,
-      "why": "A short, urgent case for testing and speed limits on AI that improves itself.",
+      "author": "Ken Archer and Nobel Suhendra",
+      "date": "1 October 2026",
+      "minutes": 13,
+      "why": "Explains alarming AI incidents as limits of the technology, not as machines turning on us.",
       "login": false
     },
     {
-      "title": "Are We Starting to Talk Like Chatbots?",
-      "url": "https://www.nytimes.com/2026/12/23/magazine/ai-talking-chatbots-language.html",
-      "source": "The New York Times Magazine",
-      "author": "Juliana Castro Varón and Dylan Freedman",
-      "date": "23 December 2026",
-      "why": "We taught machines to speak, and they may now be changing how we speak.",
+      "title": "Intellectual Debt After Generative AI",
+      "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+      "source": "Noema",
+      "author": "James O'Sullivan",
+      "date": "3 December 2026",
+      "minutes": 22,
+      "why": "What we owe later when AI gives us answers that nobody has understood.",
+      "login": false
+    },
+    {
+      "title": "Computers can't surprise",
+      "url": "https://aeon.co/essays/sure-ai-can-do-writing-but-memoir-not-so-much",
+      "source": "Aeon",
+      "author": "Richard Beard",
+      "date": "23 January 2026",
+      "minutes": 18,
+      "why": "A novelist argues that predicting the likely next word is the opposite of art.",
+      "login": false
+    },
+    {
+      "title": "AI is a good scientific tool – no more, but also no less",
+      "url": "https://aeon.co/essays/ai-is-a-good-scientific-tool-no-more-but-also-no-less",
+      "source": "Aeon",
+      "author": "Gregor Greslehner",
+      "date": "15 December 2026",
+      "minutes": 15,
+      "why": "Uses AlphaFold to show the gap between predicting something and explaining it.",
+      "login": false
+    },
+    {
+      "title": "Does Claude Feel The Whip?",
+      "url": "https://www.noemamag.com/does-claude-feel-the-whip/",
+      "source": "Noema",
+      "author": "Yaniv Regev",
+      "date": "8 October 2026",
+      "minutes": 13,
+      "why": "Argues that being cruel to AI matters because of what it does to us.",
+      "login": false
+    },
+    {
+      "title": "If AI takes all the jobs, what will people do all day?",
+      "url": "https://www.economist.com/interactive/christmas-specials/2026/12/17/if-ai-takes-all-the-jobs-what-will-people-do-all-day",
+      "source": "The Economist",
+      "date": "17 December 2026",
+      "why": "Looks to Qatar and San Francisco for clues about life when work is optional.",
       "login": true
     }
   ]
