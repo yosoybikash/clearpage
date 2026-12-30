@@ -9,7 +9,13 @@
       "date": "14 April 2022",
       "minutes": 8,
       "why": "Researchers shrink a language model to one or two layers and can finally see how it works.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 5
+      }
     },
     {
       "title": "How Chain-of-Thought Reasoning Helps Neural Networks Compute",
@@ -19,7 +25,14 @@
       "date": "21 March 2024",
       "minutes": 9,
       "why": "Why writing out the steps gives a language model real extra computing power, and where that stops.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "reach": 4,
+        "length": 5,
+        "value": 4,
+        "learning": 5
+      }
     },
     {
       "title": "Can AI Models Show Us How People Learn? Impossible Languages Point a Way.",
@@ -29,7 +42,13 @@
       "date": "13 January 2025",
       "minutes": 10,
       "why": "Tests Noam Chomsky's claim about language models by training them on languages no human could speak.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 5
+      }
     },
     {
       "title": "The synthetic self",
@@ -39,7 +58,13 @@
       "date": "12 January 2026",
       "minutes": 25,
       "why": "A robotics researcher tries to understand the self by building one, body included.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 3,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "These startups are chasing the next big thing in LLMs",
@@ -49,7 +74,13 @@
       "date": "10 August 2026",
       "minutes": 8,
       "why": "Explains the transformer's weak spot, long inputs, and who is trying to replace it.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 5
+      }
     },
     {
       "title": "Conscious exotica",
@@ -59,7 +90,13 @@
       "date": "19 October 2016",
       "minutes": 42,
       "why": "Maps every kind of mind that might exist, and asks whether we would recognise a strange one as conscious.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 1,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "How Distillation Makes AI Models Smaller and Cheaper",
@@ -69,7 +106,14 @@
       "date": "18 July 2025",
       "minutes": 5,
       "why": "How a big model teaches a small one, and why that idea came up in the DeepSeek controversy.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "reach": 4,
+        "length": 5,
+        "value": 4,
+        "learning": 5
+      }
     },
     {
       "title": "Should we be afraid of AI?",
@@ -79,7 +123,13 @@
       "date": "9 May 2016",
       "minutes": 18,
       "why": "A philosopher argues that superintelligence is a distraction from what ordinary machines already do to us.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "Why We Like Things",
@@ -89,7 +139,14 @@
       "date": "August 2026",
       "minutes": 20,
       "why": "Questions the popular idea that good taste is the one skill AI can't replace.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 3,
+        "reach": 3,
+        "length": 3,
+        "value": 3,
+        "learning": 3
+      }
     },
     {
       "title": "AI Is Our Nuclear Moment",
@@ -99,7 +156,13 @@
       "date": "28 December 2026",
       "minutes": 5,
       "why": "An economist argues that the US and China should treat advanced AI as a shared danger, not a race.",
-      "login": true
+      "login": true,
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 4,
+        "learning": 2
+      }
     }
   ]
 }

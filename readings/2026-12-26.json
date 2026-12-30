@@ -9,7 +9,14 @@
       "date": "5 October 2023",
       "minutes": 9,
       "why": "Researchers taught very small models to write by feeding them simple children's stories.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "reach": 4,
+        "length": 5,
+        "value": 5,
+        "learning": 5
+      }
     },
     {
       "title": "How Can AI ID a Cat? An Illustrated Guide.",
@@ -19,7 +26,14 @@
       "date": "30 April 2025",
       "minutes": 5,
       "why": "A picture-led walk through weights, neurons and training. Best read on its own site, for the drawings.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "reach": 4,
+        "length": 5,
+        "value": 4,
+        "learning": 5
+      }
     },
     {
       "title": "How Do Machines 'Grok' Data?",
@@ -29,7 +43,13 @@
       "date": "12 April 2024",
       "minutes": 7,
       "why": "Sometimes a network memorizes for a long time, and then the real pattern clicks.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 5
+      }
     },
     {
       "title": "New Theory Suggests Chatbots Can Understand Text",
@@ -39,7 +59,13 @@
       "date": "22 January 2024",
       "minutes": 9,
       "why": "A mathematical argument that large models combine skills in ways they never saw in training.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 5,
+        "learning": 5
+      }
     },
     {
       "title": "We did the math on AI's energy footprint. Here's the story you haven't heard.",
@@ -49,7 +75,14 @@
       "date": "20 May 2025",
       "minutes": 21,
       "why": "Follows the electricity from a single question all the way to the power grid.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "reach": 5,
+        "length": 3,
+        "value": 5,
+        "learning": 4
+      }
     },
     {
       "title": "AI Is Evolving — And Changing Our Understanding Of Intelligence",
@@ -59,7 +92,13 @@
       "date": "8 April 2025",
       "minutes": 26,
       "why": "Two Google leaders argue that predicting what comes next is close to what intelligence is.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 2,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "The Model Is The Message",
@@ -69,7 +108,13 @@
       "date": "12 July 2022",
       "minutes": 21,
       "why": "Argues that words like \"sentient\" and \"artificial\" fail us when we talk about language models.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 3,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "Words, words, words",
@@ -79,7 +124,14 @@
       "date": "18 June 2026",
       "minutes": 19,
       "why": "A literature professor on what writers and language models have in common.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "reach": 2,
+        "length": 3,
+        "value": 3,
+        "learning": 3
+      }
     },
     {
       "title": "Geist in the machine",
@@ -89,7 +141,13 @@
       "date": "19 March 2026",
       "minutes": 37,
       "why": "A deep essay that uses Kant and Hegel to ask what a machine would need to be free.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 1,
+        "value": 3,
+        "learning": 4
+      }
     },
     {
       "title": "AI Is a Choice",
@@ -98,7 +156,12 @@
       "author": "Alex Imas, Mohamed A. El-Erian and James Manyika",
       "date": "November/December 2026",
       "why": "On what the subtitle calls \"the narrow but feasible path to collective good\".",
-      "login": true
+      "login": true,
+      "scores": {
+        "source": 5,
+        "value": 4,
+        "learning": 3
+      }
     }
   ]
 }

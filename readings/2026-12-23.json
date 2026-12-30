@@ -9,7 +9,13 @@
       "date": "24 September 2025",
       "minutes": 8,
       "why": "A researcher explains why you learn more by watching a language model train than by studying the finished one.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 5,
+        "learning": 5
+      }
     },
     {
       "title": "The Mythology Of Conscious AI",
@@ -19,7 +25,14 @@
       "date": "14 January 2026",
       "minutes": 28,
       "why": "A leading consciousness scientist argues that being conscious depends on being alive, not on computing.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "reach": 4,
+        "length": 2,
+        "value": 5,
+        "learning": 5
+      }
     },
     {
       "title": "New Research Tests Whether AI Models Know Their Own Thoughts",
@@ -29,7 +42,13 @@
       "date": "4 November 2026",
       "minutes": 8,
       "why": "Scientists plant an idea inside a model and check whether it notices.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 5,
+        "learning": 5
+      }
     },
     {
       "title": "GPT's Very Inhuman Mind",
@@ -39,7 +58,13 @@
       "date": "28 March 2023",
       "minutes": 17,
       "why": "A case against dismissing chatbots as mere pattern matching, and a good opposite to Anil Seth's essay.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "Reason is more than a tool",
@@ -49,7 +74,13 @@
       "date": "1 October 2026",
       "minutes": 19,
       "why": "Uses Hume and Kant to ask whether intelligence is only about reaching goals, or also about choosing them.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 3,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "Chatbots Don't Know What Stuff Isn't",
@@ -59,7 +90,14 @@
       "date": "12 May 2023",
       "minutes": 9,
       "why": "Why the small word \"not\" is so hard for a system that learns from which words appear together.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "reach": 3,
+        "length": 5,
+        "value": 4,
+        "learning": 5
+      }
     },
     {
       "title": "The Year Mathematics Changed Forever",
@@ -69,7 +107,13 @@
       "date": "23 December 2026",
       "minutes": 3,
       "why": "A quick look at a year when AI proofs arrived faster than anyone could report them.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 3
+      }
     },
     {
       "title": "The Danger Of Superhuman AI Is Not What You Think",
@@ -79,7 +123,14 @@
       "date": "23 May 2024",
       "minutes": 13,
       "why": "A philosopher argues that calling AI \"superhuman\" shrinks our idea of what a human is.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "reach": 2,
+        "length": 4,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "Apocalypse Now and Then",
@@ -89,7 +140,14 @@
       "date": "15 October 2026",
       "minutes": 22,
       "why": "The novelist's fierce case that AI is the latest stage of capitalism.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 3,
+        "reach": 3,
+        "length": 3,
+        "value": 4,
+        "learning": 3
+      }
     },
     {
       "title": "Why the Godfather of A.I. Fears What He's Built",
@@ -98,7 +156,12 @@
       "author": "Joshua Rothman",
       "date": "20 November 2023",
       "why": "A profile of Geoffrey Hinton, a pioneer of the neural networks behind today's AI.",
-      "login": true
+      "login": true,
+      "scores": {
+        "source": 5,
+        "value": 5,
+        "learning": 4
+      }
     }
   ]
 }

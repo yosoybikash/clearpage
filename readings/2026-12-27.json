@@ -9,7 +9,14 @@
       "date": "30 April 2025",
       "minutes": 21,
       "why": "Nineteen language researchers tell how transformers and ChatGPT overturned their life's work.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "reach": 4,
+        "length": 3,
+        "value": 5,
+        "learning": 5
+      }
     },
     {
       "title": "Why does AI hallucinate?",
@@ -19,7 +26,13 @@
       "date": "18 June 2024",
       "minutes": 4,
       "why": "Why a system that predicts the next word will always make some things up.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 5,
+        "learning": 5
+      }
     },
     {
       "title": "What is AI?",
@@ -29,7 +42,13 @@
       "date": "10 July 2024",
       "minutes": 33,
       "why": "Shows why experts still can't agree on what the term means, and why the argument matters.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 2,
+        "value": 5,
+        "learning": 5
+      }
     },
     {
       "title": "Do you compute?",
@@ -39,7 +58,13 @@
       "date": "11 April 2019",
       "minutes": 25,
       "why": "A philosopher argues that the brain almost certainly computes, though we can't yet say what that means.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 3,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "The empty brain",
@@ -49,7 +74,14 @@
       "date": "18 May 2016",
       "minutes": 21,
       "why": "A psychologist insists the brain is nothing like a computer. Pair it with \"Do you compute?\".",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "reach": 3,
+        "length": 3,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "What the Most Essential Terms in AI Really Mean",
@@ -59,7 +91,13 @@
       "date": "30 April 2025",
       "minutes": 9,
       "why": "Nineteen key terms in plain words, handy to keep open while reading anything else.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 5
+      }
     },
     {
       "title": "AI Signals The Death Of The Author",
@@ -69,7 +107,13 @@
       "date": "4 June 2025",
       "minutes": 12,
       "why": "If meaning is made by readers, does it matter that no person wrote the text?",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 3,
+        "learning": 3
+      }
     },
     {
       "title": "The eye of the mathematician",
@@ -79,7 +123,13 @@
       "date": "9 March 2026",
       "minutes": 17,
       "why": "Asks what makes a proof beautiful, and whether a machine's proof can be.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 3,
+        "learning": 3
+      }
     },
     {
       "title": "What AI has taken from my students",
@@ -89,7 +139,13 @@
       "date": "10 December 2026",
       "minutes": 5,
       "why": "A teacher finds that students used AI because they felt their own work wasn't good enough.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 3,
+        "length": 5,
+        "value": 3,
+        "learning": 2
+      }
     },
     {
       "title": "How AI Innovation Becomes Geopolitical Power",
@@ -98,7 +154,12 @@
       "author": "Jim Mitre",
       "date": "December 2026",
       "why": "Argues that inventing the best AI is not enough unless a country can put it to use.",
-      "login": true
+      "login": true,
+      "scores": {
+        "source": 5,
+        "value": 4,
+        "learning": 3
+      }
     }
   ]
 }

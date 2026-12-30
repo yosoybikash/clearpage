@@ -9,7 +9,13 @@
       "date": "22 December 2026",
       "minutes": 11,
       "why": "What are human scientists for once AI makes discoveries?",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 5,
+        "learning": 4
+      }
     },
     {
       "title": "When The Machines Deserve Our Consideration",
@@ -19,7 +25,13 @@
       "date": "2 July 2026",
       "minutes": 11,
       "why": "A neuroscientist on how to treat AI when we can never prove it is conscious.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "The AI Avalanche Continues to Sweep Over Math",
@@ -29,7 +41,13 @@
       "date": "11 December 2026",
       "minutes": 8,
       "why": "AI is settling famous open problems, and mathematicians are split on what that means.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "Illegible benefits",
@@ -39,7 +57,13 @@
       "date": "30 June 2026",
       "minutes": 17,
       "why": "Why a new technology's harms are easier to see than its benefits.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "A landmark report forecast AI doom by 2030. We checked if it's on track",
@@ -49,7 +73,13 @@
       "date": "9 December 2026",
       "minutes": 6,
       "why": "What the \"AI 2027\" forecast got right and wrong.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 5,
+        "learning": 3
+      }
     },
     {
       "title": "How AI Will Change Us",
@@ -59,7 +89,13 @@
       "date": "25 June 2026",
       "minutes": 14,
       "why": "What we will still need from each other.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 4,
+        "learning": 3
+      }
     },
     {
       "title": "These 10 charts show what changed in AI in 2026",
@@ -69,7 +105,13 @@
       "date": "17 December 2026",
       "minutes": 7,
       "why": "The quickest way to catch up on the year.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "Benchma(r)king",
@@ -79,7 +121,14 @@
       "date": "14 October 2026",
       "minutes": 18,
       "why": "A writer builds chairs with AI and finds what it doesn't know.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "reach": 3,
+        "length": 4,
+        "value": 3,
+        "learning": 3
+      }
     },
     {
       "title": "A Better Way to Think About AI",
@@ -88,7 +137,12 @@
       "author": "David Autor and James Manyika",
       "date": "August 2025",
       "why": "The case for AI that helps workers instead of replacing them.",
-      "login": true
+      "login": true,
+      "scores": {
+        "source": 5,
+        "value": 4,
+        "learning": 3
+      }
     },
     {
       "title": "The Global AI Bust",
@@ -97,7 +151,12 @@
       "author": "Ruchir Sharma",
       "date": "November/December 2026",
       "why": "What survives if the AI boom ends.",
-      "login": true
+      "login": true,
+      "scores": {
+        "source": 5,
+        "value": 4,
+        "learning": 3
+      }
     }
   ]
 }

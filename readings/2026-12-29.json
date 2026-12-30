@@ -9,7 +9,14 @@
       "date": "4 March 2024",
       "minutes": 9,
       "why": "Models sometimes learn a task suddenly, long after training seemed stuck, and the theory can't yet say why.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "reach": 3,
+        "length": 5,
+        "value": 5,
+        "learning": 5
+      }
     },
     {
       "title": "'World Models,' an Old Idea in AI, Mount a Comeback",
@@ -19,7 +26,14 @@
       "date": "2 September 2025",
       "minutes": 5,
       "why": "Does a language model carry a picture of the world inside it, or only a bag of handy tricks?",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "reach": 4,
+        "length": 5,
+        "value": 5,
+        "learning": 5
+      }
     },
     {
       "title": "To Make Language Models Work Better, Researchers Sidestep Language",
@@ -29,7 +43,13 @@
       "date": "14 April 2025",
       "minutes": 7,
       "why": "What happens when a model reasons in numbers and only turns the result into words at the end.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 5
+      }
     },
     {
       "title": "The Thoughts The Civilized Keep",
@@ -39,7 +59,14 @@
       "date": "2 February 2021",
       "minutes": 10,
       "why": "A philosopher argues that understanding is work people do together, which fluent text can't replace.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "reach": 2,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "Learning Without Thinking",
@@ -49,7 +76,13 @@
       "date": "29 December 2020",
       "minutes": 10,
       "why": "Argues that learning needs no mind at all, with evolution and game-playing AI as the evidence.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 3,
+        "learning": 4
+      }
     },
     {
       "title": "AI hype is built on high test scores. Those tests are flawed.",
@@ -59,7 +92,14 @@
       "date": "30 August 2023",
       "minutes": 10,
       "why": "Why a model passing a human exam tells you less than it seems to.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "reach": 4,
+        "length": 5,
+        "value": 5,
+        "learning": 4
+      }
     },
     {
       "title": "Consciousness creep",
@@ -69,7 +109,13 @@
       "date": "25 February 2016",
       "minutes": 18,
       "why": "Could a machine become self-aware by accident, and is there any test that would catch it?",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "Only What Is Alive Can Be Conscious",
@@ -79,7 +125,13 @@
       "date": "28 January 2026",
       "minutes": 6,
       "why": "A short guide to neuroscientist Anil Seth's case that computation alone will never be conscious.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 4,
+        "learning": 3
+      }
     },
     {
       "title": "Claude Finds God",
@@ -89,7 +141,13 @@
       "date": "July 2025",
       "minutes": 18,
       "why": "Two Anthropic researchers discuss why two chatbots left talking to each other drift into spiritual bliss.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 3,
+        "length": 4,
+        "value": 3,
+        "learning": 3
+      }
     },
     {
       "title": "The AI Winter Is Already Here",
@@ -99,7 +157,231 @@
       "date": "18 December 2026",
       "minutes": 5,
       "why": "Argues that governments should prepare safeguards and emergency plans before a major AI crisis.",
-      "login": true
+      "login": true,
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 4,
+        "learning": 2
+      }
+    },
+    {
+      "title": "$4.8M union training expansion in Wheeling aims to close ironworker gap as work surges",
+      "url": "https://wtov9.com/news/local/48m-union-training-expansion-in-wheeling-aims-to-close-ironworker-gap-as-work-surges-ironworkersapprenticeshiptraining-centerwheelingohio-valleyappalachian-regional-commissionpower-initiativeworkforce-gap",
+      "source": "WTOV9",
+      "author": "Emma Brannare",
+      "date": "16 December 2026",
+      "minutes": 1,
+      "why": "West Virginia: a bigger apprenticeship center aims to meet demand from data centers, energy projects and bridges.",
+      "login": false,
+      "list": "region",
+      "theme": "Workforce",
+      "scores": {
+        "source": 3,
+        "length": 5,
+        "value": 4,
+        "learning": 3
+      }
+    },
+    {
+      "title": "Even as production creeps up, coal jobs disappear in eastern Kentucky, reports shows",
+      "url": "https://www.lpm.org/news/2026-11-11/even-as-production-creeps-up-coal-jobs-disappear-in-eastern-kentucky-reports-shows",
+      "source": "Louisville Public Media",
+      "author": "Curtis Tate",
+      "date": "11 November 2026",
+      "minutes": 2,
+      "why": "Kentucky: coal output rose about 8.5% while coal jobs fell about 14%, with eastern counties hit hardest.",
+      "login": false,
+      "list": "region",
+      "theme": "Workforce",
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 5,
+        "learning": 4
+      }
+    },
+    {
+      "title": "Hope and fear greet Nippon Steel's $3 billion project near Pittsburgh",
+      "url": "https://www.alleghenyfront.org/hope-and-fear-greet-nippon-steels-3-billion-project-near-pittsburgh/",
+      "source": "The Allegheny Front",
+      "author": "Reid Frazier",
+      "date": "14 December 2026",
+      "minutes": 8,
+      "why": "Pennsylvania: moving a steel rolling mill to Braddock could bring jobs, and neighbors worry about the air.",
+      "login": false,
+      "list": "region",
+      "theme": "Manufacturing",
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 5,
+        "learning": 5
+      }
+    },
+    {
+      "title": "Chillicothe mill no longer idle with paper production restart on the horizon",
+      "url": "https://www.wvxu.org/ohio-news/2026-12-28/chillicothe-mill-no-longer-idle-with-paper-production-restart-on-the-horizon",
+      "source": "WVXU",
+      "author": "George Shillcock",
+      "date": "28 December 2026",
+      "minutes": 5,
+      "why": "Ohio: a closed paper mill plans to restart with a glove plant and a data center, but few workers are back so far.",
+      "login": false,
+      "list": "region",
+      "theme": "Manufacturing",
+      "scores": {
+        "source": 4,
+        "reach": 3,
+        "length": 5,
+        "value": 5,
+        "learning": 4
+      }
+    },
+    {
+      "title": "GreenPower Motor's struggles continue including litigation",
+      "url": "https://wvmetronews.com/2026/12/29/greenpower-motors-struggles-continue-including-litigation/",
+      "source": "WV MetroNews",
+      "author": "Mike Nolting",
+      "date": "29 December 2026",
+      "minutes": 2,
+      "why": "West Virginia: how a promised electric school bus plant ran into layoffs, delays and lawsuits.",
+      "login": false,
+      "list": "region",
+      "theme": "Manufacturing",
+      "scores": {
+        "source": 3,
+        "length": 5,
+        "value": 4,
+        "learning": 3
+      }
+    },
+    {
+      "title": "America's next big critical minerals source could be coal mine pollution – if we can agree on who owns it",
+      "url": "https://theconversation.com/americas-next-big-critical-minerals-source-could-be-coal-mine-pollution-if-we-can-agree-on-who-owns-it-272029",
+      "source": "The Conversation",
+      "author": "Hélène Nguemgaing and Alan Collins",
+      "date": "21 January 2026",
+      "minutes": 5,
+      "why": "Two researchers explain how polluted mine water holds rare earths, and why West Virginia and Pennsylvania law differ on owning them.",
+      "login": false,
+      "list": "region",
+      "theme": "Critical minerals",
+      "scores": {
+        "source": 4,
+        "reach": 3,
+        "length": 5,
+        "value": 5,
+        "learning": 5
+      }
+    },
+    {
+      "title": "Greenbrier County leaders excited about billion-dollar rare earth mineral facility investment",
+      "url": "https://wvmetronews.com/2026/12/11/greenbrier-county-leaders-excited-about-billion-dollar-rare-earth-mineral-facility-investment/",
+      "source": "WV MetroNews",
+      "author": "Jack Carlson",
+      "date": "11 December 2026",
+      "minutes": 2,
+      "why": "West Virginia: a rare earth processing hub in Rupert plans to break ground on January 27.",
+      "login": false,
+      "list": "region",
+      "theme": "Critical minerals",
+      "scores": {
+        "source": 3,
+        "length": 5,
+        "value": 5,
+        "learning": 3
+      }
+    },
+    {
+      "title": "Finalized grant continues progress on Sammis Power Plant redevelopment",
+      "url": "https://www.heraldstaronline.com/news/local-news/2026/12/finalized-grant-continues-progress-on-sammis-power-plant-redevelopment/",
+      "source": "The Herald-Star",
+      "author": "Ross Gallabrese",
+      "date": "December 2026",
+      "minutes": 3,
+      "why": "Ohio: a $5.55 million state grant will help clear an old coal plant for an energy and technology campus.",
+      "login": false,
+      "list": "region",
+      "theme": "Brownfield redevelopment",
+      "scores": {
+        "source": 3,
+        "reach": 3,
+        "length": 5,
+        "value": 5,
+        "learning": 4
+      }
+    },
+    {
+      "title": "Developer proposes hyperscale data center at former Eastern Kentucky steel mill",
+      "url": "https://kentuckylantern.com/2026/07/22/developer-proposes-hyperscale-data-center-at-the-site-at-former-eastern-kentucky-steel-mill/",
+      "source": "Kentucky Lantern",
+      "author": "Liam Niemeyer",
+      "date": "22 July 2026",
+      "minutes": 3,
+      "why": "Kentucky: weighs $8 to $12 billion of investment against 200 permanent jobs and very heavy power use.",
+      "login": false,
+      "list": "region",
+      "theme": "Brownfield redevelopment",
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "Lewis County wins $500K federal grant to assess possibly contaminated sites",
+      "url": "https://www.wdtv.com/2026/12/17/lewis-county-wins-500k-federal-grant-assess-possibly-contaminated-sites/",
+      "source": "WDTV",
+      "date": "17 December 2026",
+      "minutes": 1,
+      "why": "West Virginia: shows what the first step of brownfield work pays for, from site checks to market studies.",
+      "login": false,
+      "list": "region",
+      "theme": "Brownfield redevelopment",
+      "scores": {
+        "source": 3,
+        "length": 5,
+        "value": 3,
+        "learning": 3
+      }
+    },
+    {
+      "title": "Analyzing the Spatial Characteristics of Developed Mine Lands in WV to Aid in Future Planning",
+      "url": "https://as-the-crow-flies.pubpub.org/pub/thomas-strager-mine-lands/release/1",
+      "source": "As the Crow Flies",
+      "author": "Pinky Thomas and Michael P. Strager",
+      "date": "15 December 2025",
+      "minutes": 15,
+      "why": "West Virginia: a machine learning study of 40 former mines finds that broadband matters most for getting a site reused.",
+      "login": false,
+      "list": "region",
+      "theme": "Data applications",
+      "scores": {
+        "source": 3,
+        "length": 4,
+        "value": 5,
+        "learning": 5
+      }
+    },
+    {
+      "title": "Pittsburgh's AI future depends on who controls the changing nature of work",
+      "url": "https://www.publicsource.org/ai-jobs-worker-protections-automation-pittsburgh-250/",
+      "source": "PublicSource",
+      "author": "Alice Crow",
+      "date": "2 July 2026",
+      "minutes": 11,
+      "why": "Pennsylvania: how AI is changing daily tasks at work, and why training and worker protections decide who gains.",
+      "login": false,
+      "list": "region",
+      "theme": "Data applications",
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
     }
   ]
 }

@@ -9,7 +9,13 @@
       "date": "18 September 2024",
       "minutes": 4,
       "why": "How a model turns words into lists of numbers, so that \"dog\" lands near \"cat\".",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 5,
+        "learning": 5
+      }
     },
     {
       "title": "LLMs contain a LOT of parameters. But what's a parameter?",
@@ -19,7 +25,13 @@
       "date": "7 January 2026",
       "minutes": 10,
       "why": "A plain-language tour of the numbers inside a language model and how training sets them.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 5,
+        "learning": 5
+      }
     },
     {
       "title": "Is AI Reasoning Right for the Wrong Reasons?",
@@ -29,7 +41,14 @@
       "date": "31 July 2026",
       "minutes": 13,
       "why": "Asks whether the steps a chatbot shows are really how it reached its answer.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "reach": 4,
+        "length": 4,
+        "value": 5,
+        "learning": 5
+      }
     },
     {
       "title": "What was coding?",
@@ -39,7 +58,13 @@
       "date": "1 December 2026",
       "minutes": 18,
       "why": "A history of programming, from rewired machines to AI agents, and what stays the same.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 3,
+        "learning": 4
+      }
     },
     {
       "title": "Rage against the machine",
@@ -49,7 +74,13 @@
       "date": "25 October 2024",
       "minutes": 15,
       "why": "A philosopher argues that computers can't think, because thinking means struggling and caring.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "AI's first philosopher",
@@ -59,7 +90,13 @@
       "date": "21 April 2022",
       "minutes": 22,
       "why": "What Alan Turing was really asking when he proposed his famous test.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 3,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "AI is giving people an extreme case of future shock",
@@ -69,7 +106,13 @@
       "date": "24 December 2026",
       "minutes": 9,
       "why": "A technology scholar on why AI's pace feels frightening, and what past waves of change suggest.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 3,
+        "learning": 3
+      }
     },
     {
       "title": "Why AI Is A Philosophical Rupture",
@@ -79,7 +122,14 @@
       "date": "4 February 2025",
       "minutes": 28,
       "why": "Argues that AI breaks the old line between thinking humans and lifeless machines.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "reach": 1,
+        "length": 2,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "2027 Is Our Last Chance To Control AI",
@@ -89,7 +139,13 @@
       "date": "14 December 2026",
       "minutes": 4,
       "why": "A short, urgent case for testing and speed limits on AI that improves itself.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 4,
+        "learning": 2
+      }
     },
     {
       "title": "Are We Starting to Talk Like Chatbots?",
@@ -98,7 +154,12 @@
       "author": "Juliana Castro Varón and Dylan Freedman",
       "date": "23 December 2026",
       "why": "We taught machines to speak, and they may now be changing how we speak.",
-      "login": true
+      "login": true,
+      "scores": {
+        "source": 5,
+        "value": 3,
+        "learning": 3
+      }
     }
   ]
 }

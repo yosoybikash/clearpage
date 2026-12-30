@@ -9,7 +9,13 @@
       "date": "12 October 2026",
       "minutes": 9,
       "why": "The story of attention, the idea at the heart of every modern language model, and whether it amounts to thinking.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 5,
+        "learning": 5
+      }
     },
     {
       "title": "AI Is Nothing Like a Brain, and That's OK",
@@ -19,7 +25,13 @@
       "date": "30 April 2025",
       "minutes": 13,
       "why": "What artificial neurons borrowed from real ones, and how much they left out.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "length": 4,
+        "value": 4,
+        "learning": 5
+      }
     },
     {
       "title": "AI And The Limits Of Language",
@@ -29,7 +41,14 @@
       "date": "23 August 2022",
       "minutes": 11,
       "why": "A philosopher and an AI pioneer argue that a system trained only on words can never fully understand.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "reach": 2,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
     },
     {
       "title": "The Unpredictable Abilities Emerging From Large AI Models",
@@ -39,7 +58,14 @@
       "date": "16 March 2023",
       "minutes": 9,
       "why": "Why models seem to gain new skills suddenly as they grow.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 5,
+        "reach": 4,
+        "length": 5,
+        "value": 5,
+        "learning": 5
+      }
     },
     {
       "title": "The AIs Are Not Going Rogue",
@@ -49,7 +75,13 @@
       "date": "1 October 2026",
       "minutes": 13,
       "why": "Explains alarming AI incidents as limits of the technology, not as machines turning on us.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 4,
+        "learning": 3
+      }
     },
     {
       "title": "Intellectual Debt After Generative AI",
@@ -59,7 +91,14 @@
       "date": "3 December 2026",
       "minutes": 22,
       "why": "What we owe later when AI gives us answers that nobody has understood.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "reach": 5,
+        "length": 3,
+        "value": 5,
+        "learning": 4
+      }
     },
     {
       "title": "Computers can't surprise",
@@ -69,7 +108,13 @@
       "date": "23 January 2026",
       "minutes": 18,
       "why": "A novelist argues that predicting the likely next word is the opposite of art.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 3,
+        "learning": 3
+      }
     },
     {
       "title": "AI is a good scientific tool – no more, but also no less",
@@ -79,7 +124,13 @@
       "date": "15 December 2026",
       "minutes": 15,
       "why": "Uses AlphaFold to show the gap between predicting something and explaining it.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 3,
+        "learning": 3
+      }
     },
     {
       "title": "Does Claude Feel The Whip?",
@@ -89,7 +140,13 @@
       "date": "8 October 2026",
       "minutes": 13,
       "why": "Argues that being cruel to AI matters because of what it does to us.",
-      "login": false
+      "login": false,
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 3,
+        "learning": 4
+      }
     },
     {
       "title": "If AI takes all the jobs, what will people do all day?",
@@ -97,7 +154,12 @@
       "source": "The Economist",
       "date": "17 December 2026",
       "why": "Looks to Qatar and San Francisco for clues about life when work is optional.",
-      "login": true
+      "login": true,
+      "scores": {
+        "source": 5,
+        "value": 4,
+        "learning": 3
+      }
     }
   ]
 }
