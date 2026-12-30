@@ -14,7 +14,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="css/fonts.css?v=c3f3c84537">
-<link rel="stylesheet" href="css/app.css?v=b322baf972">
+<link rel="stylesheet" href="css/app.css?v=7fa77e2162">
 </head>
 <body>
 
@@ -50,6 +50,7 @@
     <div id="today-kinds" class="chips"></div>
     <div id="today-themes" class="chips"></div>
   </section>
+  <section id="read-box" hidden><button id="read-home" type="button" aria-controls="picks"></button></section>
   <section id="links-box" hidden><h2>To collect</h2><p id="waiting" role="status"></p><ul id="links"></ul></section>
   <footer>Your texts stay in this browser. They are never uploaded.</footer>
 </main>
@@ -58,6 +59,7 @@
   <div class="tabs" role="tablist">
     <button id="tab-picks" type="button" role="tab" aria-controls="pane-picks">Recommended</button>
     <button id="tab-texts" type="button" role="tab" aria-controls="pane-texts">Your texts</button>
+    <button id="tab-read" type="button" role="tab" aria-controls="pane-read">Read</button>
     <button id="picks-close" type="button">Hide</button>
   </div>
   <section id="pane-picks" role="tabpanel" aria-labelledby="tab-picks">
@@ -80,14 +82,17 @@
     </div>
     <div id="pick-themes" class="chips" role="group" aria-label="Theme" hidden></div>
     <p id="day-note" role="status" hidden></p>
-    <div id="pick-list"></div>
+    <div id="pick-list" class="reading"></div>
   </section>
   <section id="pane-texts" role="tabpanel" aria-labelledby="tab-texts">
-    <p class="about">Everything you have opened or pasted, kept in this browser.</p>
+    <p class="about">What you have opened or pasted, kept in this browser. Once read, it moves to Read.</p>
     <label class="search" for="filter"><span class="sr">Search your texts</span><input id="filter" type="search" placeholder="Search"></label>
     <ul id="cards"></ul>
     <p id="empty" hidden></p>
-    <details id="done-box" hidden><summary></summary><ul id="done-cards"></ul></details>
+  </section>
+  <section id="pane-read" role="tabpanel" aria-labelledby="tab-read">
+    <p class="about">Articles you have marked as read, kept in this browser.</p>
+    <div id="read-list" class="reading"></div>
   </section>
 </aside>
 
@@ -159,6 +164,6 @@
 <script src="js/meta.js?v=34369e5e14"></script>
 <script src="js/store.js?v=faac8a37b4"></script>
 <script src="js/import.js?v=1744720c94"></script>
-<script src="js/app.js?v=e00b5fa1c4"></script>
+<script src="js/app.js?v=3a6fc16206"></script>
 </body>
 </html>

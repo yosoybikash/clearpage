@@ -26,7 +26,7 @@
     ['weight', 'Boldness', 300, 700, 10, v => String(v)],
   ];
   const DEFAULTS = {
-    font: 'Literata', style: '', auto: true, fetchOk: false, picksOpen: true, tab: 'picks', calShown: null, kind: 'ai', doneUrls: [], theme: 'warm', ownBg: '#fdf6f0', ownInk: '#2a1f26', size: 20, width: 66, leading: 1.6, gap: 0.9, tracking: 0, weight: 400,
+    font: 'Literata', style: '', auto: true, fetchOk: false, picksOpen: true, tab: 'picks', calShown: null, kind: 'ai', readLog: [], theme: 'warm', ownBg: '#fdf6f0', ownInk: '#2a1f26', size: 20, width: 66, leading: 1.6, gap: 0.9, tracking: 0, weight: 400,
     justify: false, indent: false, split: true, rate: 1,
   };
   const SAMPLE = {
@@ -96,59 +96,117 @@ something of your own. You can remove this sample there.`,
     return b;
   }
   function markButton(name, done, action) {
-    const b = el('button', { className: 'mark', type: 'button', textContent: done ? 'Mark as not done' : 'Mark as done', onclick: action });
+    const b = el('button', { className: 'mark', type: 'button', textContent: done ? 'Mark as unread' : 'Mark as read', onclick: action });
     b.setAttribute('aria-label', `${b.textContent}: ${name}`);
     return b;
   }
 
-  /* An article is done when marked by hand or read to the end. Recommended readings
-     are remembered by address, so one read on its own site can be marked too. */
-  const urlDone = url => settings.doneUrls.some(u => samePage(u, url));
-  function markUrl(url, on) {
-    settings.doneUrls = [...settings.doneUrls.filter(u => !samePage(u, url)), ...(on ? [url] : [])].slice(-1000);
+  /* An article is read when marked by hand or read to the end. It then moves to the
+     Read list, which remembers articles by address, so one read on its own site counts too. */
+  if (Array.isArray(settings.doneUrls)) {      // before version 1.8 only the addresses were kept
+    settings.readLog = [...settings.readLog, ...settings.doneUrls.map(url => ({ url, at: Date.now() }))];
+    delete settings.doneUrls;
     Store.settings(settings);
   }
+  const logged = url => settings.readLog.find(r => samePage(r.url, url));
+  const isRead = url => !!logged(url);
+  function markUrl(url, on, about = {}) {
+    const { title = '', source = '', date = '', theme = '', login = false } = about;
+    settings.readLog = settings.readLog.filter(r => !samePage(r.url, url));
+    if (on) settings.readLog = [...settings.readLog, { url, title, source, date, theme, login, at: Date.now() }].slice(-2000);
+    Store.settings(settings);
+    if (on && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  }
+  const pickFor = url => [...dayLists.values()].flat().find(p => samePage(p.url, url));
   function markDoc(doc, on) {
+    const info = doc.info || {};
     doc.done = on;
-    doc.kept = !on;                          // marked "not done" by hand: don't tick it off again on its own
-    if (doc.info && doc.info.url) markUrl(doc.info.url, on);
+    doc.readAt = on ? Date.now() : 0;
+    doc.kept = !on;                          // marked unread by hand: don't tick it off again on its own
+    if (info.url) markUrl(info.url, on, pickFor(info.url) || { title: doc.title, source: info.source, date: info.date });
     persist(doc);
     renderHome();
     if (current === doc) showFinish();
   }
-  function markPick(pick) {
-    const on = !urlDone(pick.url), saved = savedFrom(pick.url);
-    if (saved) markDoc(saved, on); else { markUrl(pick.url, on); renderPicks(); }
+  function markPick(pick, on) {
+    const saved = savedFrom(pick.url);
+    if (saved) markDoc(saved, on); else { markUrl(pick.url, on, pick); renderHome(); }
+    toast(on ? 'Moved to your Read list.' : 'Marked as unread.', () => {
+      if (saved) markDoc(saved, !on); else { markUrl(pick.url, !on, pick); renderHome(); }
+    });
   }
-  const showFinish = () => { $('finish').textContent = current.done ? 'Done. Mark as not done' : 'Mark as done'; };
+  const showFinish = () => { $('finish').textContent = current.done ? 'In your Read list. Mark as unread' : 'Mark as read'; };
   $('finish').onclick = () => markDoc(current, !current.done);
+
+  /* Everything read, newest first: articles from the lists and saved texts together. */
+  function readItems() {
+    const own = docs.filter(d => d.done), seen = new Set();
+    const items = settings.readLog.map(r => {
+      const doc = own.find(d => d.info && d.info.url && samePage(d.info.url, r.url)) || savedFrom(r.url);
+      if (doc) seen.add(doc);
+      return { ...r, title: r.title || (doc && doc.title) || Meta.titleFromUrl(r.url), source: r.source || Meta.sourceOf(r.url), doc };
+    });
+    for (const d of own) if (!seen.has(d)) items.push({ title: d.title, source: (d.info || {}).source, date: (d.info || {}).date, at: d.readAt || d.opened, url: '', doc: d });
+    return items.sort((a, b) => b.at - a.at);
+  }
+  function renderRead() {
+    const items = readItems(), byDay = new Map();
+    for (const r of items) {
+      const name = new Date(r.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      byDay.set(name, [...(byDay.get(name) || []), r]);
+    }
+    $('read-box').hidden = !items.length;
+    $('read-home').textContent = `Articles you have read (${items.length})`;
+    const item = r => {
+      const site = { href: r.url, target: '_blank', rel: 'noopener' }, here = r.url && !r.doc && CAN_FETCH && !r.login;
+      const open = e => { if (r.doc) { e.preventDefault(); openDoc(r.doc.id); } else if (here) readHere(e, r); };
+      return el('li', {},
+        r.url ? el('a', { ...site, className: 'title', textContent: r.title, onclick: open }) : el('button', { className: 'title', type: 'button', textContent: r.title, onclick: open }),
+        el('small', { textContent: [r.source, r.date, r.theme].filter(Boolean).join(', ') }),
+        el('div', { className: 'row' },
+          ...(r.doc || here ? [el('button', { className: 'mark', type: 'button', textContent: 'Open in Clearpage', onclick: open })] : []),
+          ...(r.url ? [el('a', { ...site, textContent: 'Visit site' })] : []),
+          markButton(r.title, true, () => (r.doc && r.doc.done ? markDoc(r.doc, false) : markPick(r, false))),
+          ...(r.doc ? [el('button', { className: 'mark', type: 'button', textContent: 'Delete saved text', onclick: () => removeDoc(r.doc) })] : [])));
+    };
+    $('read-list').replaceChildren(...(items.length ? [] : [el('p', { textContent: 'Nothing here yet. Choose Mark as read on an article and it moves here.' })]),
+      ...[...byDay].flatMap(([name, list]) => [el('h3', { textContent: `Read on ${name}` }), el('ol', {}, ...list.map(item))]));
+  }
+  /* Finds titles for articles marked before version 1.8. */
+  async function nameOldReads() {
+    if (settings.readLog.every(r => r.title)) return;
+    await Promise.allSettled(days.filter(d => !dayLists.has(d)).map(async d => dayLists.set(d, Meta.recommended(await getJson(`readings/${d}.json`)))));
+    settings.readLog = settings.readLog.map(r => {
+      const p = r.title ? null : pickFor(r.url), doc = r.title || p ? null : savedFrom(r.url);
+      return p ? { url: r.url, title: p.title, source: p.source, date: p.date, theme: p.theme, login: p.login, at: r.at }
+        : { ...r, title: r.title || (doc ? doc.title : Meta.titleFromUrl(r.url)) };
+    });
+    Store.settings(settings);
+    renderHome();
+  }
 
   function renderHome() {
     document.querySelector('.search').hidden = docs.length < FILTER_FROM;
     const q = docs.length < FILTER_FROM ? '' : $('filter').value.trim().toLowerCase();
-    const shown = docs.filter(d => !q || [d.title, d.plain, ...Object.values(d.info || {})].join(' ').toLowerCase().includes(q)).sort((a, b) => b.opened - a.opened);
+    const shown = docs.filter(d => !d.done).filter(d => !q || [d.title, d.plain, ...Object.values(d.info || {})].join(' ').toLowerCase().includes(q)).sort((a, b) => b.opened - a.opened);
     /* Each line is as long as the text takes to read, and fills as it is read. */
     const longest = Math.max(1, ...docs.map(d => d.words));
     const row = d => {
-      const pos = d.done ? 1 : d.pos || 0, info = d.info || {}, length = el('div', { className: 'span' }, el('i'));
+      const pos = d.pos || 0, info = d.info || {}, length = el('div', { className: 'span' }, el('i'));
       length.style.width = Math.max(4, d.words / longest * 100) + '%';
       length.firstChild.style.width = pos * 100 + '%';
-      const status = d.done ? 'done' : pos > 0.01 ? `${minutes(d.words * (1 - pos))} left` : minutes(d.words);
-      return el('li', { className: d.done ? 'done' : '' },
+      const status = pos > 0.01 ? `${minutes(d.words * (1 - pos))} left` : minutes(d.words);
+      return el('li', {},
         el('button', { className: 'to-read', type: 'button', onclick: () => openDoc(d.id) }, el('b', { textContent: d.title }),
           el('small', { textContent: [info.source, info.author, status].filter(Boolean).join(', ') })),
-        length, el('div', { className: 'foot' }, markButton(d.title, d.done, () => markDoc(d, !d.done)), removeButton(d.title, () => removeDoc(d))));
+        length, el('div', { className: 'foot' }, markButton(d.title, false, () => { markDoc(d, true); toast('Moved to your Read list.', () => markDoc(d, false)); }), removeButton(d.title, () => removeDoc(d))));
     };
-    const done = shown.filter(d => d.done);
-    $('cards').replaceChildren(...shown.filter(d => !d.done).map(row));
-    $('done-cards').replaceChildren(...done.map(row));
-    $('done-box').hidden = !done.length;
-    $('done-box').firstElementChild.textContent = `Done (${done.length})`;
-    if (q) $('done-box').open = true;
+    $('cards').replaceChildren(...shown.map(row));
     $('empty').hidden = shown.length > 0;
     $('empty').textContent = q ? 'No text contains those words.' : 'Nothing here yet. Whatever you open or paste is kept here for next time.';
 
     renderPicks();
+    renderRead();
     links.sort((a, b) => a.added - b.added);
     $('links-box').hidden = !links.length;
     const next = waitingFor(), first = links.find(l => l.id === asked);
@@ -257,6 +315,7 @@ something of your own. You can remove this sample there.`,
     restorePicks();
     if (!picks.length && days.length) await showDay(days[days.length - 1]);
     restorePicks();
+    nameOldReads();
   }
   async function showDay(date) {
     const before = day;
@@ -344,11 +403,11 @@ something of your own. You can remove this sample there.`,
   /* The chosen list, best score first. AI is split by how recent the articles are;
      the regional list can be narrowed to one theme. */
   function groups() {
-    const kind = KINDS[settings.kind] ? settings.kind : 'ai', shown = byScore(picks.filter(p => p.list === kind));
+    const kind = KINDS[settings.kind] ? settings.kind : 'ai', shown = byScore(picks.filter(p => p.list === kind && !isRead(p.url)));
     const any = [...dayLists.values()].some(l => l.some(p => p.list === 'region'));
     $('kinds').hidden = !any;
     $('kinds').replaceChildren(...Object.keys(KINDS).map(k => {
-      const n = picks.filter(p => p.list === k).length;
+      const n = picks.filter(p => p.list === k && !isRead(p.url)).length;
       return chip(KINDS[k] + (n ? ` (${n})` : ''), k === kind, () => choose(k));
     }));
     if (!shown.some(p => p.theme === theme)) theme = '';
@@ -362,7 +421,7 @@ something of your own. You can remove this sample there.`,
   }
   /* The newest list, one tap from the home page. */
   function renderToday() {
-    const last = days[days.length - 1], list = dayLists.get(last) || [], region = list.filter(p => p.list === 'region');
+    const last = days[days.length - 1], list = (dayLists.get(last) || []).filter(p => !isRead(p.url)), region = list.filter(p => p.list === 'region');
     $('today').hidden = !list.length;
     if (!list.length) return;
     const go = async (kind, t) => { settings.kind = kind; theme = t || ''; togglePicks(true, 'picks'); await showDay(last); $('picks').scrollTop = 0; };
@@ -379,33 +438,36 @@ something of your own. You can remove this sample there.`,
       const saved = savedFrom(p.url), site = { href: p.url, target: '_blank', rel: 'noopener' };
       const here = saved || (CAN_FETCH && !p.login);
       const more = [p.author && `By ${p.author}.`, p.minutes && `About ${p.minutes} min.`].filter(Boolean).join(' ');
-      const done = urlDone(p.url);
       const parts = p.score ? Object.entries(Meta.SCORES).map(([k, name]) => `${name}: ${p.scores[k] ? p.scores[k] + ' of 5' : 'not known'}`).join('. ') + '.' : '';
       const badge = el('b', { className: 'score', textContent: p.score.toFixed(1), title: 'Score out of 10' });
       badge.setAttribute('aria-label', `Score ${p.score.toFixed(1)} out of 10`);
       badge.setAttribute('role', 'img');
-      return el('li', { className: done ? 'done' : '' },
+      return el('li', {},
         ...(p.score ? [badge] : []),
         el('a', { ...site, className: 'title', textContent: p.title, onclick: e => (here ? readHere(e, p) : visitSite(p)) }),
-        el('small', { textContent: [p.source, p.date, done && 'done'].filter(Boolean).join(', ') }),
+        el('small', { textContent: [p.source, p.date].filter(Boolean).join(', ') }),
         ...(p.theme && !theme ? [el('small', { className: 'theme', textContent: p.theme })] : []),
         ...(saved ? [el('small', { textContent: 'In your texts' })] : p.login ? [el('small', { textContent: 'Requires additional login' })] : []),
         el('div', { className: 'row' },
           ...(here ? [el('a', { ...site, textContent: 'Open in Clearpage', onclick: e => readHere(e, p) })] : []),
           el('a', { ...site, textContent: 'Visit site', onclick: () => visitSite(p) }),
-          markButton(p.title, done, () => markPick(p))),
+          markButton(p.title, isRead(p.url), () => markPick(p, !isRead(p.url)))),
         ...(p.why || more ? [el('details', {}, el('summary', { textContent: 'About this' }), el('p', { textContent: [p.why, more].filter(Boolean).join(' ') }), ...(parts ? [el('p', { textContent: parts })] : []))] : []));
     };
     const shown = groups(), none = picks.length && !shown[0][1].length;
-    $('pick-list').replaceChildren(...(none ? [el('p', { textContent: `There are no ${KINDS[settings.kind]} articles for this day.` }), el('button', { type: 'button', textContent: 'Go to the newest list', onclick: () => showDay(days[days.length - 1]) })] : []), ...shown.flatMap(([name, list]) => [...(name ? [el('h3', { textContent: name })] : []), el('ol', {}, ...list.map(item))]));
+    const kind = KINDS[settings.kind] ? settings.kind : 'ai', read = byScore(picks.filter(p => p.list === kind && isRead(p.url)));
+    const box = $('pick-list').querySelector('.read-box'), wasOpen = !!box && box.open;
+    const allRead = read.length ? [el('p', { textContent: `You have read all the ${KINDS[kind]} articles for this day.` })] : null;
+    $('pick-list').replaceChildren(...(none ? allRead || [el('p', { textContent: `There are no ${KINDS[kind]} articles for this day.` }), el('button', { type: 'button', textContent: 'Go to the newest list', onclick: () => showDay(days[days.length - 1]) })] : []), ...shown.flatMap(([name, list]) => [...(name ? [el('h3', { textContent: name })] : []), el('ol', {}, ...list.map(item))]),
+      ...(read.length ? [el('details', { className: 'read-box', open: wasOpen }, el('summary', { textContent: `Already read (${read.length})` }), el('ol', {}, ...read.map(item)))] : []));
   }
 
   /* The sidebar sits beside the home page on a wide screen, where it stays open or
      closed as the reader left it. Elsewhere it opens over the page. */
   function showPicks(on, tab = settings.tab) {
-    if (!hasPicks()) tab = 'texts';
+    if (!hasPicks() && tab === 'picks') tab = 'texts';
     if (on) renderHome();
-    for (const t of ['picks', 'texts']) {
+    for (const t of ['picks', 'texts', 'read']) {
       $('tab-' + t).setAttribute('aria-selected', t === tab);
       $('pane-' + t).hidden = t !== tab;
     }
@@ -421,12 +483,13 @@ something of your own. You can remove this sample there.`,
     Store.settings(settings);
     if (on && current) panel('look', false);
     showPicks(on);
-    if (on) $('tab-' + (hasPicks() ? settings.tab : 'texts')).focus();
-    else $(current ? 'picks-reader' : from === 'picks' && hasPicks() ? 'picks-home' : 'texts-home').focus();
+    if (on) $('tab-' + (hasPicks() || settings.tab !== 'picks' ? settings.tab : 'texts')).focus();
+    else $(current ? 'picks-reader' : from === 'picks' && hasPicks() ? 'picks-home' : from === 'read' && !$('read-box').hidden ? 'read-home' : 'texts-home').focus();
   }
   $('picks-home').onclick = () => togglePicks(true, 'picks');
   $('texts-home').onclick = () => togglePicks(true, 'texts');
   $('tab-picks').onclick = () => togglePicks(true, 'picks');
+  $('tab-read').onclick = $('read-home').onclick = () => togglePicks(true, 'read');
   $('tab-texts').onclick = () => togglePicks(true, 'texts');
   $('picks-reader').onclick = () => togglePicks($('picks').hidden);
   $('picks-close').onclick = () => togglePicks(false);
@@ -779,7 +842,7 @@ something of your own. You can remove this sample there.`,
     if (p > 0.98 && scrollY > 200 && !current.done && !current.kept) {
       const doc = current;
       markDoc(doc, true);
-      toast('Marked as done.', () => markDoc(doc, false));
+      toast('Moved to your Read list.', () => markDoc(doc, false));
     }
     if (Math.abs(scrollY - lastY) > 12) {
       $('bar').classList.toggle('away', scrollY > lastY && scrollY > 120 && p < 0.98 && $('look').hidden && $('toc').hidden);
@@ -946,7 +1009,7 @@ something of your own. You can remove this sample there.`,
   $('reset').onclick = () => {
     const before = { ...settings };
     $('font-name').value = '';
-    set({ ...DEFAULTS, ...Object.fromEntries(['fetchOk', 'picksOpen', 'tab', 'doneUrls'].map(k => [k, settings[k]])) }); rerender();
+    set({ ...DEFAULTS, ...Object.fromEntries(['fetchOk', 'picksOpen', 'tab', 'readLog'].map(k => [k, settings[k]])) }); rerender();
     toast('Appearance reset.', () => { set(before); rerender(); });
   };
 
