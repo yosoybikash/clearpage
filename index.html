@@ -14,7 +14,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="css/fonts.css?v=c3f3c84537">
-<link rel="stylesheet" href="css/app.css?v=b594e8bc67">
+<link rel="stylesheet" href="css/app.css?v=b322baf972">
 </head>
 <body>
 
@@ -45,6 +45,11 @@
       <p id="address-tip">For an article that needs no sign-in, put <b id="address"></b> in front of its address.</p>
     </div>
   </section>
+  <section id="today" hidden>
+    <h2 id="today-name"></h2>
+    <div id="today-kinds" class="chips"></div>
+    <div id="today-themes" class="chips"></div>
+  </section>
   <section id="links-box" hidden><h2>To collect</h2><p id="waiting" role="status"></p><ul id="links"></ul></section>
   <footer>Your texts stay in this browser. They are never uploaded.</footer>
 </main>
@@ -56,6 +61,7 @@
     <button id="picks-close" type="button">Hide</button>
   </div>
   <section id="pane-picks" role="tabpanel" aria-labelledby="tab-picks">
+    <div id="kinds" role="group" aria-label="Which list" hidden></div>
     <div id="days" hidden>
       <div class="day-nav">
         <button id="day-prev" type="button" aria-label="Earlier day">&lsaquo;</button>
@@ -72,7 +78,7 @@
         <div id="cal-grid"></div>
       </div>
     </div>
-    <div id="kinds" role="group" aria-label="Which list" hidden></div>
+    <div id="pick-themes" class="chips" role="group" aria-label="Theme" hidden></div>
     <p id="day-note" role="status" hidden></p>
     <div id="pick-list"></div>
   </section>
@@ -150,9 +156,9 @@
 <script src="lib/readability.js?v=34dcab3d08"></script>
 <script src="lib/marked.js?v=93e8c855bf"></script>
 <script src="js/clean.js?v=87d57eadaa"></script>
-<script src="js/meta.js?v=4ad474e18c"></script>
+<script src="js/meta.js?v=34369e5e14"></script>
 <script src="js/store.js?v=faac8a37b4"></script>
 <script src="js/import.js?v=1744720c94"></script>
-<script src="js/app.js?v=9deda209fa"></script>
+<script src="js/app.js?v=5096b56ccb"></script>
 </body>
 </html>

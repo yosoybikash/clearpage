@@ -2,7 +2,7 @@
    The file holds { "updated": "2026-12-30", "articles": [...] }. Nothing is written
    unless every article passes the checks. Saving the same day again replaces it. */
 const fs = require('node:fs'), path = require('node:path');
-const { recommended, readingDays, THEMES } = require('../js/meta.js');
+const { recommended, readingDays, THEMES, SCORES, scoreOf } = require('../js/meta.js');
 
 function check(data) {
   const problems = [];
@@ -18,6 +18,15 @@ function check(data) {
     if (!a.source || !a.date) bad('needs a source and a date');
     if (typeof a.login !== 'boolean') bad('"login" must be true or false');
     if (a.list !== undefined && !['ai', 'region'].includes(a.list)) bad('"list" must be "ai" or "region"');
+    if (a.scores !== undefined) {
+      const s = a.scores && typeof a.scores === 'object' ? a.scores : {};
+      for (const k of Object.keys(s)) {
+        if (!SCORES[k]) bad(`"scores" has an unknown part "${k}"; use ${Object.keys(SCORES).join(', ')}`);
+        else if (s[k] !== null && !(Number.isInteger(s[k]) && s[k] >= 1 && s[k] <= 5)) bad(`"scores.${k}" must be a whole number from 1 to 5, or left out`);
+      }
+      if (!scoreOf(a)) bad('"scores" needs at least three parts');
+      else if (a.score !== undefined && Math.abs(a.score - scoreOf(a)) > 0.051) bad(`"score" is ${a.score}, but its parts average to ${scoreOf(a)}`);
+    } else if (a.score !== undefined) bad('"score" needs "scores" beside it');
     if (a.list === 'region' && !THEMES.includes(a.theme)) bad(`"theme" must be one of: ${THEMES.join(', ')}`);
   });
   return problems;

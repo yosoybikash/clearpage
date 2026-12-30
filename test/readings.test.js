@@ -26,3 +26,19 @@ test('adding a day keeps the earlier ones, and a bad list changes nothing', () =
   assert.equal(read(dir, 'readings/index.json').dates.length, 2);
   fs.rmSync(dir, { recursive: true });
 });
+
+test('a score is the average of its known parts, out of 10', () => {
+  const a = more => ({ updated: '2026-12-30', articles: [{ title: 'T', url: 'https://a.b/1', source: 'S', date: '1 December 2026', login: false, ...more }] });
+  const scores = { source: 5, length: 4, value: 5, learning: 4 };
+  assert.deepEqual(check(a({ scores, score: 9 })), []);
+  assert.deepEqual(check(a({ scores: { ...scores, reach: null } })), []);
+  assert.match(check(a({ scores, score: 7 }))[0], /average to 9/);
+  assert.match(check(a({ scores: { ...scores, reach: 6 } }))[0], /reach/);
+  assert.match(check(a({ scores: { source: 5 } }))[0], /three/);
+  assert.match(check(a({ score: 9 }))[0], /beside/);
+});
+
+test('no two parts of the page share an id', () => {
+  const ids = [...fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), []);
+});

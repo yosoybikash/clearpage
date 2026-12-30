@@ -161,6 +161,21 @@
   }
 
   const THEMES = ['Workforce', 'Manufacturing', 'Critical minerals', 'Brownfield redevelopment', 'Data applications'];
+  /* What a score is made of. Each part is rated 1 to 5, or left out when it isn't known. */
+  const SCORES = { source: 'Reputation of the source', reach: 'Signs of readership', length: 'Readable length', value: 'Importance', learning: 'Adds to what you know' };
+  function scoresOf(a) {
+    const scores = {};
+    for (const k of Object.keys(SCORES)) {
+      const n = a && a.scores && typeof a.scores === 'object' ? a.scores[k] : null;
+      if (Number.isInteger(n) && n >= 1 && n <= 5) scores[k] = n;
+    }
+    return scores;
+  }
+  /* The average of the known parts, out of 10. Fewer than three parts is no score. */
+  function scoreOf(a) {
+    const parts = Object.values(scoresOf(a));
+    return parts.length < 3 ? 0 : Math.round(parts.reduce((x, y) => x + y, 0) / parts.length * 20) / 10;
+  }
   /* Checks a list of recommended articles before any of it is shown. */
   function recommended(data) {
     const text = v => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, 300) : '');
@@ -168,7 +183,7 @@
     return list.slice(0, 30).map(a => a && typeof a === 'object' && ({
       title: text(a.title), url: text(a.url), source: text(a.source), author: text(a.author), date: text(a.date), why: text(a.why),
       minutes: Number.isFinite(a.minutes) && a.minutes > 0 ? Math.round(a.minutes) : 0, login: a.login === true,
-      list: a.list === 'region' ? 'region' : 'ai', recent: a.recent === true, theme: a.list === 'region' ? (THEMES.includes(a.theme) ? a.theme : 'Other') : '',
+      list: a.list === 'region' ? 'region' : 'ai', recent: a.recent === true, score: scoreOf(a), scores: scoresOf(a), theme: a.list === 'region' ? (THEMES.includes(a.theme) ? a.theme : 'Other') : '',
     })).filter(a => a && a.title && /^https:\/\/[^\s"<>]+$/.test(a.url));
   }
 
@@ -178,6 +193,6 @@
     return [...new Set(dates.filter(d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && !isNaN(new Date(d + 'T00:00:00Z')) && new Date(d + 'T00:00:00Z').toISOString().startsWith(d)))].sort();
   }
 
-  const api = { classify, recommended, readingDays, THEMES, extract, splitArticles, links, sourceOf, needsSignIn, titleFromUrl, sameTitle };
+  const api = { classify, recommended, readingDays, THEMES, SCORES, scoreOf, extract, splitArticles, links, sourceOf, needsSignIn, titleFromUrl, sameTitle };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Meta = api;
 })(typeof window === 'undefined' ? globalThis : window);
