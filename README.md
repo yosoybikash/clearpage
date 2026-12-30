@@ -15,7 +15,7 @@ Clearpage turns hard-to-read text into a clean page, in the font you like. Paste
 - **Collects from websites.** A *Copy to Clearpage* bookmark opens the article you are viewing as a clean read, with its headline, author and date. Paste a list of links to keep as a reading list.
 - **Recommended readings.** A sidebar lists articles, each with a choice to open it in Clearpage or visit its site. A calendar brings back the list from any earlier day. To add a day, write its list in the format of `recommended.json` and run `node scripts/add-day.js your-file.json`, which checks it and saves it in `readings/`. Articles can have a `list` (`ai`, `region` or `philosophy`), a `theme`, and `scores` from 1 to 5 for `source`, `reach`, `length`, `value` and `learning`, which the sidebar averages into a score out of 10. Set `login` to `true` for an article that requires a login. To remove the list, delete `recommended.json` and `readings/`.
 - **Opens by address.** On GitHub Pages, put your Clearpage address in front of an open article's address: `https://yosoybikash.github.io/clearpage/https://example.com/story`.
-- **Marks what you have read.** Reaching the end of an article, or choosing **Mark as read**, moves it to the **Read** list, where you can open it again or mark it as unread.
+- **Not done, Come back, Done.** Every article has these three choices, and **My list** keeps a list for each. Reaching the end of an article marks it done.
 - **Keeps your place** in every text and shows the time left.
 - **Reads aloud** with your device's own voice.
 - **Saves a copy** as a web page or a PDF.
