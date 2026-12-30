@@ -382,6 +382,189 @@
         "value": 4,
         "learning": 4
       }
+    },
+    {
+      "title": "Kids outlearn AI—and we still don't know why",
+      "url": "https://www.technologyreview.com/2026/08/24/1141740/kids-machines-language-learning/",
+      "source": "MIT Technology Review",
+      "author": "Elise Cutts",
+      "date": "24 August 2026",
+      "minutes": 10,
+      "why": "A child learns language from a tiny fraction of the text a model needs, and nobody can fully say how.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Learning and meta-learning",
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 5,
+        "learning": 5
+      }
+    },
+    {
+      "title": "What Can a Cell Remember?",
+      "url": "https://www.quantamagazine.org/what-can-a-cell-remember-20250730/",
+      "source": "Quanta",
+      "author": "Claire L. Evans",
+      "date": "30 July 2025",
+      "minutes": 10,
+      "why": "If a single cell can hold a trace of its past, memory may be far older than brains.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Learning and meta-learning",
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 5,
+        "reach": 3
+      }
+    },
+    {
+      "title": "A theory of my own mind",
+      "url": "https://aeon.co/essays/is-there-a-symmetry-between-metacognition-and-mindreading",
+      "source": "Aeon",
+      "author": "Stephen M Fleming",
+      "date": "23 September 2021",
+      "minutes": 21,
+      "why": "Suggests we know our own minds the way we know other people's, by working them out, and can get better at it.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Learning and meta-learning",
+      "scores": {
+        "source": 4,
+        "length": 3,
+        "value": 5,
+        "learning": 5
+      }
+    },
+    {
+      "title": "Modular cognition",
+      "url": "https://aeon.co/essays/how-evolution-hacked-its-way-to-intelligence-from-the-bottom-up",
+      "source": "Aeon",
+      "author": "Michael Levin and Rafael Yuste",
+      "date": "8 March 2022",
+      "minutes": 21,
+      "why": "Two biologists argue that cells were solving problems and pursuing goals long before brains appeared.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Learning and meta-learning",
+      "scores": {
+        "source": 4,
+        "length": 3,
+        "value": 4,
+        "learning": 5,
+        "reach": 2
+      }
+    },
+    {
+      "title": "In praise of the dilettante",
+      "url": "https://aeon.co/essays/why-the-dilettante-is-the-anti-hero-of-our-over-optimised-age",
+      "source": "Aeon",
+      "author": "Jay Miller",
+      "date": "30 October 2026",
+      "minutes": 16,
+      "why": "A case for learning widely and for pleasure, without having to become an expert.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Learning and meta-learning",
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 3,
+        "learning": 3
+      }
+    },
+    {
+      "title": "There Is No 'Hard Problem Of Consciousness'",
+      "url": "https://www.noemamag.com/there-is-no-hard-problem-of-consciousness/",
+      "source": "Noema",
+      "author": "Carlo Rovelli",
+      "date": "7 May 2026",
+      "minutes": 9,
+      "why": "A physicist argues that the great mystery of the mind comes from asking the question badly.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Philosophy in general",
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 5,
+        "learning": 5,
+        "reach": 5
+      }
+    },
+    {
+      "title": "The Nature Of Free Will In The Age Of AI",
+      "url": "https://www.noemamag.com/the-nature-of-free-will-in-the-age-of-ai/",
+      "source": "Noema",
+      "author": "Albert Yuan",
+      "date": "13 August 2026",
+      "minutes": 10,
+      "why": "If every choice has a cause, can it still be yours, and what would that mean for an AI agent?",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Philosophy in general",
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "By the light of brahman",
+      "url": "https://aeon.co/essays/how-classical-indian-philosophy-helps-us-understand-the-self",
+      "source": "Aeon",
+      "author": "Anand Vaidya and Manjula Menon",
+      "date": "10 April 2025",
+      "minutes": 18,
+      "why": "Classical Indian thinkers pictured consciousness as light, which changes what the puzzle of the self looks like.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Philosophy in general",
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 4,
+        "learning": 5
+      }
+    },
+    {
+      "title": "I am not a story",
+      "url": "https://aeon.co/essays/let-s-ditch-the-dangerous-idea-that-life-is-a-story",
+      "source": "Aeon",
+      "author": "Galen Strawson",
+      "date": "3 September 2015",
+      "minutes": 16,
+      "why": "Challenges the popular belief that we all live, or should live, our lives as a story.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Philosophy in general",
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "Knowledge is crude",
+      "url": "https://aeon.co/essays/knowledge-is-a-stone-age-concept-were-better-off-without-it",
+      "source": "Aeon",
+      "author": "David Papineau",
+      "date": "3 June 2019",
+      "minutes": 17,
+      "why": "A philosopher proposes giving up the idea of knowledge and asking how likely a belief is to be true.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Philosophy in general",
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 4,
+        "learning": 4
+      }
     }
   ]
 }
