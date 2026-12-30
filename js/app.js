@@ -207,12 +207,16 @@ something of your own. You can remove this sample there.`,
   /* Browsers don't let one site read another, so open articles are fetched through
      Jina Reader. It is asked only after the reader has agreed, and gets only the address. */
   let pending = null;
+  const byHand = () => (matchMedia('(pointer: coarse)').matches
+    ? 'Choose Visit site, select all the text, copy it and paste it here.'
+    : 'Open it, then click Copy to Clearpage in your bookmarks bar.');
   async function fetchLink(link) {
     if (!settings.fetchOk) { pending = link; $('consent').hidden = false; $('agree').focus(); return; }
     toast('Fetching the article', null, 0);
     try {
       const r = await fetch('https://r.jina.ai/' + link.url, { headers: { 'X-Respond-With': 'html' }, credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(45000) });
       if (r.status === 429) throw new Error('Too many articles were fetched in the last minute. Wait a little and try again.');
+      if (r.status === 401 || r.status === 402 || r.status === 403) throw new Error('The service that fetches articles refused this request. ' + byHand());
       if (!r.ok) throw new Error('');
       const part = Import.fromHtml(await r.text(), link.title), size = measure(part.html);
       if (size.words < 150 || (size.words < 500 && /captcha|enable javascript|verify you are|access denied|subscribe to (?:continue|read|keep)|(?:sign|log) in to (?:continue|read)|already a subscriber/i.test(size.plain))) throw new Error('');
@@ -222,7 +226,7 @@ something of your own. You can remove this sample there.`,
       await Store.remove('docs', link.id);
       openDoc(doc.id);
     } catch (e) {
-      const known = e.message.startsWith('Too many') ? e.message : 'The article could not be fetched in full. Open it, then click Copy to Clearpage in your bookmarks bar.';
+      const known = /^(Too many|The service)/.test(e.message) ? e.message : 'The article could not be fetched in full. ' + byHand();
       if (!links.includes(link)) { links.push(link); await persist(link); renderHome(); }
       toast(known, null, 12000);
     }
