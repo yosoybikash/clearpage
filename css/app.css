@@ -76,8 +76,8 @@ button.title { width: 100%; min-height: 0; border: 0; padding: 0; text-align: le
 #cal-grid button:disabled { font-weight: 400; color: var(--soft); opacity: .55 }
 #cal-grid button:not(:disabled):hover { background: var(--line) }
 #cal-grid [aria-current] { background: var(--ink) !important; color: var(--sheet) }
-#kinds { display: flex; gap: 8px; margin: 6px 0 14px }
-#kinds button { flex: 1 1 0; padding: 6px 10px; white-space: nowrap }
+#kinds { display: flex; gap: 6px; margin: 6px 0 14px }
+#kinds button { flex: 1 1 auto; padding: 6px 4px; font-size: 15px; white-space: nowrap }
 .chips { display: flex; flex-wrap: wrap; gap: 8px }
 .chips button { min-height: 44px; padding: 6px 14px; font-size: 15px }
 #pick-themes { flex-wrap: nowrap; overflow-x: auto; margin: 4px -22px 14px; padding: 3px 22px 8px }

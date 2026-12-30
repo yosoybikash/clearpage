@@ -2,13 +2,13 @@
    The file holds { "updated": "2026-12-30", "articles": [...] }. Nothing is written
    unless every article passes the checks. Saving the same day again replaces it. */
 const fs = require('node:fs'), path = require('node:path');
-const { recommended, readingDays, THEMES, SCORES, scoreOf } = require('../js/meta.js');
+const { recommended, readingDays, THEMES, MOST, SCORES, scoreOf } = require('../js/meta.js');
 
 function check(data) {
   const problems = [];
   if (!data || !readingDays({ dates: [data.updated] }).length) problems.push('"updated" must be a date such as 2026-12-30');
   const articles = data && Array.isArray(data.articles) ? data.articles : [];
-  if (!articles.length || articles.length > 30) problems.push('"articles" must hold 1 to 30 articles');
+  if (!articles.length || articles.length > MOST) problems.push(`"articles" must hold 1 to ${MOST} articles`);
   const seen = new Set();
   articles.forEach((a, i) => {
     const bad = why => problems.push(`article ${i + 1} (${a && a.title}): ${why}`);
@@ -17,7 +17,8 @@ function check(data) {
     seen.add(a.url);
     if (!a.source || !a.date) bad('needs a source and a date');
     if (typeof a.login !== 'boolean') bad('"login" must be true or false');
-    if (a.list !== undefined && !['ai', 'region'].includes(a.list)) bad('"list" must be "ai" or "region"');
+    if (a.list !== undefined && !Object.hasOwn(THEMES, a.list)) { bad(`"list" must be one of: ${Object.keys(THEMES).join(', ')}`); return; }
+    const themes = THEMES[a.list || 'ai'];
     if (a.scores !== undefined) {
       const s = a.scores && typeof a.scores === 'object' ? a.scores : {};
       for (const k of Object.keys(s)) {
@@ -27,7 +28,7 @@ function check(data) {
       if (!scoreOf(a)) bad('"scores" needs at least three parts');
       else if (a.score !== undefined && Math.abs(a.score - scoreOf(a)) > 0.051) bad(`"score" is ${a.score}, but its parts average to ${scoreOf(a)}`);
     } else if (a.score !== undefined) bad('"score" needs "scores" beside it');
-    if (a.list === 'region' && !THEMES.includes(a.theme)) bad(`"theme" must be one of: ${THEMES.join(', ')}`);
+    if (themes.length && !themes.includes(a.theme)) bad(`"theme" must be one of: ${themes.join(', ')}`);
   });
   return problems;
 }

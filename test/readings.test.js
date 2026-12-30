@@ -42,3 +42,10 @@ test('no two parts of the page share an id', () => {
   const ids = [...fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), []);
 });
+
+test('each list accepts only its own themes', () => {
+  const a = more => ({ updated: '2026-12-30', articles: [{ title: 'T', url: 'https://a.b/1', source: 'S', date: '1 December 2026', login: false, ...more }] });
+  assert.deepEqual(check(a({ list: 'philosophy', theme: 'Learning and meta-learning' })), []);
+  assert.match(check(a({ list: 'philosophy', theme: 'Workforce' }))[0], /theme/);
+  assert.match(check(a({ list: 'constructor' }))[0], /list/);
+});

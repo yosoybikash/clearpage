@@ -380,7 +380,7 @@ something of your own. You can remove this sample there.`,
     if (chosen) chosen.focus({ preventScroll: true });
   };
 
-  const KINDS = { ai: 'AI', region: 'Appalachia' };
+  const KINDS = { ai: 'AI', region: 'Appalachia', philosophy: 'Philosophy' };
   let theme = '';
   const byScore = list => [...list].sort((a, b) => b.score - a.score);
   function chip(text, pressed, onclick) {
@@ -389,7 +389,7 @@ something of your own. You can remove this sample there.`,
     return b;
   }
   function themeChips(list, make) {
-    return Meta.THEMES.map(t => [t, list.filter(p => p.theme === t).length]).filter(x => x[1]).map(([t, n]) => make(t, `${t} (${n})`));
+    return Object.values(Meta.THEMES).flat().map(t => [t, list.filter(p => p.theme === t).length]).filter(x => x[1]).map(([t, n]) => make(t, `${t} (${n})`));
   }
   function choose(kind, t = '') {
     const box = document.activeElement && document.activeElement.parentElement;
@@ -401,33 +401,33 @@ something of your own. You can remove this sample there.`,
     if (pressed) pressed.focus({ preventScroll: true });
   }
   /* The chosen list, best score first. AI is split by how recent the articles are;
-     the regional list can be narrowed to one theme. */
+     the others can be narrowed to one theme. */
   function groups() {
     const kind = KINDS[settings.kind] ? settings.kind : 'ai', shown = byScore(picks.filter(p => p.list === kind && !isRead(p.url)));
-    const any = [...dayLists.values()].some(l => l.some(p => p.list === 'region'));
-    $('kinds').hidden = !any;
-    $('kinds').replaceChildren(...Object.keys(KINDS).map(k => {
+    const kinds = Object.keys(KINDS).filter(k => k === kind || [...dayLists.values()].some(l => l.some(p => p.list === k)));
+    $('kinds').hidden = kinds.length < 2;
+    $('kinds').replaceChildren(...kinds.map(k => {
       const n = picks.filter(p => p.list === k && !isRead(p.url)).length;
       return chip(KINDS[k] + (n ? ` (${n})` : ''), k === kind, () => choose(k));
     }));
     if (!shown.some(p => p.theme === theme)) theme = '';
-    $('pick-themes').hidden = kind !== 'region' || !shown.length;
-    $('pick-themes').replaceChildren(chip('All', !theme, () => choose('region')), ...themeChips(shown, (t, label) => chip(label, t === theme, () => choose('region', t))));
+    $('pick-themes').hidden = !Meta.THEMES[kind].length || !shown.length;
+    $('pick-themes').replaceChildren(chip('All', !theme, () => choose(kind)), ...themeChips(shown, (t, label) => chip(label, t === theme, () => choose(kind, t))));
     const on = $('pick-themes').querySelector('[aria-pressed=true]');
     requestAnimationFrame(() => { $('pick-themes').scrollLeft = on.offsetLeft - $('pick-themes').offsetLeft - 60; });
-    if (kind === 'region') return [['', theme ? shown.filter(p => p.theme === theme) : shown]];
+    if (Meta.THEMES[kind].length) return [['', theme ? shown.filter(p => p.theme === theme) : shown]];
     const recent = shown.filter(p => p.recent);
     return recent.length ? [['From the last month', recent], ['Worth going back to', shown.filter(p => !p.recent)]].filter(g => g[1].length) : [['', shown]];
   }
   /* The newest list, one tap from the home page. */
   function renderToday() {
-    const last = days[days.length - 1], list = (dayLists.get(last) || []).filter(p => !isRead(p.url)), region = list.filter(p => p.list === 'region');
+    const last = days[days.length - 1], list = (dayLists.get(last) || []).filter(p => !isRead(p.url));
     $('today').hidden = !list.length;
     if (!list.length) return;
     const go = async (kind, t) => { settings.kind = kind; theme = t || ''; togglePicks(true, 'picks'); await showDay(last); $('picks').scrollTop = 0; };
     $('today-name').textContent = `Readings for ${dateOf(last, { day: 'numeric', month: 'long' })}`;
     $('today-kinds').replaceChildren(...Object.keys(KINDS).filter(k => list.some(p => p.list === k)).map(k => chip(`${KINDS[k]} (${list.filter(p => p.list === k).length})`, null, () => go(k))));
-    $('today-themes').replaceChildren(...themeChips(region, (t, label) => chip(label, null, () => go('region', t))));
+    $('today-themes').replaceChildren(...themeChips(list, (t, label) => chip(label, null, () => go(list.find(p => p.theme === t).list, t))));
   }
   const hasPicks = () => picks.length > 0 || days.length > 0;
   function renderPicks() {
