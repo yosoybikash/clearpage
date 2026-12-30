@@ -1,0 +1,105 @@
+{
+  "updated": "2026-12-28",
+  "articles": [
+    {
+      "title": "Researchers Gain New Understanding From Simple AI",
+      "url": "https://www.quantamagazine.org/researchers-glimpse-how-ai-gets-so-good-at-language-processing-20220414/",
+      "source": "Quanta",
+      "author": "Mordechai Rorvig",
+      "date": "14 April 2022",
+      "minutes": 8,
+      "why": "Researchers shrink a language model to one or two layers and can finally see how it works.",
+      "login": false
+    },
+    {
+      "title": "How Chain-of-Thought Reasoning Helps Neural Networks Compute",
+      "url": "https://www.quantamagazine.org/how-chain-of-thought-reasoning-helps-neural-networks-compute-20240321/",
+      "source": "Quanta",
+      "author": "Ben Brubaker",
+      "date": "21 March 2024",
+      "minutes": 9,
+      "why": "Why writing out the steps gives a language model real extra computing power, and where that stops.",
+      "login": false
+    },
+    {
+      "title": "Can AI Models Show Us How People Learn? Impossible Languages Point a Way.",
+      "url": "https://www.quantamagazine.org/can-ai-models-show-us-how-people-learn-impossible-languages-point-a-way-20250113/",
+      "source": "Quanta",
+      "author": "Ben Brubaker",
+      "date": "13 January 2025",
+      "minutes": 10,
+      "why": "Tests Noam Chomsky's claim about language models by training them on languages no human could speak.",
+      "login": false
+    },
+    {
+      "title": "The synthetic self",
+      "url": "https://aeon.co/essays/why-the-best-way-to-understand-the-self-is-to-build-a-robot-one",
+      "source": "Aeon",
+      "author": "Tony J Prescott",
+      "date": "12 January 2026",
+      "minutes": 25,
+      "why": "A robotics researcher tries to understand the self by building one, body included.",
+      "login": false
+    },
+    {
+      "title": "These startups are chasing the next big thing in LLMs",
+      "url": "https://www.technologyreview.com/2026/08/10/1141511/these-startups-are-chasing-the-next-big-thing-in-llms/",
+      "source": "MIT Technology Review",
+      "author": "Will Douglas Heaven",
+      "date": "10 August 2026",
+      "minutes": 8,
+      "why": "Explains the transformer's weak spot, long inputs, and who is trying to replace it.",
+      "login": false
+    },
+    {
+      "title": "Conscious exotica",
+      "url": "https://aeon.co/essays/beyond-humans-what-other-kinds-of-minds-might-be-out-there",
+      "source": "Aeon",
+      "author": "Murray Shanahan",
+      "date": "19 October 2016",
+      "minutes": 42,
+      "why": "Maps every kind of mind that might exist, and asks whether we would recognise a strange one as conscious.",
+      "login": false
+    },
+    {
+      "title": "How Distillation Makes AI Models Smaller and Cheaper",
+      "url": "https://www.quantamagazine.org/how-distillation-makes-ai-models-smaller-and-cheaper-20250718/",
+      "source": "Quanta",
+      "author": "Amos Zeeberg",
+      "date": "18 July 2025",
+      "minutes": 5,
+      "why": "How a big model teaches a small one, and why that idea came up in the DeepSeek controversy.",
+      "login": false
+    },
+    {
+      "title": "Should we be afraid of AI?",
+      "url": "https://aeon.co/essays/true-ai-is-both-logically-possible-and-utterly-implausible",
+      "source": "Aeon",
+      "author": "Luciano Floridi",
+      "date": "9 May 2016",
+      "minutes": 18,
+      "why": "A philosopher argues that superintelligence is a distraction from what ordinary machines already do to us.",
+      "login": false
+    },
+    {
+      "title": "Why We Like Things",
+      "url": "https://asteriskmag.com/issues/15/why-we-like-things",
+      "source": "Asterisk",
+      "author": "Celine Nguyen",
+      "date": "August 2026",
+      "minutes": 20,
+      "why": "Questions the popular idea that good taste is the one skill AI can't replace.",
+      "login": false
+    },
+    {
+      "title": "AI Is Our Nuclear Moment",
+      "url": "https://www.project-syndicate.org/commentary/ai-risk-of-human-extinction-must-be-treated-like-nuclear-threat-1950s-by-stephen-s-roach-2026-12",
+      "source": "Project Syndicate",
+      "author": "Stephen S. Roach",
+      "date": "28 December 2026",
+      "minutes": 5,
+      "why": "An economist argues that the US and China should treat advanced AI as a shared danger, not a race.",
+      "login": true
+    }
+  ]
+}

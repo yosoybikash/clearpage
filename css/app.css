@@ -56,7 +56,26 @@ button { min-height: 44px; padding: 8px 16px; border: 1.5px solid currentColor; 
 #done-box { margin-top: 8px }
 #done-box summary { cursor: pointer; padding: 12px 0; font-weight: 700 }
 #finish { display: block; margin: 48px 0 0; padding: 10px 20px; font: 700 16px/1.4 var(--ui); letter-spacing: 0 }
-#pick-list { list-style: none; margin: 0; padding: 0 }
+#pick-list ol { list-style: none; margin: 0; padding: 0 }
+#pick-list h3 { font-size: 16px; margin: 26px 0 10px }
+.day-nav { display: flex; align-items: center; gap: 4px }
+.day-nav button { border: 0; background: none; min-width: 36px; min-height: 40px; padding: 0 6px; font-size: 22px; line-height: 1 }
+.day-nav button:disabled { opacity: .3 }
+#day-prev { margin-left: -12px }
+#day-name { font-size: 16px; white-space: nowrap }
+.day-nav #cal-toggle { margin-left: auto; white-space: nowrap; padding: 0; font-size: 15px; color: var(--soft); text-decoration: underline; text-underline-offset: 4px }
+#cal { margin: 4px 0 14px }
+#cal .day-nav { justify-content: space-between; font-size: 15px }
+#cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; row-gap: 2px }
+#cal-grid small { font-size: 13px; padding: 4px 0 }
+#cal-grid button { width: 38px; height: 38px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: none; font-size: 15px; font-weight: 700 }
+#cal-grid button:disabled { font-weight: 400; color: var(--soft); opacity: .55 }
+#cal-grid button:not(:disabled):hover { background: var(--line) }
+#cal-grid [aria-current] { background: var(--ink) !important; color: var(--sheet) }
+#kinds { display: flex; gap: 8px; margin: 6px 0 14px }
+#kinds button { flex: 1 1 auto; min-height: 40px; padding: 6px 10px; font-size: 15px; white-space: nowrap }
+#kinds [aria-pressed=true] { background: var(--ink); color: var(--sheet); border-color: var(--ink) }
+#day-note { font-size: 15px; color: var(--soft) }
 #pick-list li { padding: 16px 0 10px; border-top: 1px solid var(--line) }
 #pick-list .title { display: block; font: 400 23px/1.2 'Libre Caslon Condensed', Georgia, serif; text-wrap: balance; color: inherit; text-decoration: none; margin-bottom: 5px }
 #pick-list .title:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px }

@@ -1,0 +1,104 @@
+{
+  "updated": "2026-12-26",
+  "articles": [
+    {
+      "title": "Tiny Language Models Come of Age",
+      "url": "https://www.quantamagazine.org/tiny-language-models-thrive-with-gpt-4-as-a-teacher-20231005/",
+      "source": "Quanta",
+      "author": "Ben Brubaker",
+      "date": "5 October 2023",
+      "minutes": 9,
+      "why": "Researchers taught very small models to write by feeding them simple children's stories.",
+      "login": false
+    },
+    {
+      "title": "How Can AI ID a Cat? An Illustrated Guide.",
+      "url": "https://www.quantamagazine.org/how-can-ai-id-a-cat-an-illustrated-guide-20250430/",
+      "source": "Quanta",
+      "author": "Ben Brubaker and Mark Belan",
+      "date": "30 April 2025",
+      "minutes": 5,
+      "why": "A picture-led walk through weights, neurons and training. Best read on its own site, for the drawings.",
+      "login": false
+    },
+    {
+      "title": "How Do Machines 'Grok' Data?",
+      "url": "https://www.quantamagazine.org/how-do-machines-grok-data-20240412/",
+      "source": "Quanta",
+      "author": "Anil Ananthaswamy",
+      "date": "12 April 2024",
+      "minutes": 7,
+      "why": "Sometimes a network memorizes for a long time, and then the real pattern clicks.",
+      "login": false
+    },
+    {
+      "title": "New Theory Suggests Chatbots Can Understand Text",
+      "url": "https://www.quantamagazine.org/new-theory-suggests-chatbots-can-understand-text-20240122/",
+      "source": "Quanta",
+      "author": "Anil Ananthaswamy",
+      "date": "22 January 2024",
+      "minutes": 9,
+      "why": "A mathematical argument that large models combine skills in ways they never saw in training.",
+      "login": false
+    },
+    {
+      "title": "We did the math on AI's energy footprint. Here's the story you haven't heard.",
+      "url": "https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/",
+      "source": "MIT Technology Review",
+      "author": "James O'Donnell and Casey Crownhart",
+      "date": "20 May 2025",
+      "minutes": 21,
+      "why": "Follows the electricity from a single question all the way to the power grid.",
+      "login": false
+    },
+    {
+      "title": "AI Is Evolving — And Changing Our Understanding Of Intelligence",
+      "url": "https://www.noemamag.com/ai-is-evolving-and-changing-our-understanding-of-intelligence/",
+      "source": "Noema",
+      "author": "Blaise Agüera y Arcas and James Manyika",
+      "date": "8 April 2025",
+      "minutes": 26,
+      "why": "Two Google leaders argue that predicting what comes next is close to what intelligence is.",
+      "login": false
+    },
+    {
+      "title": "The Model Is The Message",
+      "url": "https://www.noemamag.com/the-model-is-the-message/",
+      "source": "Noema",
+      "author": "Benjamin Bratton and Blaise Agüera y Arcas",
+      "date": "12 July 2022",
+      "minutes": 21,
+      "why": "Argues that words like \"sentient\" and \"artificial\" fail us when we talk about language models.",
+      "login": false
+    },
+    {
+      "title": "Words, words, words",
+      "url": "https://aeon.co/essays/literature-fans-should-welcome-ai-as-a-fellow-wordsmith",
+      "source": "Aeon",
+      "author": "Martin Puchner",
+      "date": "18 June 2026",
+      "minutes": 19,
+      "why": "A literature professor on what writers and language models have in common.",
+      "login": false
+    },
+    {
+      "title": "Geist in the machine",
+      "url": "https://aeon.co/essays/if-we-hope-to-build-artificial-souls-where-should-we-start",
+      "source": "Aeon",
+      "author": "Peter Wolfendale",
+      "date": "19 March 2026",
+      "minutes": 37,
+      "why": "A deep essay that uses Kant and Hegel to ask what a machine would need to be free.",
+      "login": false
+    },
+    {
+      "title": "AI Is a Choice",
+      "url": "https://www.foreignaffairs.com/united-states/ai-choice-imas-el-erian-manyika",
+      "source": "Foreign Affairs",
+      "author": "Alex Imas, Mohamed A. El-Erian and James Manyika",
+      "date": "November/December 2026",
+      "why": "On what the subtitle calls \"the narrow but feasible path to collective good\".",
+      "login": true
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "updated": "2026-12-27",
+  "articles": [
+    {
+      "title": "When ChatGPT Broke an Entire Field: An Oral History",
+      "url": "https://www.quantamagazine.org/when-chatgpt-broke-an-entire-field-an-oral-history-20250430/",
+      "source": "Quanta",
+      "author": "John Pavlus",
+      "date": "30 April 2025",
+      "minutes": 21,
+      "why": "Nineteen language researchers tell how transformers and ChatGPT overturned their life's work.",
+      "login": false
+    },
+    {
+      "title": "Why does AI hallucinate?",
+      "url": "https://www.technologyreview.com/2024/06/18/1093440/what-causes-ai-hallucinate-chatbots/",
+      "source": "MIT Technology Review",
+      "author": "Will Douglas Heaven",
+      "date": "18 June 2024",
+      "minutes": 4,
+      "why": "Why a system that predicts the next word will always make some things up.",
+      "login": false
+    },
+    {
+      "title": "What is AI?",
+      "url": "https://www.technologyreview.com/2024/07/10/1094475/what-is-artificial-intelligence-ai-definitive-guide/",
+      "source": "MIT Technology Review",
+      "author": "Will Douglas Heaven",
+      "date": "10 July 2024",
+      "minutes": 33,
+      "why": "Shows why experts still can't agree on what the term means, and why the argument matters.",
+      "login": false
+    },
+    {
+      "title": "Do you compute?",
+      "url": "https://aeon.co/essays/your-brain-probably-is-a-computer-whatever-that-means",
+      "source": "Aeon",
+      "author": "Kevin Lande",
+      "date": "11 April 2019",
+      "minutes": 25,
+      "why": "A philosopher argues that the brain almost certainly computes, though we can't yet say what that means.",
+      "login": false
+    },
+    {
+      "title": "The empty brain",
+      "url": "https://aeon.co/essays/your-brain-does-not-process-information-and-it-is-not-a-computer",
+      "source": "Aeon",
+      "author": "Robert Epstein",
+      "date": "18 May 2016",
+      "minutes": 21,
+      "why": "A psychologist insists the brain is nothing like a computer. Pair it with \"Do you compute?\".",
+      "login": false
+    },
+    {
+      "title": "What the Most Essential Terms in AI Really Mean",
+      "url": "https://www.quantamagazine.org/what-the-most-essential-terms-in-ai-really-mean-20250430/",
+      "source": "Quanta",
+      "author": "John Pavlus",
+      "date": "30 April 2025",
+      "minutes": 9,
+      "why": "Nineteen key terms in plain words, handy to keep open while reading anything else.",
+      "login": false
+    },
+    {
+      "title": "AI Signals The Death Of The Author",
+      "url": "https://www.noemamag.com/ai-signals-the-death-of-the-author/",
+      "source": "Noema",
+      "author": "David J. Gunkel",
+      "date": "4 June 2025",
+      "minutes": 12,
+      "why": "If meaning is made by readers, does it matter that no person wrote the text?",
+      "login": false
+    },
+    {
+      "title": "The eye of the mathematician",
+      "url": "https://aeon.co/essays/how-should-we-define-mathematical-beauty-in-the-ai-age",
+      "source": "Aeon",
+      "author": "Rita Ahmadi",
+      "date": "9 March 2026",
+      "minutes": 17,
+      "why": "Asks what makes a proof beautiful, and whether a machine's proof can be.",
+      "login": false
+    },
+    {
+      "title": "What AI has taken from my students",
+      "url": "https://stanforddaily.com/2026/12/10/what-ai-has-taken-from-my-students/",
+      "source": "The Stanford Daily",
+      "author": "Christopher Makler",
+      "date": "10 December 2026",
+      "minutes": 5,
+      "why": "A teacher finds that students used AI because they felt their own work wasn't good enough.",
+      "login": false
+    },
+    {
+      "title": "How AI Innovation Becomes Geopolitical Power",
+      "url": "https://www.foreignaffairs.com/united-states/how-ai-innovation-becomes-geopolitical-power",
+      "source": "Foreign Affairs",
+      "author": "Jim Mitre",
+      "date": "December 2026",
+      "why": "Argues that inventing the best AI is not enough unless a country can put it to use.",
+      "login": true
+    }
+  ]
+}

@@ -14,7 +14,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="css/fonts.css?v=c3f3c84537">
-<link rel="stylesheet" href="css/app.css?v=60d7a97e2c">
+<link rel="stylesheet" href="css/app.css?v=b594e8bc67">
 </head>
 <body>
 
@@ -55,7 +55,27 @@
     <button id="tab-texts" type="button" role="tab" aria-controls="pane-texts">Your texts</button>
     <button id="picks-close" type="button">Hide</button>
   </div>
-  <section id="pane-picks" role="tabpanel" aria-labelledby="tab-picks"><ol id="pick-list"></ol></section>
+  <section id="pane-picks" role="tabpanel" aria-labelledby="tab-picks">
+    <div id="days" hidden>
+      <div class="day-nav">
+        <button id="day-prev" type="button" aria-label="Earlier day">&lsaquo;</button>
+        <b id="day-name" aria-live="polite"></b>
+        <button id="day-next" type="button" aria-label="Later day">&rsaquo;</button>
+        <button id="cal-toggle" type="button" aria-controls="cal"></button>
+      </div>
+      <div id="cal">
+        <div class="day-nav">
+          <button id="month-prev" type="button" aria-label="Earlier month">&lsaquo;</button>
+          <span id="month-name"></span>
+          <button id="month-next" type="button" aria-label="Later month">&rsaquo;</button>
+        </div>
+        <div id="cal-grid"></div>
+      </div>
+    </div>
+    <div id="kinds" role="group" aria-label="Which list" hidden></div>
+    <p id="day-note" role="status" hidden></p>
+    <div id="pick-list"></div>
+  </section>
   <section id="pane-texts" role="tabpanel" aria-labelledby="tab-texts">
     <p class="about">Everything you have opened or pasted, kept in this browser.</p>
     <label class="search" for="filter"><span class="sr">Search your texts</span><input id="filter" type="search" placeholder="Search"></label>
@@ -130,9 +150,9 @@
 <script src="lib/readability.js?v=34dcab3d08"></script>
 <script src="lib/marked.js?v=93e8c855bf"></script>
 <script src="js/clean.js?v=87d57eadaa"></script>
-<script src="js/meta.js?v=e71d7892ba"></script>
+<script src="js/meta.js?v=4ad474e18c"></script>
 <script src="js/store.js?v=faac8a37b4"></script>
 <script src="js/import.js?v=1744720c94"></script>
-<script src="js/app.js?v=e049ff4810"></script>
+<script src="js/app.js?v=9deda209fa"></script>
 </body>
 </html>

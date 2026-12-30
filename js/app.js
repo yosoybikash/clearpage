@@ -26,7 +26,7 @@
     ['weight', 'Boldness', 300, 700, 10, v => String(v)],
   ];
   const DEFAULTS = {
-    font: 'Literata', style: '', auto: true, fetchOk: false, picksOpen: true, tab: 'picks', doneUrls: [], theme: 'warm', ownBg: '#fdf6f0', ownInk: '#2a1f26', size: 20, width: 66, leading: 1.6, gap: 0.9, tracking: 0, weight: 400,
+    font: 'Literata', style: '', auto: true, fetchOk: false, picksOpen: true, tab: 'picks', calOpen: true, kind: 'ai', doneUrls: [], theme: 'warm', ownBg: '#fdf6f0', ownInk: '#2a1f26', size: 20, width: 66, leading: 1.6, gap: 0.9, tracking: 0, weight: 400,
     justify: false, indent: false, split: true, rate: 1,
   };
   const SAMPLE = {
@@ -230,19 +230,116 @@ something of your own. You can remove this sample there.`,
   $('agree').onclick = () => { $('consent').hidden = true; set({ fetchOk: true }); if (pending) fetchLink(pending); };
   $('decline').onclick = () => { $('consent').hidden = true; pending = null; };
 
-  /* Recommended readings come from recommended.json, kept beside the app. */
-  let picks = [];
+  /* Recommended readings: recommended.json holds the newest list, and the readings
+     folder holds one file for each day, with an index of the days. */
+  let picks = [], days = [], day = '', month = '';
+  const dayLists = new Map();
+  async function getJson(file) {
+    const r = await fetch(file, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(`${file}: ${r.status}`);
+    return r.json();
+  }
   async function loadPicks() {
-    try {
-      const r = await fetch('recommended.json', { cache: 'no-cache' });
-      if (r.ok) picks = Meta.recommended(await r.json());
-    } catch { /* no list, or opened as a file: only your texts show */ }
+    const [latest, index] = await Promise.allSettled([getJson('recommended.json'), getJson('readings/index.json')]);
+    if (index.status === 'fulfilled') days = Meta.readingDays(index.value);
+    if (latest.status === 'fulfilled') {
+      picks = Meta.recommended(latest.value);
+      [day = ''] = Meta.readingDays({ dates: [latest.value.updated] });
+      if (day && picks.length) { dayLists.set(day, picks); if (!days.includes(day)) days = [...days, day].sort(); }
+    }
+    month = day.slice(0, 7);
     renderPicks();
     restorePicks();
+    if (!picks.length && days.length) await showDay(days[days.length - 1]);
+    restorePicks();
   }
+  async function showDay(date) {
+    const before = day;
+    day = date;
+    month = date.slice(0, 7);
+    let note = '';
+    if (!dayLists.has(date)) {
+      picks = [];
+      dayNote('Loading');
+      renderPicks();
+      try { dayLists.set(date, Meta.recommended(await getJson(`readings/${date}.json`))); }
+      catch { note = 'This day could not be loaded. Check your connection and choose it again.'; }
+      if (day !== date) return;
+    }
+    picks = dayLists.get(date) || [];
+    dayNote(note);
+    renderPicks();
+    if (before !== date) $('picks').scrollTop = 0;
+  }
+  function dayNote(text) { $('day-note').textContent = text; $('day-note').hidden = !text; }
+  const dateOf = (date, options) => new Date(date + 'T12:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', ...options });
+  const monthStep = (m, by) => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5) - 1 + by, 1)).toISOString().slice(0, 7);
+  function renderDays() {
+    $('days').hidden = !days.length;
+    if (!days.length) return;
+    const at = days.indexOf(day), open = settings.calOpen;
+    $('day-name').textContent = dateOf(day, { weekday: 'short', day: 'numeric', month: 'short' });
+    $('day-prev').disabled = at < 1;
+    $('day-next').disabled = at === days.length - 1;
+    $('cal').hidden = !open;
+    $('cal-toggle').textContent = open ? 'Hide calendar' : 'Calendar';
+    $('cal-toggle').setAttribute('aria-expanded', open);
+    if (!open) return;
+    $('month-name').textContent = dateOf(month + '-01', { month: 'long', year: 'numeric' });
+    $('month-prev').disabled = month <= days[0].slice(0, 7);
+    $('month-next').disabled = month >= days[days.length - 1].slice(0, 7);
+    const first = new Date(month + '-01T12:00:00Z').getUTCDay();
+    const count = new Date(Date.UTC(+month.slice(0, 4), +month.slice(5), 0)).getUTCDate();
+    $('cal-grid').replaceChildren(
+      ...['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => { const s = el('small', { textContent: d }); s.setAttribute('aria-hidden', true); return s; }),
+      ...Array.from({ length: count }, (_, i) => {
+        const date = `${month}-${String(i + 1).padStart(2, '0')}`, b = el('button', { type: 'button', textContent: i + 1, disabled: !days.includes(date) });
+        b.dataset.date = date;
+        b.setAttribute('aria-label', dateOf(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+        if (date === day) b.setAttribute('aria-current', 'date');
+        if (!i) b.style.gridColumnStart = first + 1;
+        return b;
+      }));
+  }
+  $('day-prev').onclick = () => showDay(days[days.indexOf(day) - 1]);
+  $('day-next').onclick = () => showDay(days[days.indexOf(day) + 1]);
+  $('month-prev').onclick = () => { month = monthStep(month, -1); renderDays(); };
+  $('month-next').onclick = () => { month = monthStep(month, 1); renderDays(); };
+  $('cal-toggle').onclick = () => { settings.calOpen = !settings.calOpen; Store.settings(settings); month = day.slice(0, 7); renderDays(); };
+  $('cal-grid').onclick = async e => {
+    const date = e.target.dataset.date;
+    if (!date) return;
+    await showDay(date);
+    const chosen = $('cal-grid').querySelector(`[data-date="${date}"]`);
+    if (chosen) chosen.focus({ preventScroll: true });
+  };
+
+  const KINDS = { ai: 'AI', region: 'Regional industry' };
+  /* The chosen list, split under headings: how recent for AI, the theme for the rest. */
+  function groups() {
+    const kinds = Object.keys(KINDS).filter(k => picks.some(p => p.list === k));
+    const kind = kinds.includes(settings.kind) ? settings.kind : kinds[0];
+    $('kinds').hidden = kinds.length < 2;
+    $('kinds').replaceChildren(...kinds.map(k => {
+      const b = el('button', { type: 'button', textContent: `${KINDS[k]} (${picks.filter(p => p.list === k).length})`, onclick: () => {
+        settings.kind = k;
+        Store.settings(settings);
+        renderPicks();
+        $('kinds').querySelector('[aria-pressed=true]').focus();
+      } });
+      b.setAttribute('aria-pressed', k === kind);
+      return b;
+    }));
+    const shown = picks.filter(p => p.list === kind);
+    if (kind === 'region') return [...Meta.THEMES, 'Other'].map(t => [t, shown.filter(p => p.theme === t)]).filter(g => g[1].length);
+    const recent = shown.filter(p => p.recent);
+    return recent.length ? [['From the last month', recent], ['Worth going back to', shown.filter(p => !p.recent)]].filter(g => g[1].length) : [['', shown]];
+  }
+  const hasPicks = () => picks.length > 0 || days.length > 0;
   function renderPicks() {
-    $('picks-home').hidden = $('tab-picks').hidden = !picks.length;
-    $('pick-list').replaceChildren(...picks.map(p => {
+    $('picks-home').hidden = $('tab-picks').hidden = !hasPicks();
+    renderDays();
+    const item = p => {
       const saved = savedFrom(p.url), site = { href: p.url, target: '_blank', rel: 'noopener' };
       const here = saved || (CAN_FETCH && !p.login);
       const more = [p.author && `By ${p.author}.`, p.minutes && `About ${p.minutes} min.`].filter(Boolean).join(' ');
@@ -256,14 +353,15 @@ something of your own. You can remove this sample there.`,
           el('a', { ...site, textContent: 'Visit site', onclick: () => visitSite(p) }),
           markButton(p.title, done, () => markPick(p))),
         ...(p.why || more ? [el('details', {}, el('summary', { textContent: 'About this' }), el('p', { textContent: [p.why, more].filter(Boolean).join(' ') }))] : []));
-    }));
+    };
+    $('pick-list').replaceChildren(...groups().flatMap(([name, list]) => [...(name ? [el('h3', { textContent: name })] : []), el('ol', {}, ...list.map(item))]));
   }
 
   /* The sidebar sits beside the home page on a wide screen, where it stays open or
      closed as the reader left it. Elsewhere it opens over the page. */
   const wide = matchMedia('(min-width: 1000px)');
   function showPicks(on, tab = settings.tab) {
-    if (!picks.length) tab = 'texts';
+    if (!hasPicks()) tab = 'texts';
     if (on) renderHome();
     for (const t of ['picks', 'texts']) {
       $('tab-' + t).setAttribute('aria-selected', t === tab);
@@ -281,8 +379,8 @@ something of your own. You can remove this sample there.`,
     Store.settings(settings);
     if (on && current) panel('look', false);
     showPicks(on);
-    if (on) $('tab-' + (picks.length ? settings.tab : 'texts')).focus();
-    else $(current ? 'picks-reader' : from === 'picks' && picks.length ? 'picks-home' : 'texts-home').focus();
+    if (on) $('tab-' + (hasPicks() ? settings.tab : 'texts')).focus();
+    else $(current ? 'picks-reader' : from === 'picks' && hasPicks() ? 'picks-home' : 'texts-home').focus();
   }
   $('picks-home').onclick = () => togglePicks(true, 'picks');
   $('texts-home').onclick = () => togglePicks(true, 'texts');

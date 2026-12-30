@@ -1,0 +1,104 @@
+{
+  "updated": "2026-12-24",
+  "articles": [
+    {
+      "title": "How 'Embeddings' Encode What Words Mean — Sort Of",
+      "url": "https://www.quantamagazine.org/how-embeddings-encode-what-words-mean-sort-of-20240918/",
+      "source": "Quanta",
+      "author": "John Pavlus",
+      "date": "18 September 2024",
+      "minutes": 4,
+      "why": "How a model turns words into lists of numbers, so that \"dog\" lands near \"cat\".",
+      "login": false
+    },
+    {
+      "title": "LLMs contain a LOT of parameters. But what's a parameter?",
+      "url": "https://www.technologyreview.com/2026/01/07/1130795/what-even-is-a-parameter/",
+      "source": "MIT Technology Review",
+      "author": "Will Douglas Heaven",
+      "date": "7 January 2026",
+      "minutes": 10,
+      "why": "A plain-language tour of the numbers inside a language model and how training sets them.",
+      "login": false
+    },
+    {
+      "title": "Is AI Reasoning Right for the Wrong Reasons?",
+      "url": "https://www.quantamagazine.org/is-ai-reasoning-right-for-the-wrong-reasons-20260731/",
+      "source": "Quanta",
+      "author": "John Pavlus",
+      "date": "31 July 2026",
+      "minutes": 13,
+      "why": "Asks whether the steps a chatbot shows are really how it reached its answer.",
+      "login": false
+    },
+    {
+      "title": "What was coding?",
+      "url": "https://aeon.co/essays/programming-existed-before-code-it-will-survive-ai-too",
+      "source": "Aeon",
+      "author": "Samuel Arbesman",
+      "date": "1 December 2026",
+      "minutes": 18,
+      "why": "A history of programming, from rewired machines to AI agents, and what stays the same.",
+      "login": false
+    },
+    {
+      "title": "Rage against the machine",
+      "url": "https://aeon.co/essays/can-computers-think-no-they-cant-actually-do-anything",
+      "source": "Aeon",
+      "author": "Alva Noë",
+      "date": "25 October 2024",
+      "minutes": 15,
+      "why": "A philosopher argues that computers can't think, because thinking means struggling and caring.",
+      "login": false
+    },
+    {
+      "title": "AI's first philosopher",
+      "url": "https://aeon.co/essays/why-we-should-remember-alan-turing-as-a-philosopher",
+      "source": "Aeon",
+      "author": "Sebastian Sunday Grève",
+      "date": "21 April 2022",
+      "minutes": 22,
+      "why": "What Alan Turing was really asking when he proposed his famous test.",
+      "login": false
+    },
+    {
+      "title": "AI is giving people an extreme case of future shock",
+      "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+      "source": "MIT Technology Review",
+      "author": "Lee Vinsel",
+      "date": "24 December 2026",
+      "minutes": 9,
+      "why": "A technology scholar on why AI's pace feels frightening, and what past waves of change suggest.",
+      "login": false
+    },
+    {
+      "title": "Why AI Is A Philosophical Rupture",
+      "url": "https://www.noemamag.com/why-ai-is-a-philosophical-rupture/",
+      "source": "Noema",
+      "author": "Tobias Rees, interviewed by Nathan Gardels",
+      "date": "4 February 2025",
+      "minutes": 28,
+      "why": "Argues that AI breaks the old line between thinking humans and lifeless machines.",
+      "login": false
+    },
+    {
+      "title": "2027 Is Our Last Chance To Control AI",
+      "url": "https://www.noemamag.com/2027-is-our-last-chance-to-control-ai/",
+      "source": "Noema",
+      "author": "Nicolas Berggruen and Nathan Gardels",
+      "date": "14 December 2026",
+      "minutes": 4,
+      "why": "A short, urgent case for testing and speed limits on AI that improves itself.",
+      "login": false
+    },
+    {
+      "title": "Are We Starting to Talk Like Chatbots?",
+      "url": "https://www.nytimes.com/2026/12/23/magazine/ai-talking-chatbots-language.html",
+      "source": "The New York Times Magazine",
+      "author": "Juliana Castro Varón and Dylan Freedman",
+      "date": "23 December 2026",
+      "why": "We taught machines to speak, and they may now be changing how we speak.",
+      "login": true
+    }
+  ]
+}

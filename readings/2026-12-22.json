@@ -1,0 +1,103 @@
+{
+  "updated": "2026-12-22",
+  "articles": [
+    {
+      "title": "AI in science: 5 existential questions, answered",
+      "url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
+      "source": "MIT Technology Review",
+      "author": "Daniel Grushkin",
+      "date": "22 December 2026",
+      "minutes": 11,
+      "why": "What are human scientists for once AI makes discoveries?",
+      "login": false
+    },
+    {
+      "title": "When The Machines Deserve Our Consideration",
+      "url": "https://www.noemamag.com/when-the-machines-deserve-our-consideration/",
+      "source": "Noema",
+      "author": "Grigori Guitchounts",
+      "date": "2 July 2026",
+      "minutes": 11,
+      "why": "A neuroscientist on how to treat AI when we can never prove it is conscious.",
+      "login": false
+    },
+    {
+      "title": "The AI Avalanche Continues to Sweep Over Math",
+      "url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
+      "source": "Quanta",
+      "author": "Konstantin Kakaes",
+      "date": "11 December 2026",
+      "minutes": 8,
+      "why": "AI is settling famous open problems, and mathematicians are split on what that means.",
+      "login": false
+    },
+    {
+      "title": "Illegible benefits",
+      "url": "https://aeon.co/essays/what-we-cant-measure-about-ai-yet",
+      "source": "Aeon",
+      "author": "Carlo Cordasco",
+      "date": "30 June 2026",
+      "minutes": 17,
+      "why": "Why a new technology's harms are easier to see than its benefits.",
+      "login": false
+    },
+    {
+      "title": "A landmark report forecast AI doom by 2030. We checked if it's on track",
+      "url": "https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/",
+      "source": "MIT Technology Review",
+      "author": "Amit Katwala",
+      "date": "9 December 2026",
+      "minutes": 6,
+      "why": "What the \"AI 2027\" forecast got right and wrong.",
+      "login": false
+    },
+    {
+      "title": "How AI Will Change Us",
+      "url": "https://www.noemamag.com/how-ai-will-change-us/",
+      "source": "Noema",
+      "author": "Houda Nait El Barj",
+      "date": "25 June 2026",
+      "minutes": 14,
+      "why": "What we will still need from each other.",
+      "login": false
+    },
+    {
+      "title": "These 10 charts show what changed in AI in 2026",
+      "url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
+      "source": "MIT Technology Review",
+      "author": "Michelle Kim",
+      "date": "17 December 2026",
+      "minutes": 7,
+      "why": "The quickest way to catch up on the year.",
+      "login": false
+    },
+    {
+      "title": "Benchma(r)king",
+      "url": "https://emergencemagazine.org/essay/benchmarking/",
+      "source": "Emergence",
+      "author": "James Bridle",
+      "date": "14 October 2026",
+      "minutes": 18,
+      "why": "A writer builds chairs with AI and finds what it doesn't know.",
+      "login": false
+    },
+    {
+      "title": "A Better Way to Think About AI",
+      "url": "https://www.theatlantic.com/technology/archive/2025/08/ai-job-loss-human-enhancement-google/683963",
+      "source": "The Atlantic",
+      "author": "David Autor and James Manyika",
+      "date": "August 2025",
+      "why": "The case for AI that helps workers instead of replacing them.",
+      "login": true
+    },
+    {
+      "title": "The Global AI Bust",
+      "url": "https://www.foreignaffairs.com/united-states/global-ai-bust-ruchir-sharma",
+      "source": "Foreign Affairs",
+      "author": "Ruchir Sharma",
+      "date": "November/December 2026",
+      "why": "What survives if the AI boom ends.",
+      "login": true
+    }
+  ]
+}
