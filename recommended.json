@@ -1,222 +1,186 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "articles": [
     {
-      "title": "OpenAI's chief scientist: \"We must establish a stopping point\"",
-      "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/",
+      "title": "The shocking methane math of the data center boom",
+      "url": "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/",
       "source": "MIT Technology Review",
-      "author": "Will Douglas Heaven",
-      "date": "7 December 2026",
-      "minutes": 10,
-      "why": "Proposes a limit on AI measured by perplexity, a score for how well a model predicts text.",
-      "login": false,
-      "list": "ai",
-      "recent": true,
-      "scores": {
-        "source": 5,
-        "length": 5,
-        "value": 4,
-        "learning": 5
-      }
-    },
-    {
-      "title": "OpenAI's new LLM exposes the secrets of how AI really works",
-      "url": "https://www.technologyreview.com/2025/11/13/1127914/openais-new-llm-exposes-the-secrets-of-how-ai-really-works/",
-      "source": "MIT Technology Review",
-      "author": "Will Douglas Heaven",
-      "date": "13 November 2025",
-      "minutes": 5,
-      "why": "A small, weak model with most connections removed, built so that people can see how it works.",
-      "login": false,
-      "list": "ai",
-      "scores": {
-        "source": 5,
-        "length": 5,
-        "value": 4,
-        "learning": 5
-      }
-    },
-    {
-      "title": "Does AI Know What an Apple Is? She Aims to Find Out.",
-      "url": "https://www.quantamagazine.org/does-ai-know-what-an-apple-is-she-aims-to-find-out-20240425/",
-      "source": "Quanta",
-      "author": "John Pavlus",
-      "date": "25 April 2024",
-      "minutes": 7,
-      "why": "A computer scientist turns the question of what words mean to a model into something you can test.",
-      "login": false,
-      "list": "ai",
-      "scores": {
-        "source": 5,
-        "length": 5,
-        "value": 4,
-        "learning": 5
-      }
-    },
-    {
-      "title": "Why Language Models Are So Hard To Understand",
-      "url": "https://www.quantamagazine.org/why-language-models-are-so-hard-to-understand-20250430/",
-      "source": "Quanta",
-      "author": "Ben Brubaker",
-      "date": "30 April 2025",
-      "minutes": 4,
-      "why": "A quick introduction to how researchers probe and edit a model's insides, and why it still surprises them.",
-      "login": false,
-      "list": "ai",
-      "scores": {
-        "source": 5,
-        "length": 5,
-        "value": 4,
-        "learning": 4
-      }
-    },
-    {
-      "title": "AI can sound like a scientist. But can it think like one?",
-      "url": "https://www.statnews.com/2026/12/18/neurips-conference-news-researchers-find-gaps-ai-scientific-reasoning/",
-      "source": "STAT",
-      "author": "Brittany Trang",
+      "author": "James Temple",
       "date": "18 December 2026",
-      "why": "Researchers at a major AI conference show agents reaching scientific claims without understanding why.",
-      "login": true,
+      "minutes": 8,
+      "why": "Some new data centers plan to run on gas engines that leak unburned methane, including a huge campus planned in West Virginia.",
+      "login": false,
       "list": "ai",
       "recent": true,
       "scores": {
         "source": 5,
+        "length": 5,
+        "value": 5,
+        "learning": 4
+      }
+    },
+    {
+      "title": "Anthropic can now track the bizarre inner workings of a large language model",
+      "url": "https://www.technologyreview.com/2025/03/27/1113916/anthropic-can-now-track-the-bizarre-inner-workings-of-a-large-language-model",
+      "source": "MIT Technology Review",
+      "author": "Will Douglas Heaven",
+      "date": "27 March 2025",
+      "minutes": 8,
+      "why": "Shows that a model can plan a rhyme ahead, and that it explains its own arithmetic wrongly.",
+      "login": false,
+      "list": "ai",
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 5
+      }
+    },
+    {
+      "title": "AI taught robots to think. Now they need to learn to move.",
+      "url": "https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move/",
+      "source": "MIT Technology Review",
+      "author": "Pulkit Agrawal",
+      "date": "15 December 2026",
+      "minutes": 5,
+      "why": "Opinion: copying humans only takes robots so far, and practice and failure in simulation take them further.",
+      "login": false,
+      "list": "ai",
+      "recent": true,
+      "scores": {
+        "source": 5,
+        "length": 5,
         "value": 4,
         "learning": 4
       }
     },
     {
-      "title": "An Unsettling Glimpse Into Anthropic's Defenses",
-      "url": "https://www.theatlantic.com/technology/2026/12/metr-anthropic-audit/689943/",
+      "title": "China Is Writing the AI Rulebook",
+      "url": "https://foreignpolicy.com/2026/12/18/china-us-ai-race-competition-models-chips/",
+      "source": "Foreign Policy",
+      "author": "Jack Sato",
+      "date": "18 December 2026",
+      "minutes": 5,
+      "why": "The U.S. leads in AI models, but China may end up setting the rules that everyone follows.",
+      "login": false,
+      "list": "ai",
+      "recent": true,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 3
+      }
+    },
+    {
+      "title": "Are We Thinking Correctly About AI Intelligence?",
+      "url": "https://www.quantamagazine.org/are-we-thinking-correctly-about-ai-intelligence-20260820/",
+      "source": "Quanta",
+      "author": "Steven Strogatz and Janna Levin",
+      "date": "20 August 2026",
+      "minutes": 32,
+      "why": "Podcast transcript: Melanie Mitchell on testing AI the way we test babies and animals, and why benchmarks mislead.",
+      "login": false,
+      "list": "ai",
+      "scores": {
+        "source": 5,
+        "length": 2,
+        "value": 5,
+        "learning": 5
+      }
+    },
+    {
+      "title": "Is the AI Takeover Just Six Months Away?",
+      "url": "https://www.theatlantic.com/technology/2026/12/last-normal-year-ai-2027/689809/",
       "source": "The Atlantic",
       "author": "Matteo Wong",
-      "date": "23 December 2026",
-      "why": "Outside auditors worked inside a leading AI company to test its safety systems, and found problems.",
+      "date": "17 December 2026",
+      "why": "Looks at which early signs from a famous doomsday forecast have already come true.",
       "login": true,
       "list": "ai",
       "recent": true,
       "scores": {
         "source": 5,
-        "reach": 3,
-        "value": 5,
-        "learning": 4
-      }
-    },
-    {
-      "title": "The Year That AI Warped the Global Order",
-      "url": "https://foreignpolicy.com/2026/12/29/ai-geopolitics-technology-democracy-us-china-global-south/",
-      "source": "Foreign Policy",
-      "author": "Amelia Lester",
-      "date": "29 December 2026",
-      "minutes": 6,
-      "why": "A short tour of how AI changed politics this year in countries beyond the U.S. and China.",
-      "login": false,
-      "list": "ai",
-      "recent": true,
-      "scores": {
-        "source": 5,
-        "length": 5,
         "value": 4,
         "learning": 3
       }
     },
     {
-      "title": "\"We were looking at it wrong\": The explosive claim that's upended the AI world",
-      "url": "https://www.technologyreview.com/2026/10/19/1147149/we-were-looking-at-it-wrong-the-explosive-claim-thats-upended-the-ai-world/",
-      "source": "MIT Technology Review",
-      "author": "Will Douglas Heaven",
-      "date": "19 October 2026",
-      "minutes": 8,
-      "why": "One researcher says neural networks may be far easier to read than experts assumed.",
-      "login": false,
-      "list": "ai",
-      "scores": {
-        "source": 5,
-        "reach": 1,
-        "length": 5,
-        "value": 5,
-        "learning": 5
-      }
-    },
-    {
-      "title": "The AI clone economy",
-      "url": "https://www.technologyreview.com/2026/12/14/1152838/the-ai-clone-economy/",
-      "source": "MIT Technology Review",
-      "author": "James O'Donnell",
-      "date": "14 December 2026",
-      "minutes": 4,
-      "why": "Companies now sell AI copies of real doctors for market research. How much of a person do they capture?",
-      "login": false,
+      "title": "The AI Productivity Drag",
+      "url": "https://www.project-syndicate.org/commentary/ai-cybersecurity-risks-productivity-drag-by-brian-judge-2026-12",
+      "source": "Project Syndicate",
+      "author": "Brian Judge",
+      "date": "18 December 2026",
+      "why": "Argues that defending against AI-powered hacking will use up the time AI was supposed to save.",
+      "login": true,
       "list": "ai",
       "recent": true,
-      "scores": {
-        "source": 5,
-        "length": 5,
-        "value": 3,
-        "learning": 3
-      }
-    },
-    {
-      "title": "To Understand AI, Think Like A Dragonfly",
-      "url": "https://www.noemamag.com/to-understand-ai-think-like-a-dragonfly/",
-      "source": "Noema",
-      "author": "Anthea Roberts",
-      "date": "21 May 2026",
-      "minutes": 15,
-      "why": "Maps nine competing stories about AI and shows what each one leaves out.",
-      "login": false,
-      "list": "ai",
       "scores": {
         "source": 4,
-        "length": 4,
         "value": 4,
         "learning": 4
       }
     },
     {
-      "title": "Critical Minerals From Coal Waste Face a Commercial Test",
-      "url": "https://www.environmentenergyleader.com/articles/45508-critical-minerals-from-coal-waste-face-a-commercial-test",
-      "source": "Environment+Energy Leader",
-      "date": "4 November 2026",
-      "minutes": 7,
-      "why": "Kentucky and West Virginia: the pilot plants work, but buyers and signed contracts are still missing.",
+      "title": "Yann LeCun's new venture is a contrarian bet against large language models",
+      "url": "https://www.technologyreview.com/2026/01/22/1131661/yann-lecuns-new-venture-ami-labs/",
+      "source": "MIT Technology Review",
+      "author": "Caiwei Chen",
+      "date": "22 January 2026",
+      "minutes": 9,
+      "why": "A founder of modern AI explains why he thinks predicting words will never be enough.",
       "login": false,
-      "list": "region",
-      "theme": "Critical minerals",
+      "list": "ai",
       "scores": {
-        "source": 3,
+        "source": 5,
+        "reach": 2,
         "length": 5,
-        "value": 5,
-        "learning": 5
+        "value": 4,
+        "learning": 4
       }
     },
     {
-      "title": "Unlocking Rare Earth Elements from Coal Waste: Pennsylvania's Opportunity",
-      "url": "https://kleinmanenergy.upenn.edu/research/publications/unlocking-rare-earth-elements-from-coal-waste-pennsylvanias-opportunity/",
-      "source": "Kleinman Center for Energy Policy",
-      "author": "Hélène Pilorgé and others",
-      "date": "5 May 2026",
+      "title": "Why the Legendary Erdős Problems Are Falling to AI",
+      "url": "https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/",
+      "source": "Quanta",
+      "author": "Konstantin Kakaes",
+      "date": "3 August 2026",
       "minutes": 14,
-      "why": "Pennsylvania: how much rare earth sits in coal ash, and what policy it would take to recover it.",
+      "why": "How one mathematician's website of open puzzles became a testing ground for AI.",
       "login": false,
-      "list": "region",
-      "theme": "Critical minerals",
+      "list": "ai",
       "scores": {
-        "source": 4,
+        "source": 5,
+        "reach": 4,
         "length": 4,
-        "value": 5,
-        "learning": 5
+        "value": 4,
+        "learning": 3
       }
     },
     {
-      "title": "A proposed data center complex's footprint in Pike County grows substantially after the project splits its permits",
-      "url": "https://woub.org/2026/12/07/proposed-data-center-complex-footprint-pike-county-grows-substantially/",
-      "source": "WOUB",
-      "author": "David Forster",
-      "date": "7 December 2026",
-      "minutes": 11,
-      "why": "Ohio: a giant project moved mostly onto private land because cleaning the old uranium plant site would take about ten years.",
+      "title": "Why Human Intuition Is Still Science's Greatest Tool In The Age Of AI",
+      "url": "https://www.noemamag.com/why-human-intuition-is-still-sciences-greatest-tool-in-the-age-of-ai/",
+      "source": "Noema",
+      "author": "Conor Feehly",
+      "date": "12 February 2026",
+      "minutes": 13,
+      "why": "Makes the case that asking the right question is still a human skill.",
+      "login": false,
+      "list": "ai",
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "DeWine signs huge data center bill but calls it 'a work in progress'; issues three other vetoes",
+      "url": "https://www.wosu.org/2026-12-31/dewine-signs-huge-data-center-bill-but-calls-it-a-work-in-progress-issues-three-other-vetoes",
+      "source": "WOSU",
+      "date": "31 December 2026",
+      "minutes": 2,
+      "why": "Ohio: a new law offers an automatic tax break to data centers that build on brownfields or old coal mines.",
       "login": false,
       "list": "region",
       "theme": "Brownfield redevelopment",
@@ -224,17 +188,35 @@
         "source": 4,
         "length": 5,
         "value": 5,
-        "learning": 4
+        "learning": 5
       }
     },
     {
-      "title": "Ohio's manufacturing sector needs workers. A new program aims to fill the gap",
-      "url": "https://woub.org/2026/10/20/ohios-manufacturing-sector-needs-workers-new-program/",
-      "source": "WOUB",
-      "author": "Erin Gottsacker",
-      "date": "20 October 2026",
-      "minutes": 4,
-      "why": "Ohio: a Marietta program trains people in recovery for factory work, and finds that employers are the harder part.",
+      "title": "Could Abandoned Mines House Pennsylvania's Unwanted Data Centers?",
+      "url": "https://insideclimatenews.org/news/22092026/building-data-centers-on-pennsylvania-abandoned-mines/",
+      "source": "Inside Climate News",
+      "author": "Jessica Klein",
+      "date": "22 September 2026",
+      "minutes": 14,
+      "why": "Pennsylvania: researchers screened 5,586 abandoned mine sites and found 160 with enough water to cool a data center.",
+      "login": false,
+      "list": "region",
+      "theme": "Data applications",
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 5,
+        "learning": 5
+      }
+    },
+    {
+      "title": "Why West Virginia's business leader is worried about jobs, childcare and economic growth",
+      "url": "https://mountainstatespotlight.org/2026/06/11/steve-roberts-qa/",
+      "source": "Mountain State Spotlight",
+      "author": "Tre Spencer",
+      "date": "11 June 2026",
+      "minutes": 11,
+      "why": "West Virginia: the head of the state chamber says jobs are being lost faster than they are created, and why.",
       "login": false,
       "list": "region",
       "theme": "Workforce",
@@ -246,13 +228,49 @@
       }
     },
     {
-      "title": "Robotics built Pittsburgh's tech hubs, but future success isn't automatic",
-      "url": "https://www.publicsource.org/robotics-tech-hub-future-pittsurgh-250/",
-      "source": "PublicSource",
-      "author": "Mia Hollie",
-      "date": "29 June 2026",
-      "minutes": 12,
-      "why": "Pennsylvania: over 260 deep-tech firms employ 11,300 people, but few grow large where they started.",
+      "title": "Mining leftovers packed with rare earth minerals offer billion-dollar opportunities in Pa.",
+      "url": "https://community.triblive.com/news/4078168",
+      "source": "TribLive",
+      "author": "Jack Troy",
+      "date": "20 June 2026",
+      "minutes": 5,
+      "why": "Pennsylvania: a startup wants to pull an estimated $1.2 billion of minerals from one coal waste pile in Indiana County.",
+      "login": false,
+      "list": "region",
+      "theme": "Critical minerals",
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "Data centers need massive power. They're eyeing Kentucky's idle industrial sites to get it.",
+      "url": "https://kentuckylantern.com/2026/08/03/data-centers-need-massive-power-theyre-eyeing-kentuckys-idle-industrial-sites-to-get-it/",
+      "source": "Kentucky Lantern",
+      "author": "Liam Niemeyer",
+      "date": "3 August 2026",
+      "minutes": 6,
+      "why": "Kentucky: old mills and smelters are wanted again because their power lines are still there.",
+      "login": false,
+      "list": "region",
+      "theme": "Brownfield redevelopment",
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "New Jackson County manufacturer TIMET looking to fill jobs at Thursday job fair",
+      "url": "https://wvmetronews.com/2026/12/02/new-jackson-county-manufacturer-timet-looking-for-fill-jobs-at-thursday-job-fair/",
+      "source": "WV MetroNews",
+      "author": "Jeff Jenkins",
+      "date": "2 December 2026",
+      "minutes": 2,
+      "why": "West Virginia: a new titanium plant near Ravenswood is hiring 80 to 100 people as production starts.",
       "login": false,
       "list": "region",
       "theme": "Manufacturing",
@@ -260,38 +278,20 @@
         "source": 4,
         "length": 5,
         "value": 4,
-        "learning": 4
+        "learning": 3
       }
     },
     {
-      "title": "State study aims to identify retired power plant sites that can be reactivated",
-      "url": "https://www.alleghenyfront.org/pennsylvania-energy-demand-retired-power-plants/",
-      "source": "The Allegheny Front",
-      "author": "Peter Hall",
-      "date": "23 October 2026",
-      "minutes": 6,
-      "why": "Pennsylvania: how the state cut 76 old power plant sites to 21 worth reusing.",
+      "title": "Natural gas plant, brownfield solar farm get green light from Ohio regulators",
+      "url": "https://signalohio.org/natural-gas-plant-brownfield-solar-farm-ohio-regulators/",
+      "source": "Signal Ohio",
+      "author": "Jake Zuckerman",
+      "date": "21 August 2026",
+      "minutes": 3,
+      "why": "Ohio: a former coal mine in Vinton County is approved for 280 megawatts of solar, with 11 long-term jobs.",
       "login": false,
       "list": "region",
       "theme": "Brownfield redevelopment",
-      "scores": {
-        "source": 4,
-        "length": 5,
-        "value": 4,
-        "learning": 4
-      }
-    },
-    {
-      "title": "Tucker County data center could result in no jobs, plummeting home values, according to study",
-      "url": "https://westvirginiawatch.com/2026/12/08/tucker-county-data-center-could-result-in-no-jobs-plummeting-home-values-according-to-study/",
-      "source": "West Virginia Watch",
-      "author": "Henry Culvyhouse",
-      "date": "8 December 2026",
-      "minutes": 3,
-      "why": "West Virginia: an economist hired by a residents' group projects no job gains from a proposed data center.",
-      "login": false,
-      "list": "region",
-      "theme": "Workforce",
       "scores": {
         "source": 4,
         "length": 5,
@@ -300,49 +300,30 @@
       }
     },
     {
-      "title": "The Local Economic Impact of Coal Mine Closures",
-      "url": "https://www.philadelphiafed.org/-/media/frbp/assets/working-papers/2026/wp26-30.pdf",
-      "source": "Federal Reserve Bank of Philadelphia",
-      "author": "David Nason, Adam Scavette and Heather M. Stephens",
-      "date": "16 June 2026",
-      "minutes": 40,
-      "why": "Across 120 Appalachian counties: each mining job lost took roughly another with it over ten years.",
+      "title": "Manufacturer promises 60 jobs in Eastern Kentucky as part of expansion",
+      "url": "https://www.weku.org/the-commonwealth/2026-10-13/manufacturer-promises-60-jobs-in-eastern-kentucky-as-part-of-expansion",
+      "source": "WEKU",
+      "author": "Lily Burris",
+      "date": "13 October 2026",
+      "minutes": 2,
+      "why": "Kentucky: shows the trade behind a $17 million truck equipment plant in Floyd County, over $2 million in tax breaks for 65 jobs.",
       "login": false,
       "list": "region",
-      "theme": "Workforce",
+      "theme": "Manufacturing",
       "scores": {
-        "source": 5,
-        "length": 1,
-        "value": 5,
-        "learning": 5
-      }
-    },
-    {
-      "title": "What Appalachia should own in the AI economy",
-      "url": "https://www.floydct.com/opinion/what-appalachia-should-own-in-the-ai-economy/article_711f94cc-9e2b-49ef-9296-698cc259fbd1.html",
-      "source": "Floyd County Chronicle & Times",
-      "author": "Roger Ford",
-      "date": "18 August 2026",
-      "minutes": 3,
-      "why": "Kentucky, opinion: the region should own part of the AI supply chain, including minerals from coal waste, not only host data centers.",
-      "login": false,
-      "list": "region",
-      "theme": "Critical minerals",
-      "scores": {
-        "source": 3,
+        "source": 4,
         "length": 5,
-        "value": 4,
-        "learning": 4
+        "value": 3,
+        "learning": 3
       }
     },
     {
-      "title": "New Study: How drones and other new technologies can help find hidden oil and gas wells",
-      "url": "https://blogs.edf.org/energyexchange/2026/08/26/new-study-how-drones-and-other-new-technologies-can-help-find-hidden-oil-and-gas-wells/",
-      "source": "Environmental Defense Fund",
-      "author": "Adam Peltz and Meg Coleman",
-      "date": "26 August 2026",
-      "minutes": 4,
-      "why": "Pennsylvania: drones with magnetic sensors narrow the search for lost wells, but crews must still check on foot.",
+      "title": "UK selected to help build 'mine of the future' with AI, automation, new tech",
+      "url": "https://mountain-topmedia.com/uk-selected-to-help-build-mine-of-the-future-with-ai-automation-new-tech/",
+      "source": "Mountain Top Media",
+      "date": "11 September 2026",
+      "minutes": 3,
+      "why": "Kentucky: a nearly $25 million project would test self-driving equipment and worker tracking in real mines.",
       "login": false,
       "list": "region",
       "theme": "Data applications",
@@ -350,226 +331,206 @@
         "source": 3,
         "length": 5,
         "value": 4,
-        "learning": 4
+        "learning": 3
       }
     },
     {
-      "title": "Economic development continues in Putnam County with former Kanawha Manufacturing plant renovations",
-      "url": "https://wvmetronews.com/2026/12/27/economic-development-continues-in-putnam-county-with-former-kanawha-manufacturing-plant-renovations/",
+      "title": "Marfork Coal to close two southern West Virginia coal mines",
+      "url": "https://wvmetronews.com/2026/12/01/marfork-coal-to-close-two-southern-west-virginia-coal-mines/",
       "source": "WV MetroNews",
-      "author": "Jack Carlson",
-      "date": "27 December 2026",
-      "minutes": 2,
-      "why": "West Virginia: a county agency bought an old plant, leased it to Nucor, and is now fixing it up for its next tenant.",
+      "date": "1 December 2026",
+      "minutes": 1,
+      "why": "West Virginia: 96 jobs in Raleigh County are due to end around 30 January.",
       "login": false,
       "list": "region",
-      "theme": "Manufacturing",
+      "theme": "Workforce",
       "scores": {
         "source": 4,
         "length": 5,
         "value": 3,
-        "learning": 3
+        "learning": 2
       }
     },
     {
-      "title": "Valley Employment Holds Steady in November, Down from 2025",
-      "url": "https://businessjournaldaily.com/valley-employment-holds-steady-in-november-down-from-2025/",
-      "source": "The Business Journal",
-      "date": "29 December 2026",
-      "minutes": 2,
-      "why": "Ohio: factory jobs in the Youngstown area are up 100 in a year, led by durable goods.",
-      "login": false,
-      "list": "region",
-      "theme": "Manufacturing",
-      "scores": {
-        "source": 3,
-        "length": 5,
-        "value": 3,
-        "learning": 3
-      }
-    },
-    {
-      "title": "Now you see it",
-      "url": "https://aeon.co/essays/how-our-brain-sculpts-experience-in-line-with-our-expectations",
+      "title": "Mexistentialism",
+      "url": "https://aeon.co/essays/the-lesson-of-mexistentialism-the-strength-of-uncertainty",
       "source": "Aeon",
-      "author": "Daniel Yon",
-      "date": "4 July 2019",
-      "minutes": 16,
-      "why": "Your brain predicts what you will see before you see it, and sometimes trusts the prediction more.",
+      "author": "Carlos Alberto Sánchez",
+      "date": "17 February 2026",
+      "minutes": 15,
+      "why": "A Mexican tradition that treats uncertainty as a strength, told through the author's father.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Philosophy in general",
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 5,
+        "learning": 5
+      }
+    },
+    {
+      "title": "Cognitive gadgets",
+      "url": "https://aeon.co/essays/how-culture-works-with-evolution-to-produce-human-cognition",
+      "source": "Aeon",
+      "author": "Cecilia Heyes",
+      "date": "17 April 2019",
+      "minutes": 20,
+      "why": "Claims that even imitation and mind-reading are skills we learn from others, not instincts we are born with.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Learning and meta-learning",
+      "scores": {
+        "source": 4,
+        "length": 3,
+        "value": 5,
+        "learning": 5
+      }
+    },
+    {
+      "title": "Curiosity Depends on What You Already Know",
+      "url": "https://nautil.us/curiosity-depends-on-what-you-already-know-235803",
+      "source": "Nautilus",
+      "author": "Zach St. George",
+      "date": "9 February 2016",
+      "minutes": 9,
+      "why": "You are most curious when you have a good guess but are not yet sure.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Learning and meta-learning",
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "The Space Of Possible Minds",
+      "url": "https://www.noemamag.com/ai-could-be-a-bridge-toward-diverse-intelligence/",
+      "source": "Noema",
+      "author": "Michael Levin",
+      "date": "17 April 2024",
+      "minutes": 18,
+      "why": "A biologist asks us to drop the line between natural and artificial when we decide whose mind matters.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Philosophy in general",
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 4,
+        "learning": 5
+      }
+    },
+    {
+      "title": "Why love matters most",
+      "url": "https://aeon.co/essays/for-iris-murdoch-morality-is-about-love-not-duties-and-rules",
+      "source": "Aeon",
+      "author": "Cathy Mason",
+      "date": "12 August 2025",
+      "minutes": 15,
+      "why": "For Iris Murdoch, being good starts with seeing other people clearly, not with following rules.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Philosophy in general",
+      "scores": {
+        "source": 4,
+        "reach": 2,
+        "length": 4,
+        "value": 5,
+        "learning": 5
+      }
+    },
+    {
+      "title": "You've lived this life before",
+      "url": "https://aeon.co/essays/the-mysticism-of-nietzsches-doctrine-of-the-eternal-return",
+      "source": "Aeon",
+      "author": "Mark Higgins",
+      "date": "14 April 2026",
+      "minutes": 15,
+      "why": "If you had to live this exact life again forever, would you say yes?",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Philosophy in general",
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "The minds of plants",
+      "url": "https://aeon.co/essays/beyond-the-animal-brain-plants-have-cognitive-capacities-too",
+      "source": "Aeon",
+      "author": "Rónán Ruggles",
+      "date": "12 December 2017",
+      "minutes": 14,
+      "why": "Some plants seem to remember and predict, with no brain at all.",
       "login": false,
       "list": "philosophy",
       "theme": "Learning and meta-learning",
       "scores": {
         "source": 4,
         "length": 4,
-        "value": 4,
-        "learning": 5
+        "value": 3,
+        "learning": 4
       }
     },
     {
-      "title": "Essence is fluttering",
-      "url": "https://aeon.co/essays/how-to-be-yourself-when-you-have-no-self-lessons-from-zhuangzi",
+      "title": "The great forgetting",
+      "url": "https://aeon.co/essays/where-do-children-s-earliest-memories-go",
       "source": "Aeon",
-      "author": "Alexander Douglas",
-      "date": "1 September 2025",
-      "minutes": 14,
-      "why": "Being yourself may mean having no fixed self to defend.",
+      "author": "Kristin Ohlson",
+      "date": "30 July 2014",
+      "minutes": 17,
+      "why": "Your first years shaped you, yet you can't remember them. Where did they go?",
       "login": false,
       "list": "philosophy",
-      "theme": "Philosophy in general",
-      "scores": {
-        "source": 4,
-        "length": 4,
-        "value": 4,
-        "learning": 5
-      }
-    },
-    {
-      "title": "A duty to oneself",
-      "url": "https://aeon.co/essays/what-african-philosophy-says-about-our-duties-to-oneself",
-      "source": "Aeon",
-      "author": "Thaddeus Metz",
-      "date": "13 March 2026",
-      "minutes": 15,
-      "why": "African ideas of harmony and life force explain what you might owe to yourself.",
-      "login": false,
-      "list": "philosophy",
-      "theme": "Philosophy in general",
-      "scores": {
-        "source": 4,
-        "length": 4,
-        "value": 4,
-        "learning": 5
-      }
-    },
-    {
-      "title": "The Kekulé Problem",
-      "url": "https://nautil.us/the-kekul-problem-236574",
-      "source": "Nautilus",
-      "author": "Cormac McCarthy",
-      "date": "17 April 2017",
-      "minutes": 11,
-      "why": "The novelist asks why the unconscious speaks to us in pictures when it could just use words.",
-      "login": false,
-      "list": "philosophy",
-      "theme": "Philosophy in general",
+      "theme": "Learning and meta-learning",
       "scores": {
         "source": 4,
         "reach": 3,
-        "length": 5,
-        "value": 4,
-        "learning": 5
-      }
-    },
-    {
-      "title": "Can you rewire your brain?",
-      "url": "https://aeon.co/essays/what-the-metaphor-of-rewiring-gets-wrong-about-neuroplasticity",
-      "source": "Aeon",
-      "author": "Peter Lukacs",
-      "date": "3 February 2026",
-      "minutes": 18,
-      "why": "The brain changes more like a forest than a circuit board, which is why learning is slow and full of detours.",
-      "login": false,
-      "list": "philosophy",
-      "theme": "Learning and meta-learning",
-      "scores": {
-        "source": 4,
-        "reach": 2,
-        "length": 4,
-        "value": 5,
-        "learning": 5
-      }
-    },
-    {
-      "title": "Weird Dreams Train Our Brains to Be Better Learners",
-      "url": "https://nautil.us/weird-dreams-train-our-brains-to-be-better-learners-238324",
-      "source": "Nautilus",
-      "author": "Jim Davies",
-      "date": "12 October 2021",
-      "minutes": 8,
-      "why": "Dreams may be strange for the reason engineers add noise when training AI: to stop overfitting.",
-      "login": false,
-      "list": "philosophy",
-      "theme": "Learning and meta-learning",
-      "scores": {
-        "source": 4,
-        "reach": 2,
-        "length": 5,
-        "value": 4,
-        "learning": 5
-      }
-    },
-    {
-      "title": "Learning styles don't exist",
-      "url": "https://aeon.co/essays/the-evidence-is-clear-learning-styles-theory-doesnt-work",
-      "source": "Aeon",
-      "author": "Carl Hendrick",
-      "date": "26 January 2023",
-      "minutes": 31,
-      "why": "Takes apart the idea of visual and auditory learners, then explains what does help.",
-      "login": false,
-      "list": "philosophy",
-      "theme": "Learning and meta-learning",
-      "scores": {
-        "source": 4,
-        "length": 2,
-        "value": 5,
-        "learning": 4
-      }
-    },
-    {
-      "title": "How To Protect Human Autonomy In An Age Of AI",
-      "url": "https://www.noemamag.com/how-to-protect-human-autonomy-in-an-age-of-ai/",
-      "source": "Noema",
-      "author": "Daniele Cavalli",
-      "date": "5 May 2026",
-      "minutes": 28,
-      "why": "Freedom is a process that depends on your surroundings, so AI that shapes your choices can wear it down.",
-      "login": false,
-      "list": "philosophy",
-      "theme": "Philosophy in general",
-      "scores": {
-        "source": 4,
-        "length": 2,
-        "value": 5,
-        "learning": 4
-      }
-    },
-    {
-      "title": "We May Be Entering A Second Axial Age",
-      "url": "https://www.noemamag.com/we-may-be-entering-a-second-axial-age/",
-      "source": "Noema",
-      "author": "Otto Scharmer",
-      "date": "12 May 2026",
-      "minutes": 16,
-      "why": "Compares today's crises with the age that gave us the great philosophies and religions.",
-      "login": false,
-      "list": "philosophy",
-      "theme": "Philosophy in general",
-      "scores": {
-        "source": 4,
         "length": 4,
         "value": 3,
         "learning": 4
       }
     },
     {
-      "title": "Child's play",
-      "url": "https://aeon.co/essays/how-the-scientific-method-came-from-watching-children-play",
+      "title": "Canine exceptionalism",
+      "url": "https://aeon.co/essays/why-science-needs-to-catch-up-with-what-dog-trainers-know",
       "source": "Aeon",
-      "author": "Henry Cowles",
-      "date": "9 January 2017",
+      "author": "Jessica Hekman",
+      "date": "25 November 2019",
       "minutes": 16,
-      "why": "The steps of the scientific method came partly from watching how children solve problems.",
+      "why": "Dog trainers know things about learning that science has not tested yet.",
       "login": false,
       "list": "philosophy",
       "theme": "Learning and meta-learning",
       "scores": {
         "source": 4,
-        "reach": 1,
         "length": 4,
+        "value": 3,
+        "learning": 3
+      }
+    },
+    {
+      "title": "Truth is real",
+      "url": "https://aeon.co/essays/truth-is-real-and-philosophers-must-return-their-attention-to-it",
+      "source": "Aeon",
+      "author": "Crispin Sartwell",
+      "date": "14 April 2022",
+      "minutes": 19,
+      "why": "Argues that truth is not a clever puzzle but something we cannot talk or argue without.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Philosophy in general",
+      "scores": {
+        "source": 4,
+        "length": 3,
         "value": 4,
-        "learning": 4
+        "learning": 3
       }
     }
   ]
