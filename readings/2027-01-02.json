@@ -1,0 +1,537 @@
+{
+  "updated": "2027-01-02",
+  "articles": [
+    {
+      "title": "How Selective Forgetting Can Help AI Learn Better",
+      "url": "https://www.quantamagazine.org/how-selective-forgetting-can-help-ai-learn-better-20240228/",
+      "source": "Quanta Magazine",
+      "author": "Amos Zeeberg",
+      "date": "28 February 2024",
+      "minutes": 5,
+      "why": "Wiping a language model's embedding layer now and then during training makes it easier to teach it a new language later.",
+      "login": false,
+      "list": "ai",
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 5
+      }
+    },
+    {
+      "title": "How DeepSeek ripped up the AI playbook—and why everyone's going to follow its lead",
+      "url": "https://www.technologyreview.com/2025/01/31/1110740/how-deepseek-ripped-up-the-ai-playbook-and-why-everyones-going-to-follow-it/",
+      "source": "MIT Technology Review",
+      "author": "Will Douglas Heaven",
+      "date": "31 January 2025",
+      "minutes": 9,
+      "why": "A clear account of how a large model is trained in stages, and which of those stages DeepSeek made cheaper.",
+      "login": false,
+      "list": "ai",
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 5
+      }
+    },
+    {
+      "title": "The U.S.-China AI 'Race' Is Practically Meaningless",
+      "url": "https://foreignpolicy.com/2026/12/04/us-china-ai-race-nvidia-jensen-huang-senate-hearing/",
+      "source": "Foreign Policy",
+      "author": "Howard W. French",
+      "date": "4 December 2026",
+      "minutes": 6,
+      "why": "Opinion: compares the AI contest with the space and nuclear races, and argues that shared rules matter more than winning.",
+      "login": false,
+      "list": "ai",
+      "recent": true,
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "Medical AI benchmarks are a mess. Here's what should change",
+      "url": "https://www.statnews.com/2026/12/02/medical-ai-benchmarks-taxonomy-stanford-medhelm-consortium/",
+      "source": "STAT",
+      "author": "Simar Bajaj and Nigam H. Shah",
+      "date": "2 December 2026",
+      "minutes": 6,
+      "why": "Opinion: why test scores for medical AI can't be compared with each other, and a shared map of tasks that could fix it.",
+      "login": false,
+      "list": "ai",
+      "recent": true,
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 4,
+        "learning": 5
+      }
+    },
+    {
+      "title": "AI's recursive self-improvement might not come so quickly after all",
+      "url": "https://www.technologyreview.com/2026/08/18/1142188/ai-recursive-self-improvement/",
+      "source": "MIT Technology Review",
+      "author": "Michelle Kim",
+      "date": "18 August 2026",
+      "minutes": 5,
+      "why": "Researchers asked AI agents to do open-ended AI research, and both of the papers they wrote were rejected.",
+      "login": false,
+      "list": "ai",
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "How the U.S. medical school association thinks about AI",
+      "url": "https://www.statnews.com/2026/12/30/ai-medical-education-aamc-framework-competencies/",
+      "source": "STAT",
+      "author": "Lisa D. Howley and Alison J. Whelan",
+      "date": "30 December 2026",
+      "minutes": 6,
+      "why": "Opinion: why beginners should learn to think through a problem before they hand it to AI.",
+      "login": false,
+      "list": "ai",
+      "recent": true,
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "The inside story of how ChatGPT was built from the people who made it",
+      "url": "https://www.technologyreview.com/2023/03/03/1069311/inside-story-oral-history-how-chatgpt-built-openai/",
+      "source": "MIT Technology Review",
+      "author": "Will Douglas Heaven",
+      "date": "3 March 2023",
+      "minutes": 9,
+      "why": "The people who built ChatGPT describe what they expected, and how surprised they were by what happened.",
+      "login": false,
+      "list": "ai",
+      "scores": {
+        "source": 5,
+        "reach": 3,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "AI and the Productivity Statistics",
+      "url": "https://www.project-syndicate.org/magazine/ai-and-the-productivity-statistics-by-simon-johnson-et-al-2026-12",
+      "source": "Project Syndicate",
+      "author": "Simon Johnson, Carlota Perez, Nancy Qian and others",
+      "date": "14 December 2026",
+      "why": "Six economists and policy thinkers on when AI's effects might show up in official economic figures.",
+      "login": true,
+      "list": "ai",
+      "recent": true,
+      "scores": {
+        "source": 4,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "When AI & Human Worlds Collide",
+      "url": "https://www.noemamag.com/when-ai-human-worlds-collide/",
+      "source": "Noema",
+      "author": "Ben Bariach",
+      "date": "20 January 2026",
+      "minutes": 19,
+      "why": "AI systems that learn from simulated worlds may miss the rare dangers of the real one.",
+      "login": false,
+      "list": "ai",
+      "scores": {
+        "source": 4,
+        "length": 3,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "The Profound Unlikability of Tech Leaders",
+      "url": "https://www.theatlantic.com/technology/2026/12/ai-leaders-need-a-spokesperson/689833/",
+      "source": "The Atlantic",
+      "author": "Charlie Warzel",
+      "date": "18 December 2026",
+      "why": "Argues that the AI industry has nobody who can describe a hopeful future in a way that ordinary people believe.",
+      "login": true,
+      "list": "ai",
+      "recent": true,
+      "scores": {
+        "source": 5,
+        "value": 3,
+        "learning": 3
+      }
+    },
+    {
+      "title": "Eastern Kentucky is running out of people — and time",
+      "url": "https://kentuckylantern.com/2026/04/13/eastern-kentucky-is-running-out-of-people-and-time/",
+      "source": "Kentucky Lantern",
+      "author": "James Branscome",
+      "date": "13 April 2026",
+      "minutes": 9,
+      "why": "Kentucky, opinion: 29 of 30 coalfield counties had more deaths than births, and what that means for any plan to bring jobs.",
+      "login": false,
+      "list": "region",
+      "theme": "Workforce",
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 5,
+        "learning": 5
+      }
+    },
+    {
+      "title": "The missing link in America's critical minerals push isn't mining – it's processing expertise",
+      "url": "https://theconversation.com/the-missing-link-in-americas-critical-minerals-push-isnt-mining-its-processing-expertise-281002",
+      "source": "The Conversation",
+      "author": "Hélène Nguemgaing and Alan Collins",
+      "date": "11 May 2026",
+      "minutes": 6,
+      "why": "National, with a part on Appalachia: the country lacks people who can process minerals, and former coal workers could be trained for it.",
+      "login": false,
+      "list": "region",
+      "theme": "Critical minerals",
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 5,
+        "learning": 5
+      }
+    },
+    {
+      "title": "Will West Virginians benefit from the AI boom?",
+      "url": "https://westvirginiawatch.com/2027/01/01/will-west-virginians-benefit-from-the-ai-boom/",
+      "source": "West Virginia Watch",
+      "author": "Nina Sexton",
+      "date": "1 January 2027",
+      "minutes": 7,
+      "why": "West Virginia: welding students, an economist and a small firm on who will get the data center jobs.",
+      "login": false,
+      "list": "region",
+      "theme": "Workforce",
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 5,
+        "learning": 4
+      }
+    },
+    {
+      "title": "What's going on with Nscale?",
+      "url": "https://westvirginiawatch.com/2026/12/11/whats-going-on-with-nscale/",
+      "source": "West Virginia Watch",
+      "author": "Henry Culvyhouse",
+      "date": "11 December 2026",
+      "minutes": 5,
+      "why": "West Virginia: a $31 billion data center campus in Mason County is paused, with layoffs before Christmas.",
+      "login": false,
+      "list": "region",
+      "theme": "Manufacturing",
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 5,
+        "learning": 4
+      }
+    },
+    {
+      "title": "Why is the world so worried about China's control of rare earths?",
+      "url": "https://www.technologyreview.com/2026/12/17/1153529/rare-earth-metals-china/",
+      "source": "MIT Technology Review",
+      "author": "Casey Crownhart",
+      "date": "17 December 2026",
+      "minutes": 4,
+      "why": "Global background: China refines nearly all of the world's dysprosium, which helps explain the push for new sources at home.",
+      "login": false,
+      "list": "region",
+      "theme": "Critical minerals",
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "Will an old Pennsylvania coal town get a reboot from AI?",
+      "url": "https://penncapital-star.com/energy-environment/will-an-old-pennsylvania-coal-town-get-a-reboot-from-ai/",
+      "source": "Pennsylvania Capital-Star",
+      "author": "Audrey Carleton",
+      "date": "20 January 2026",
+      "minutes": 16,
+      "why": "Pennsylvania: what Homer City hopes for, and fears, as its closed coal plant becomes a gas-powered data center site.",
+      "login": false,
+      "list": "region",
+      "theme": "Brownfield redevelopment",
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 5,
+        "learning": 4
+      }
+    },
+    {
+      "title": "2026 in Review: Closures, Layoffs and New Beginnings",
+      "url": "https://businessjournaldaily.com/2026-in-review-closures-layoffs-and-new-beginnings/",
+      "source": "The Business Journal",
+      "date": "26 December 2026",
+      "minutes": 6,
+      "why": "Ohio and Pennsylvania: the year in the Youngstown area, from battery plant layoffs to a new aerospace and defense hub.",
+      "login": false,
+      "list": "region",
+      "theme": "Manufacturing",
+      "scores": {
+        "source": 3,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "KState's $2M grant will link job training, land restoration, economic development in EKy",
+      "url": "https://www.lanereport.com/188310/2026/07/kstates-2m-grant-will-link-job-training-land-restoration-economic-development-in-eky/",
+      "source": "The Lane Report",
+      "author": "Mark Green",
+      "date": "2 July 2026",
+      "minutes": 4,
+      "why": "Kentucky: 13 training programs for about 1,000 people, tied to restoring land in Martin and Pike counties.",
+      "login": false,
+      "list": "region",
+      "theme": "Brownfield redevelopment",
+      "scores": {
+        "source": 3,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "New Manufacturing Facility Will Create Equipment For Data Centers",
+      "url": "https://wvpublic.org/story/economy/new-manufacturing-facility-will-create-equipment-for-data-centers/",
+      "source": "West Virginia Public Broadcasting",
+      "author": "Maria Young",
+      "date": "8 July 2026",
+      "minutes": 1,
+      "why": "West Virginia: a $20 million project in a former truck plant in Williamstown could bring 120 to 200 jobs.",
+      "login": false,
+      "list": "region",
+      "theme": "Manufacturing",
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 3,
+        "learning": 2
+      }
+    },
+    {
+      "title": "Insights on Southwestern Pennsylvania Data Center Proposals",
+      "url": "https://fractracker.org/2026/10/southwestern-pennsylvania-data-center-proposals/",
+      "source": "FracTracker Alliance",
+      "author": "Katie Jones and others",
+      "date": "26 October 2026",
+      "minutes": 50,
+      "why": "Pennsylvania: an environmental group maps 12 proposals in six counties, nearly all on old industrial land, using permits and public data.",
+      "login": false,
+      "list": "region",
+      "theme": "Data applications",
+      "scores": {
+        "source": 3,
+        "length": 1,
+        "value": 5,
+        "learning": 5
+      }
+    },
+    {
+      "title": "To Remember, the Brain Must Actively Forget",
+      "url": "https://www.quantamagazine.org/to-remember-the-brain-must-actively-forget-20180724/",
+      "source": "Quanta Magazine",
+      "author": "Dalmeet Singh Chawla",
+      "date": "24 July 2018",
+      "minutes": 10,
+      "why": "Forgetting may be something the brain works at, and not just a failure of memory.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Learning and meta-learning",
+      "scores": {
+        "source": 5,
+        "reach": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 5
+      }
+    },
+    {
+      "title": "Why schools should not teach general critical-thinking skills",
+      "url": "https://aeon.co/ideas/why-schools-should-not-teach-general-critical-thinking-skills",
+      "source": "Aeon",
+      "author": "Carl Hendrick",
+      "date": "5 December 2016",
+      "minutes": 5,
+      "why": "Argues that you can't think critically about a subject until you know a good deal about it.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Learning and meta-learning",
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 4,
+        "learning": 5
+      }
+    },
+    {
+      "title": "Brains Cling to Old Habits When Learning New Tricks",
+      "url": "https://www.quantamagazine.org/brain-computer-interfaces-show-that-neural-networks-learn-by-recycling-20180327/",
+      "source": "Quanta Magazine",
+      "author": "John Rennie",
+      "date": "27 March 2018",
+      "minutes": 5,
+      "why": "In the short run, a brain learns by reusing patterns it already has, even when a better one exists.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Learning and meta-learning",
+      "scores": {
+        "source": 5,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "Even Machine Brains Need Sleep",
+      "url": "https://nautil.us/even-machine-brains-need-sleep-288191",
+      "source": "Nautilus",
+      "author": "Katherine Harmon Courage",
+      "date": "15 March 2023",
+      "minutes": 4,
+      "why": "Giving a neural network sleep-like rest helps it keep old skills while it learns new ones.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Learning and meta-learning",
+      "scores": {
+        "source": 4,
+        "length": 5,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "Deskilling the body",
+      "url": "https://aeon.co/essays/the-more-we-rely-on-tech-the-more-we-deskill-our-bodies",
+      "source": "Aeon",
+      "author": "Melanie Challenger",
+      "date": "13 October 2026",
+      "minutes": 16,
+      "why": "What we lose when technology does what our bodies used to know how to do.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Philosophy in general",
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 5,
+        "learning": 4
+      }
+    },
+    {
+      "title": "Ashoka's moral empire",
+      "url": "https://aeon.co/essays/ashokas-ethical-infrastructure-is-carved-into-indias-rocks",
+      "source": "Aeon",
+      "author": "Sonam Kachru",
+      "date": "2 July 2020",
+      "minutes": 17,
+      "why": "An ancient Indian emperor tried to make a whole society kinder by carving his ideas into rock.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Philosophy in general",
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 4,
+        "learning": 5
+      }
+    },
+    {
+      "title": "Schools love the idea of a growth mindset, but does it work?",
+      "url": "https://aeon.co/essays/schools-love-the-idea-of-a-growth-mindset-but-does-it-work",
+      "source": "Aeon",
+      "author": "Carl Hendrick",
+      "date": "11 March 2019",
+      "minutes": 15,
+      "why": "Believing you can improve sounds powerful, but the evidence from classrooms is weaker than the slogan.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Learning and meta-learning",
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "Love with nowhere to go",
+      "url": "https://aeon.co/essays/we-need-a-language-to-name-the-grief-that-comes-without-death",
+      "source": "Aeon",
+      "author": "Derek van Zoonen",
+      "date": "27 October 2026",
+      "minutes": 18,
+      "why": "On the grief we feel for things that end without anyone dying, and why it needs a name.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Philosophy in general",
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "The semi-satisfied life",
+      "url": "https://aeon.co/essays/for-schopenhauer-happiness-is-a-state-of-semi-satisfaction",
+      "source": "Aeon",
+      "author": "David Bather Woods",
+      "date": "18 August 2020",
+      "minutes": 18,
+      "why": "Schopenhauer's case that a good life keeps some wants unmet, because having everything turns into boredom.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Philosophy in general",
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 4,
+        "learning": 4
+      }
+    },
+    {
+      "title": "Many wisdoms",
+      "url": "https://aeon.co/essays/cant-agree-what-wisdom-means-all-the-more-reason-to-seek-it",
+      "source": "Aeon",
+      "author": "Avram Alpert",
+      "date": "16 December 2022",
+      "minutes": 17,
+      "why": "People have never agreed on what wisdom is, and that may be the best reason to keep looking.",
+      "login": false,
+      "list": "philosophy",
+      "theme": "Philosophy in general",
+      "scores": {
+        "source": 4,
+        "length": 4,
+        "value": 4,
+        "learning": 4
+      }
+    }
+  ]
+}
